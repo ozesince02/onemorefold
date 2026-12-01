@@ -3,7 +3,7 @@
 What changed, for people using the app. Why it changed lives in [docs/decisions.md](docs/decisions.md).
 Dates are when the work landed.
 
-## Unreleased
+## 0.22.0 — 2 December 2026
 
 ### Changed
 - **A buddy's page is their Month and Year.** Open a buddy and switch between their Month and Year
