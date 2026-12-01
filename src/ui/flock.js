@@ -1,20 +1,20 @@
 // Flock (D-044, D-050): your gangs and your buddies, as two lists, and a page for each. Your tag
-// is a hanko; adding a buddy is handing over your card (a one-time link). Everything about a buddy
-// comes from my_buddies() and buddy_month(), which return only what their level allows (D-029,
-// D-051); your own figures are worked out here and published for them (D-045). All text from the
-// account (tags, habit names) is escaped with esc() when shown.
+// is a hanko; adding a buddy is handing over your card (a one-time link). A buddy's page is their
+// Month and Year tabs, drawn by the tracker's own views, read-only (D-052). Everything about a
+// buddy comes from my_buddies() and buddy_year(), which return only what they share; your own
+// figures are worked out here and published for the list (D-045). All text from the account (tags,
+// habit names) is escaped with esc() when shown.
 import { esc } from '../lib/sanitize.js';
-import { monthName, monthKey, shiftMonth } from '../lib/dates.js';
+import { monthName, monthKey, parseKey } from '../lib/dates.js';
 import { STORE_KEY, APP_PATH } from '../config.js';
 import { nameProblem, codeProblem, cleanCode, suggestCode, tagText, NAME_MAX } from '../lib/tags.js';
-import { LEVELS, LEVEL_LABELS, LEVEL_HINTS, figuresOf, trendOf, INVITE_DAYS, BUDDY_LIMIT } from '../lib/buddies.js';
+import { LEVELS, LEVEL_LABELS, LEVEL_HINTS, NAMES_HINT, figuresOf, trendOf, INVITE_DAYS, BUDDY_LIMIT } from '../lib/buddies.js';
 import {
   CARD_TOKEN, loadMyTag, saveMyTag, createCard, openCards, takeBackCard, peekCard, acceptCard, declineCard,
-  loadBuddies, saveSharing, removeBuddy, publishFigures, loadBuddyMonth,
+  loadBuddies, saveSharing, removeBuddy, publishFigures, loadBuddyYear,
 } from '../lib/buddies-api.js';
 import { noteTrigger } from './note-trigger.js';
 import { createGangs, CHEVRON, BACK } from './flock-gangs.js';
-import { figuresHTML, monthGridHTML } from './flock-buddy.js';
 import { describe } from '../lib/schedule.js';
 import { parseDay } from '../lib/gangs.js';
 
@@ -39,9 +39,6 @@ const dayMonth = (ms) => { const d = new Date(ms); return `${d.getDate()} ${mont
 const dateText = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${d} ${monthName(m)}`; };
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const hanko = (code, size = '') => `<span class="hanko${size ? ` hanko--${size}` : ''}" data-len="${String(code).length}" aria-hidden="true">${esc(code)}</span>`;
-const prev = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const next = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const BACK_MONTHS = 11; // how far back a buddy's month can be opened (buddy_month() agrees)
 
 export function createFlock({ view, store, getClient, toast, rerender, openAccount, today }) {
   let account = { status: 'loading' };
@@ -52,14 +49,14 @@ export function createFlock({ view, store, getClient, toast, rerender, openAccou
   let buddies = [];
   let cards = [];
   let fresh = null;             // the card just made: { token, until }; its link can't be shown again later
-  let card = { token: readCard(), peek: null, asked: false, level: 'doing', busy: false };
+  let card = { token: readCard(), peek: null, asked: false, level: 'shared', busy: false };
   let draft = { name: '', code: suggestCode(), error: '', busy: false };
   let removing = '';            // buddy id waiting for "Remove" to be confirmed
   let changeOpen = false;       // "Change your tag" open
   let published = '';           // what buddy_figures holds, as far as this tab knows
-  // A buddy's page: which buddy and month is open, and the months fetched so far.
-  let shown = { id: '', y: 0, m: 0 };
-  const months = new Map();     // 'id:y-m' -> month, or 'loading'
+  // A buddy's page: each buddy's tracker as far as it's been fetched, a year at a time.
+  //   'id' -> { state: { months, colors }, years: Map(year -> 'loading' | 'ok' | 'failed') }
+  const shelf = new Map();
 
   const sb = () => getClient();
   const signedIn = () => account.status === 'signed-in' && account.id;
@@ -100,8 +97,7 @@ export function createFlock({ view, store, getClient, toast, rerender, openAccou
     timer = setTimeout(async () => {
       if (!signedIn() || !loaded) return;
       const sharing = buddies.filter((b) => b.myLevel !== 'none');
-      const picked = buddies.filter((b) => b.myLevel === 'habits').flatMap((b) => b.myHabits);
-      const figures = sharing.length ? figuresOf(store.get(), today(), picked) : null;
+      const figures = sharing.length ? figuresOf(store.get(), today()) : null;
       const sig = JSON.stringify(figures);
       if (sig === published) return;
       try { await publishFigures(await sb(), account.id, figures); published = sig; } catch { /* tried again on the next change */ }
@@ -113,15 +109,16 @@ export function createFlock({ view, store, getClient, toast, rerender, openAccou
     account = nextAccount;
     if (!changed) return;
     loaded = false; me = null; buddies = []; cards = []; fresh = null; published = ''; removing = '';
-    months.clear(); shown = { id: '', y: 0, m: 0 };
+    shelf.clear();
     gangs.reset();
     card.peek = null; card.asked = false;
     if (signedIn()) load();
   }
 
   // ---------- Views ----------
-  // `r` is the route: { name: 'flock', sub?: 'buddy' | 'gang', id? }.
-  function render(r = {}) {
+  // `r` is the route: { name: 'flock', sub?: 'buddy' | 'gang', id?, tab?, key?, year? }; `views`
+  // are the tracker's own Month and Year views, to draw a buddy's.
+  function render(r = {}, views = null) {
     card.token = card.token || readCard();
     const head = (note = '') => `<div class="title-row flock-title"><h1>Flock <span class="sfx flock-sfx" aria-hidden="true">ナカマ</span></h1>
       ${note ? `<p class="finding">${note}</p>` : ''}</div>`;
@@ -148,7 +145,7 @@ export function createFlock({ view, store, getClient, toast, rerender, openAccou
           ${tagForm('Keep it')}
         </section>`;
     }
-    if (r.sub === 'buddy') return buddyPage(r.id);
+    if (r.sub === 'buddy') return buddyPage(r, views);
     if (r.sub === 'gang') return r.id === 'new' ? gangs.startPage() : gangs.page(r.id);
 
     if (card.token && !card.asked) queueMicrotask(peek);
@@ -184,11 +181,8 @@ export function createFlock({ view, store, getClient, toast, rerender, openAccou
   }
 
   // What a buddy shares with you, in a few words.
-  const theirWords = (b) => ({
-    none: 'Just buddies',
-    doing: "Shares how they're doing",
-    habits: b.theirDays ? 'Shares habits, day by day' : 'Shares habits',
-  }[b.theirLevel]);
+  const theirWords = (b) => (b.theirLevel === 'none' ? 'Just buddies'
+    : b.theirNames ? 'Shares their month and year' : 'Month and year, names hidden');
 
   // A buddy in the Flock list.
   function buddyRow(b, i) {
@@ -218,56 +212,72 @@ export function createFlock({ view, store, getClient, toast, rerender, openAccou
     </div>`;
   }
 
-  // ---------- A buddy's page ----------
-  const monthId = (id, y, m) => `${id}:${monthKey(y, m)}`;
-  function monthOf(id, y, m) {
-    const key = monthId(id, y, m);
-    const got = months.get(key);
-    if (got && got !== 'loading') return got;
-    if (!got) {
-      months.set(key, 'loading');
-      sb().then((c) => loadBuddyMonth(c, id, y, m))
-        .then((month) => months.set(key, month), () => months.set(key, { habits: [], checks: {}, colors: {}, failed: true }))
+  // ---------- A buddy's page (D-052) ----------
+  // Their tracker, a year at a time, fetched when first opened and kept until Flock refreshes.
+  function yearOf(b, y) {
+    let got = shelf.get(b.id);
+    if (!got) shelf.set(b.id, got = { state: { months: {}, colors: {} }, years: new Map() });
+    const status = got.years.get(y);
+    if (!status) {
+      got.years.set(y, 'loading');
+      sb().then((c) => loadBuddyYear(c, b.id, y))
+        .then((year) => { Object.assign(got.state.months, year.months); Object.assign(got.state.colors, year.colors); got.years.set(y, 'ok'); },
+          () => got.years.set(y, 'failed'))
         .finally(rerender);
     }
-    return null;
+    return got;
   }
 
-  function buddyPage(id) {
-    const i = buddies.findIndex((x) => x.id === id);
+  function buddyPage(r, views) {
+    const i = buddies.findIndex((x) => x.id === r.id);
     if (i < 0) {
       return `<div class="title-row flock-page-title">${BACK}<h1>Not a buddy</h1>
         <p class="finding">You and this person aren't buddies any more, so there's nothing to show.</p></div>`;
     }
     const b = buddies[i];
     const t = today();
-    if (shown.id !== id) shown = { id, y: t.y, m: t.m };
-    const n = b.habits.length;
-    const finding = {
-      none: `${esc(b.name)} keeps their habits to themselves. You're buddies all the same.`,
-      doing: `${esc(b.name)} shares how they're doing: totals and the trend, no habit names.`,
-      habits: b.theirDays ? `${esc(b.name)} shares their habits with you, day by day.` : `${esc(b.name)} shares ${n ? plural(n, 'habit') : 'their habits'} with you, and how each is going this month.`,
-    }[b.theirLevel];
-    const blocks = [];
-    if (b.theirLevel !== 'none') blocks.push(figuresHTML(b, t));
-    if (b.theirDays) {
-      const first = shiftMonth(t.y, t.m, -BACK_MONTHS);
-      const atFirst = shown.y * 12 + shown.m <= first.y * 12 + first.m;
-      const atNow = shown.y === t.y && shown.m === t.m;
-      const nav = `<div class="buddy-month-nav">
-        <button class="icon-btn" type="button" data-buddy-month="-1" aria-label="Their month before" ${atFirst ? 'disabled' : ''}>${prev}</button>
-        ${atNow ? '' : '<button class="icon-btn" type="button" data-buddy-month="0">This month</button>'}
-        <button class="icon-btn" type="button" data-buddy-month="1" aria-label="Their next month" ${atNow ? 'disabled' : ''}>${next}</button></div>`;
-      blocks.push(monthGridHTML(b, monthOf(id, shown.y, shown.m), shown.y, shown.m, t, nav));
-    } else if (b.theirLevel === 'habits' && n && b.figures?.week_due) {
-      blocks.push(`<section class="panel span-6 buddy-habits-panel" aria-labelledby="bh-h"><div class="panel-head"><h2 id="bh-h">Habits ${esc(b.name)} shares</h2><p>this month so far</p></div>
-        <ul class="buddy-habits">${b.habits.map((h) => `<li><span>${esc(h.name)}</span><b>${h.done} of ${h.due}</b> due, done</li>`).join('')}</ul></section>`);
+    const current = monthKey(t.y, t.m);
+    const first = b.first && b.first <= current ? b.first : current;
+    // Keep the page inside what can be opened: their first month to this one.
+    const key = r.tab === 'month' ? (r.key < first ? first : r.key > current ? current : r.key) : current;
+    const year = r.tab === 'year' ? Math.min(t.y, Math.max(Number(first.slice(0, 4)), r.year)) : parseKey(key).y;
+    const base = `#/flock/buddy/${b.id}`;
+    const tabs = `<nav class="buddy-tabs" aria-label="${esc(b.name)}'s tracker">
+      <a href="${base}/month/${r.tab === 'year' ? (year === t.y ? current : `${year}-01` < first ? first : `${year}-01`) : key}" ${r.tab !== 'year' ? 'aria-current="page"' : ''}>Month</a>
+      <a href="${base}/year/${year}" ${r.tab === 'year' ? 'aria-current="page"' : ''}>Year</a></nav>`;
+    const head = `<div class="buddy-head">${BACK}
+      <div class="buddy-bar"><p class="buddy-who">${hanko(b.code)}<span><b>${esc(b.name)}</b>
+        <small>${b.since ? `Buddies since ${dateText(b.since)} · ` : ''}${theirWords(b)}</small></span></p>
+      ${b.theirLevel === 'shared' && views ? tabs : ''}</div></div>`;
+
+    let body;
+    if (b.theirLevel !== 'shared' || !views) {
+      body = `<div class="board buddy-foot"><section class="panel span-6 buddy-just"><h2>Just buddies</h2>
+        <p class="note">${esc(b.name)} keeps their habits to themselves. You're buddies all the same: their tag, and nothing more.</p></section>
+        ${sharePanel(b)}</div>`;
+    } else {
+      const got = yearOf(b, year);
+      // A January month's runs reach back into December, so the year before comes too.
+      if (r.tab !== 'year' && key.endsWith('-01') && key > first) yearOf(b, year - 1);
+      const status = got.years.get(year);
+      const src = {
+        own: false,
+        state: () => got.state,
+        view: (k) => got.state.months[k] || { habits: [], checks: {} },
+        color: (id) => got.state.colors[id] || '#C9A57A',
+        first: () => first,
+        firstYear: () => Number(first.slice(0, 4)),
+        monthHref: (k) => `${base}/month/${k}`,
+        yearHref: (y) => `${base}/year/${y}`,
+        title: (text) => `${b.name}'s ${text}`,
+      };
+      const view = status === 'ok' ? (r.tab === 'year' ? views.year(year, src) : views.month(key, src))
+        : `<section class="panel flock-slip" aria-live="polite"><p class="note">${status === 'failed'
+          ? "Couldn't open their tracker. Check your connection, then come back to Flock."
+          : 'Opening their tracker…'}</p></section>`;
+      body = `${view}<div class="board buddy-foot">${sharePanel(b)}</div>`;
     }
-    blocks.push(sharePanel(b));
-    return `<div class="title-row flock-page-title">${BACK}
-        <h1 class="buddy-title">${hanko(b.code)}<span>${esc(b.name)}</span></h1>
-        <p class="finding">${b.since ? `Buddies since ${dateText(b.since)}. ` : ''}${finding}</p></div>
-      <div class="board">${blocks.join('')}</div>`;
+    return `${head}${body}`;
   }
 
   // What you share with a buddy, and removing them.
@@ -277,29 +287,14 @@ export function createFlock({ view, store, getClient, toast, rerender, openAccou
       <fieldset class="choice"><legend class="visually-hidden">What ${esc(b.name)} sees from you</legend>
         ${LEVELS.map((l) => `<label><input type="radio" name="lvl-${b.id}" value="${l}" data-share-level="${b.id}" data-focus="lvl-${b.id}-${l}" ${l === b.myLevel ? 'checked' : ''}><i></i><span><b>${LEVEL_LABELS[l]}</b> ${LEVEL_HINTS[l]}</span></label>`).join('')}
       </fieldset>
-      ${b.myLevel === 'habits' ? habitPicker(b) : ''}
+      ${b.myLevel === 'shared' ? `<label class="share-days"><input type="checkbox" data-share-names="${b.id}" data-focus="sn-${b.id}" ${b.myNames ? 'checked' : ''}>
+        <span><b>Habit names</b> ${NAMES_HINT}</span></label>` : ''}
       ${b.id === removing
         ? `<div class="meishi-remove"><p>Remove ${esc(b.name)}? Neither of you sees anything about the other after this. They aren't told.</p>
             <div class="backup-actions"><button class="btn" type="button" data-buddy-remove-yes="${b.id}">Remove</button>
             <button class="seg-link" type="button" data-buddy-remove-no>Keep them</button></div></div>`
         : `<button class="seg-link meishi-remove-link" type="button" data-buddy-remove="${b.id}">Remove ${esc(b.name)} as a buddy</button>`}
     </section>`;
-  }
-
-  // At "My habits": which of this month's habits this buddy sees, and whether day by day.
-  // Private ones can't be picked.
-  function habitPicker(b) {
-    const t = today();
-    const month = store.get().months[monthKey(t.y, t.m)]?.habits || [];
-    if (!month.length) return '<p class="note">No habits this month to share yet.</p>';
-    return `<fieldset class="rem-list share-habits"><legend class="note">Habits ${esc(b.name)} sees</legend>
-      ${month.map((h) => {
-        const priv = store.isPrivate(h.id);
-        return `<label style="--c:${store.color(h.id)}"><input type="checkbox" data-share-habit="${b.id}:${h.id}" data-focus="sh-${b.id}-${h.id}" ${!priv && b.myHabits.includes(h.id) ? 'checked' : ''} ${priv ? 'disabled' : ''}><i></i><span>${esc(h.name)}${priv ? ' <em>(private)</em>' : ''}</span></label>`;
-      }).join('')}
-    </fieldset>
-    <label class="share-days"><input type="checkbox" data-share-days="${b.id}" data-focus="sd-${b.id}" ${b.myDays ? 'checked' : ''}>
-      <span><b>Day by day too</b> ${esc(b.name)} sees which days you ticked these, month by month, the way your Month tab shows them. ${b.myDays ? '' : 'Off until you turn it on.'}</span></label>`;
   }
 
   function cardsPanel() {
@@ -371,8 +366,8 @@ export function createFlock({ view, store, getClient, toast, rerender, openAccou
     rerender();
   }
 
-  function clearCard() { writeCard(''); card = { token: '', peek: null, asked: false, level: 'doing', busy: false }; }
-  const share = (b, after) => act((c) => saveSharing(c, account.id, b.id, b.myLevel, b.myHabits, b.myDays), () => { publish(); after?.(); });
+  function clearCard() { writeCard(''); card = { token: '', peek: null, asked: false, level: 'shared', busy: false }; }
+  const share = (b, after) => act((c) => saveSharing(c, account.id, b.id, b.myLevel, b.myNames), () => { publish(); after?.(); });
 
   // <details> forget being open when redrawn; remember it here. 'toggle' doesn't bubble.
   view.addEventListener('toggle', (e) => {
@@ -392,28 +387,20 @@ export function createFlock({ view, store, getClient, toast, rerender, openAccou
   view.addEventListener('change', (e) => {
     const t = e.target;
     if (gangs.onChange(t)) return;
-    if (t.matches('[data-card-level]')) { card.level = LEVELS.includes(t.value) ? t.value : 'doing'; return; }
+    if (t.matches('[data-card-level]')) { card.level = LEVELS.includes(t.value) ? t.value : 'shared'; return; }
     if (t.matches('[data-share-level]')) {
       const b = buddies.find((x) => x.id === t.dataset.shareLevel);
       if (!b || !LEVELS.includes(t.value)) return;
-      // The days are never part of a level: "Day by day too" is its own yes, and leaving
-      // "My habits" takes it back (D-051).
-      b.myDays = false;
+      // Names are their own yes, and leaving "My month and year" takes it back.
+      b.myNames = false;
       b.myLevel = t.value;
       return share(b, () => toast(`${b.name} now sees: ${LEVEL_LABELS[b.myLevel]}.`));
     }
-    if (t.matches('[data-share-habit]')) {
-      const [id, slug] = t.dataset.shareHabit.split(':');
-      const b = buddies.find((x) => x.id === id);
-      if (!b || store.isPrivate(slug)) return;
-      b.myHabits = t.checked ? [...new Set([...b.myHabits, slug])] : b.myHabits.filter((s) => s !== slug);
-      return share(b);
-    }
-    if (t.matches('[data-share-days]')) {
-      const b = buddies.find((x) => x.id === t.dataset.shareDays);
-      if (!b || b.myLevel !== 'habits') return;
-      b.myDays = t.checked;
-      return share(b, () => toast(b.myDays ? `${b.name} sees your days for these habits.` : `${b.name} no longer sees your days.`));
+    if (t.matches('[data-share-names]')) {
+      const b = buddies.find((x) => x.id === t.dataset.shareNames);
+      if (!b || b.myLevel !== 'shared') return;
+      b.myNames = t.checked;
+      return share(b, () => toast(b.myNames ? `${b.name} sees your habit names.` : `${b.name} sees Habit 1, Habit 2 instead of names.`));
     }
   });
   view.addEventListener('click', (e) => {
@@ -422,16 +409,6 @@ export function createFlock({ view, store, getClient, toast, rerender, openAccou
     if (t.closest('[data-flock-signin]')) return openAccount();
     if (t.closest('[data-flock-retry]')) { failed = ''; rerender(); return load(); }
     if (t.closest('[data-tag-new]')) { draft.code = suggestCode(); draft.error = ''; return rerender(); }
-    const step = t.closest('[data-buddy-month]');
-    if (step) {
-      const d = Number(step.dataset.buddyMonth);
-      const now = today();
-      const to = d === 0 ? { y: now.y, m: now.m } : shiftMonth(shown.y, shown.m, d);
-      const first = shiftMonth(now.y, now.m, -BACK_MONTHS);
-      const n = to.y * 12 + to.m;
-      if (n <= now.y * 12 + now.m && n >= first.y * 12 + first.m) shown = { ...shown, ...to };
-      return rerender();
-    }
     if (t.closest('[data-card-make]')) {
       return act(async (c) => { fresh = await createCard(c); cards = await openCards(c); }, () => toast('A new card, ready to send.'));
     }
@@ -489,7 +466,7 @@ export function createFlock({ view, store, getClient, toast, rerender, openAccou
   // Coming back to Flock, or to the tab: fresh figures from buddies and gangs, and fresh months.
   async function refresh() {
     if (!signedIn() || !loaded || !me) return;
-    months.clear();
+    shelf.clear();
     try { const c = await sb(); [buddies] = await Promise.all([loadBuddies(c), gangs.load()]); rerender(); } catch { /* keep what's shown */ }
   }
 

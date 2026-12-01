@@ -31,16 +31,12 @@ assert.equal(f.as_of, '2026-10-22');
 assert.deepEqual([f.week_done, f.week_due], [sum(16, 22, 'done'), sum(16, 22, 'goal')], 'the last 7 days match the grid');
 assert.deepEqual([f.prev_done, f.prev_due], [sum(9, 15, 'done'), sum(9, 15, 'goal')], 'and the 7 before');
 assert.ok(f.month_due >= f.week_due && f.month_done <= f.month_due, '30 days hold the 7');
-assert.deepEqual(f.habits, [], 'no habit names unless picked');
+assert.equal('habits' in f, false, 'no habit names, ever');
 const id = state.months['2026-10'].habits[0].id;
-const picked = figuresOf(state, now, [id, 'ghost']);
-const h = monthStats(state.months['2026-10'], 2026, 10, now).habits[0];
-assert.deepEqual(picked.habits, [{ slug: id, name: h.name, done: h.doneSoFar, due: h.daysSoFar }], 'a picked habit: this month so far, as the Days view counts it');
-assert.deepEqual(figuresOf({ ...state, private: { [id]: true } }, now, [id]).habits, [], 'a private habit is never sent, even when picked');
 // Across a month's start: the 7 days to 3 November reach back into October.
 const early = figuresOf(state, { y: 2026, m: 11, d: 3 });
 assert.ok(early.week_due > 0, 'the week reaches back into the month before');
-assert.deepEqual(figuresOf({ months: {} }, now), { as_of: '2026-10-22', week_done: 0, week_due: 0, prev_done: 0, prev_due: 0, month_done: 0, month_due: 0, run: 0, habits: [] }, 'an empty tracker: zeros');
+assert.deepEqual(figuresOf({ months: {} }, now), { as_of: '2026-10-22', week_done: 0, week_due: 0, prev_done: 0, prev_due: 0, month_done: 0, month_due: 0, run: 0 }, 'an empty tracker: zeros');
 
 // Trend and age, for the card.
 assert.equal(trendOf({ week_done: 18, week_due: 24, prev_done: 12, prev_due: 24 }), 'rising');

@@ -221,10 +221,10 @@ await rejects(as(B, 'select * from public.peek_invite($1)', [hashed(1)]), /not a
 assert.equal((await peek(A, 1)).state, 'self', 'your own card');
 assert.equal((await peek(B, 77)).state, 'gone', 'an unknown card');
 assert.equal(await accept(A, 1), 'self', "A can't befriend A");
-await rejects(as(B, 'select public.accept_invite($1, $2)', [h(1), 'everything']), /unknown level/, 'only the three levels');
+await rejects(as(B, 'select public.accept_invite($1, $2)', [h(1), 'everything']), /unknown level/, 'only the known levels');
 assert.equal(await accept(B, 1, 'none'), 'ok', 'B swaps cards, sharing nothing back');
 assert.equal(await accept(C, 1), 'gone', 'a card works once');
-assert.deepEqual((await as(A, 'select buddy_id, level from public.buddies')).rows, [{ buddy_id: B, level: 'doing' }], "the sender starts at How I'm doing");
+assert.deepEqual((await as(A, 'select buddy_id, level from public.buddies')).rows, [{ buddy_id: B, level: 'shared' }], 'the sender starts at My month and year');
 assert.deepEqual((await as(B, 'select buddy_id, level from public.buddies')).rows, [{ buddy_id: A, level: 'none' }], 'B chose Just buddies');
 await as(C, 'update public.profiles set tag_name = null, tag_code = null');
 await rejects(as(C, 'select public.create_invite($1)', [h(3)]), /tag first/, 'no card without a tag');
@@ -249,96 +249,74 @@ await rejects(db.query("insert into public.invites (token_hash, user_id, expires
 await rejects(db.query("insert into public.invites (token_hash, user_id, expires_at) values ($2, $1, now() + interval '30 days')", [A, hashed(30)]), /violates/, 'refused: invites last 7 days at most');
 assert.equal((await as(A, 'delete from public.invites where token_hash = $1', [hashed(10)])).affectedRows, 1, 'A takes a card back');
 
-// Sharing: each side sets only its own direction, and only the level and habits.
-await as(A, "update public.buddies set level = 'habits', habits = '{german,dsa}' where buddy_id = $1", [B]);
-assert.equal((await as(B, "update public.buddies set level = 'habits' where user_id = $1", [A])).affectedRows, 0, "B can't change what A shares");
+// Sharing (D-052): each side sets only its own direction, and only the level and names.
+await as(A, "update public.buddies set level = 'shared', names = true where buddy_id = $1", [B]);
+assert.equal((await as(B, "update public.buddies set level = 'shared', names = true where user_id = $1", [A])).affectedRows, 0, "B can't change what A shares");
 await rejects(as(B, 'update public.buddies set buddy_id = $1 where buddy_id = $2', [C, A]), /permission denied/, "B can't move a pairing to someone else");
 await rejects(as(B, 'insert into public.buddies (user_id, buddy_id) values ($1, $2)', [B, A]), /permission denied/, 'pairs are made only by accepting a card');
-await rejects(as(A, "update public.buddies set habits = '{\"Bad Slug\"}' where buddy_id = $1", [B]), /violates/, 'refused: habit ids only');
-await rejects(as(A, "update public.buddies set level = 'all' where buddy_id = $1", [B]), /violates/, 'refused: known levels only');
+for (const old of ['doing', 'habits', 'all']) {
+  await rejects(as(A, 'update public.buddies set level = $2 where buddy_id = $1', [B, old]), /violates/, `refused: level ${old}`);
+}
 
 // Figures: your own row only, and only the agreed shape.
-const fig = (habits) => ({ as_of: '2026-10-28', week_done: 18, week_due: 24, prev_done: 12, prev_due: 24, month_done: 70, month_due: 100, run: 9, habits: JSON.stringify(habits) });
-const putFig = (who, f, owner = who) => as(who, `insert into public.buddy_figures (user_id, as_of, week_done, week_due, prev_done, prev_due, month_done, month_due, run, habits)
-  values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) on conflict (user_id) do update set habits = excluded.habits, week_done = excluded.week_done`,
-[owner, f.as_of, f.week_done, f.week_due, f.prev_done, f.prev_due, f.month_done, f.month_due, f.run, f.habits]);
-await putFig(A, fig([{ slug: 'german', name: 'German', done: 12, due: 18 }, { slug: 'dsa', name: 'DSA', done: 3, due: 4 }]));
-await rejects(putFig(B, fig([]), A), /row-level security/, "B can't write A's figures");
+const fig = () => ({ as_of: '2026-10-28', week_done: 18, week_due: 24, prev_done: 12, prev_due: 24, month_done: 70, month_due: 100, run: 9 });
+const putFig = (who, f, owner = who) => as(who, `insert into public.buddy_figures (user_id, as_of, week_done, week_due, prev_done, prev_due, month_done, month_due, run)
+  values ($1, $2, $3, $4, $5, $6, $7, $8, $9) on conflict (user_id) do update set week_done = excluded.week_done`,
+[owner, f.as_of, f.week_done, f.week_due, f.prev_done, f.prev_due, f.month_done, f.month_due, f.run]);
+await putFig(A, fig());
+await rejects(putFig(B, fig(), A), /row-level security/, "B can't write A's figures");
 assert.equal((await as(B, 'select count(*)::int as n from public.buddy_figures')).rows[0].n, 0, "B can't read A's figures directly");
-for (const [habits, what] of [
-  [[{ slug: 'german', name: 'German', done: 12, due: 18, extra: 'x' }], 'no extra fields'],
-  [[{ slug: 'Bad Slug', name: 'German', done: 1, due: 2 }], 'habit ids only'],
-  [[{ slug: 'german', name: '', done: 1, due: 2 }], 'a name'],
-  [[{ slug: 'german', name: 'German', done: 5, due: 2 }], 'done never above due'],
-  [[{ slug: 'german', name: 'German', done: '1', due: 2 }], 'numbers are numbers'],
-  [['german'], 'objects only'],
-]) {
-  await rejects(putFig(A, fig(habits)), /violates|must be/, `refused figures: ${what}`);
-}
-await rejects(putFig(A, { ...fig([]), week_done: 30 }), /violates/, 'refused: done above due');
+await rejects(putFig(A, { ...fig(), week_done: 30 }), /violates/, 'refused: done above due');
 
-// What a buddy sees.
+// What a buddy sees: their figures, and their year through buddy_year(), from 'shared' only.
 const look = async (who, buddy) => (await as(who, 'select * from public.my_buddies() where buddy = $1', [buddy])).rows[0];
+const ym = (d) => (d instanceof Date ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}` : String(d).slice(0, 7));
+const year = async (who, buddy, y = 2026) => (await as(who, 'select * from public.buddy_year($1, $2)', [buddy, y])).rows;
 let seen = await look(B, A);
 assert.equal(seen.tag_name, 'Asha Rao', 'B sees A by tag');
-assert.equal(seen.their_level, 'habits', 'at the level A chose');
+assert.deepEqual([seen.their_level, seen.their_names], ['shared', true], 'at the level A chose, names shown');
 assert.deepEqual([seen.week_done, seen.week_due, seen.run], [18, 24, 9], "and A's totals");
-assert.deepEqual(seen.habits, [{ name: 'DSA', done: 3, due: 4 }, { name: 'German', done: 12, due: 18 }], 'and the habits A picked');
-assert.deepEqual((await look(C, A)).habits, [], "C, at How I'm doing, sees no habit names");
+assert.equal(ym(seen.first_month), '2026-10', 'and the first month B can open');
+let rows = await year(B, A);
+const german = rows.find((r) => r.habit === 'german');
+assert.deepEqual([german.name, german.color, ym(german.month), german.days.slice(0, 2)], ['German', '#C8302C', '2026-10', [1, 2]], "B sees A's habit, its setup and its ticks");
+assert.ok(rows.every((r) => !('time' in r)), 'never the times');
 await as(A, "update public.habits set private = true where slug = 'dsa'");
-seen = await look(B, A);
-assert.deepEqual(seen.habits.map((x) => x.name), ['German'], 'a private habit never shows, even if picked');
+rows = await year(B, A);
+assert.equal(rows.some((r) => r.habit === 'dsa'), false, 'a private habit never shows');
+assert.deepEqual(await year(B, A, 2020), [], 'nothing in a year without habits');
+assert.deepEqual(await year(B, A, 3000), [], 'nor years far ahead');
 
-// Day by day (D-051): a separate yes at "My habits", off until turned on; only picked, not private
-// habits; only this month, the next and the 11 before.
-{
-  const M = (await db.query("select date_trunc('month', current_date)::date::text as m")).rows[0].m;
-  await as(A, 'insert into public.months (user_id, month) values ($1, $2) on conflict do nothing', [A, M]);
-  await as(A, `insert into public.habit_months (user_id, slug, month, name, goal, cadence) values
-    ($1, 'german', $2, 'German', 20, 'daily'), ($1, 'dsa', $2, 'DSA', 8, 'daily'), ($1, 'h1', $2, 'Habit 1', 5, 'daily')`, [A, M]);
-  await as(A, "insert into public.ticks (user_id, slug, day) values ($1, 'german', $2), ($1, 'dsa', $2), ($1, 'h1', $2)", [A, M]);
-  const month = async (who, buddy, m = M) => (await as(who, 'select * from public.buddy_month($1, $2)', [buddy, m])).rows;
-  assert.deepEqual(await month(B, A), [], 'the days stay hidden until A says yes to them');
-  assert.equal((await look(B, A)).their_days, false, 'and my_buddies says so');
-  assert.equal((await as(B, 'update public.buddies set days = true where user_id = $1', [A])).affectedRows, 0, "B can't turn on A's days");
-  await as(A, 'update public.buddies set days = true where buddy_id = $1', [B]);
-  const rows = await month(B, A);
-  assert.deepEqual(rows.map((r) => [r.slug, r.name, r.color, r.goal, r.cadence, r.days]), [['german', 'German', '#C8302C', 20, 'daily', [1]]],
-    'B sees the picked habit, its setup and its days; not the private one, not one A didn\'t pick');
-  assert.equal((await look(B, A)).their_days, true, 'my_buddies says the days are shown');
-  assert.equal((await look(A, B)).my_days, true, 'and A sees that they show them');
-  assert.deepEqual(await month(C, A), [], "C, at How I'm doing, sees no days");
-  assert.deepEqual(await month(B, A, '2020-01-01'), [], 'not more than 11 months back');
-  assert.deepEqual(await month(B, A, `${M.slice(0, 8)}02`), [], 'months only, by their first day');
-  assert.deepEqual(await month(C, B), [], 'nobody sees a stranger\'s days');
-  await rejects(as('anon', 'select * from public.buddy_month($1, $2)', [A, M]), /permission denied/, 'visitors see no days');
-  await as(A, "update public.buddies set level = 'doing' where buddy_id = $1", [B]);
-  assert.deepEqual(await month(B, A), [], 'leaving My habits hides the days, even with the yes still stored');
-  assert.equal((await look(B, A)).their_days, false, 'and my_buddies agrees');
-  await as(A, "update public.buddies set level = 'habits', days = false where buddy_id = $1", [B]);
-  await as(A, 'delete from public.months where month = $1', [M]);
-}
-await as(A, "update public.buddies set level = 'doing' where buddy_id = $1", [B]);
-seen = await look(B, A);
-assert.deepEqual(seen.habits, [], "How I'm doing: no habit names");
-assert.equal(seen.week_done, 18, 'but the totals');
+// Names hidden: no names and no ids (made from names), only a number per habit for the year.
+await as(A, 'update public.buddies set names = false where buddy_id = $1', [B]);
+rows = await year(B, A);
+assert.ok(rows.every((r) => r.name === null && /^\d+$/.test(r.habit)), 'names hidden: neither names nor ids');
+assert.equal(new Set(rows.map((r) => r.habit)).size, rows.length, 'one number per habit in a month');
+assert.equal((await look(B, A)).their_names, false, 'my_buddies says names are hidden');
+assert.ok(rows.some((r) => String(r.days).startsWith('1,2')), 'the ticks are still there');
+
+// Just buddies: nothing about habits.
 await as(A, "update public.buddies set level = 'none' where buddy_id = $1", [B]);
 seen = await look(B, A);
-assert.deepEqual([seen.week_done, seen.as_of, seen.run, seen.habits], [null, null, null, []], 'Just buddies: nothing about habits');
-assert.equal((await look(A, B)).their_level, 'none', 'and B shares nothing back, as chosen');
+assert.deepEqual([seen.week_done, seen.as_of, seen.run, seen.first_month, seen.their_names], [null, null, null, null, false], 'Just buddies: nothing about habits');
+assert.deepEqual(await year(B, A), [], 'and no year');
+await as(A, "update public.buddies set level = 'shared', names = true where buddy_id = $1", [B]);
+assert.equal((await look(C, A)).their_level, 'shared', "C accepted A's card with an old level name; it became 'shared'");
+assert.deepEqual(await year(A, '00000000-0000-4000-8000-0000000000ff'), [], 'nobody sees a stranger');
 await rejects(as('anon', 'select * from public.my_buddies()'), /permission denied/, 'visitors see nothing');
+await rejects(as('anon', 'select * from public.buddy_year($1, 2026)', [A]), /permission denied/, 'nor any year');
 
 // Removing: both directions, at once, by either side.
-await as(A, "update public.buddies set level = 'habits' where buddy_id = $1", [B]);
 await as(B, 'select public.remove_buddy($1)', [A]);
 assert.equal(await look(B, A), undefined, 'B no longer sees A');
 assert.equal(await look(A, B), undefined, 'nor A sees B');
+assert.deepEqual(await year(B, A), [], 'nor their year');
 assert.equal((await db.query('select count(*)::int as n from public.buddies where (user_id = $1 and buddy_id = $2) or (user_id = $2 and buddy_id = $1)', [A, B])).rows[0].n, 0, 'both rows are gone');
 assert.ok(await look(B, C), "other pairs aren't touched");
-assert.equal(await look(B, A), undefined, 'and a stranger (A to B now) sees nothing');
 // Half a pair (only possible by hand) shows nothing.
 await db.query('delete from public.buddies where user_id = $1 and buddy_id = $2', [C, A]);
 assert.equal(await look(A, C), undefined, 'a pair needs both rows');
+assert.deepEqual(await year(A, C), [], 'and no year');
 
 // Gangs (D-030, D-044, D-046): a habit taken on together, each ticking their own; members see each
 // other's ticks on that one habit between the gang's dates, and nothing else.

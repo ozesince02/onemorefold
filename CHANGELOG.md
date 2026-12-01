@@ -3,6 +3,20 @@
 What changed, for people using the app. Why it changed lives in [docs/decisions.md](docs/decisions.md).
 Dates are when the work landed.
 
+## Unreleased
+
+### Changed
+- **A buddy's page is their Month and Year.** Open a buddy and switch between their Month and Year
+  tabs, exactly as they see their own, to look at but not tick. Times and wishes stay theirs.
+- **Two choices per buddy:** "Just buddies" or "My month and year", with a "Habit names" box that
+  decides whether they see your habit names or "Habit 1", "Habit 2". Private habits still never
+  show.
+- **Everyone sharing before moved up** to "My month and year": "My habits" with names, "How I'm
+  doing" without. If that's more than you want a buddy to see, choose "Just buddies" on their page.
+
+### Removed
+- The per-buddy habit picker and "Day by day too": a buddy now sees all but your private habits.
+
 ## 0.21.1 — 17 November 2026
 
 ### Fixed

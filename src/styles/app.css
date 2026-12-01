@@ -530,13 +530,25 @@ a.flock-row--new:hover { background: var(--bg); }
 .back-link { display: inline-flex; align-items: center; gap: 2px; margin-bottom: 6px; font-weight: 700; font-size: 15px; color: var(--link); text-decoration: none; }
 .back-link svg { width: 18px; height: 18px; }
 .back-link:hover { text-decoration: underline; }
-.buddy-title { display: flex; align-items: center; gap: 16px; }
-.buddy-title span { overflow-wrap: anywhere; }
-.buddy-figure-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 18px 28px; }
-.buddy-month-nav { display: flex; align-items: center; gap: 8px; }
-.buddy-share .choice { margin-bottom: 6px; }
-.share-habits { margin-top: 6px; }
-.share-habits em { font-style: normal; color: var(--ink-3); font-weight: 500; }
+/* A buddy's Month and Year (D-052): a slim header (back, their seal and name, the two tabs) above
+   the tracker's own views, drawn read-only. */
+.buddy-head { margin: 8px 0 4px; }
+.buddy-head .back-link { margin-bottom: 10px; }
+.buddy-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 12px 16px; background: var(--sheet); filter: var(--lift); }
+.buddy-who { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.buddy-who span { display: grid; gap: 2px; min-width: 0; }
+.buddy-who b { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.15; overflow-wrap: anywhere; }
+.buddy-who small { font-size: 14px; color: var(--ink-2); }
+.buddy-tabs { display: inline-flex; background: var(--bg-2); border-radius: 999px; padding: 4px; }
+.buddy-tabs a { display: inline-grid; place-items: center; min-height: 36px; padding: 0 18px; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; transition: background-color .2s; }
+.buddy-tabs a:hover { background: var(--bg-3); }
+.buddy-tabs a[aria-current="page"] { background: var(--inverse); color: var(--on-inverse); }
+.buddy-tabs a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.buddy-foot { margin-top: 24px; }
+.buddy-just { align-self: start; }
+.buddy-just h2 { font-size: 22px; margin-bottom: 8px; }
+.buddy-crane-mark { width: 120px; margin: 4px auto 8px; }
+.buddy-crane-mark .crane-mark { display: block; width: 100%; height: auto; }
 .share-days { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; margin-top: 12px; padding: 12px 8px 4px; border-top: 2px dashed var(--bg-3); font-size: 14px; line-height: 1.4; color: var(--ink-2); cursor: pointer; }
 .share-days input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
 .share-days b { color: var(--ink); }
@@ -615,8 +627,6 @@ a.flock-row--new:hover { background: var(--bg); }
   .flock-row-mark { grid-row: span 2; }
   .flock-row-side { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; justify-items: start; text-align: left; }
   .flock-row-side b { font-size: 15px; }
-  .buddy-figure-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .buddy-figures .panel-head { flex-wrap: wrap; }
   .flock-row-mark .gang-crane { width: 46px; }
   .flock-row-go { display: none; }
   .flock-handover .btn { grid-column: 1 / -1; justify-self: start; }
