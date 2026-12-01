@@ -8,7 +8,7 @@ import { hills, mountains, ring } from './ui/charts.js';
 import { daysLeftInYear, longestRun } from './ui/insights.js';
 import { clampKey, yearBounds, firstMonthKey, lastMonthKey, wishOf, foldedAt, yearToFold, closingHabits } from './lib/years.js';
 import { esc } from './lib/sanitize.js';
-import { CRANE_GOAL, CRANE_GOAL_TEXT } from './config.js';
+import { CRANE_GOAL, CRANE_GOAL_TEXT, SYNC_PULL_MS } from './config.js';
 import { createCraneStage } from './three/stage.js';
 import { startAuth, getClient } from './lib/auth.js';
 import { createAccountMenu } from './ui/account-menu.js';
@@ -44,17 +44,21 @@ let stage = null;
 let lastProgress = -1;
 
 // ---------- Routing: #/month/2026-10, #/year/2026, #/habits/2026-10, #/fold/2026, #/flock ----------
-// Flock also has a page per buddy and per gang (D-050): #/flock/buddy/<id>, #/flock/gang/<id>, and
-// #/flock/gang/new to start one.
+// Flock also has a page per gang (D-050), #/flock/gang/<id> and #/flock/gang/new to start one, and a
+// buddy's Month and Year (D-052): #/flock/buddy/<id>/month/2026-11, #/flock/buddy/<id>/year/2026.
 // Only months from the first one with habits up to next month can be opened (D-017); anything
 // else lands on the nearest month that can.
 function route() {
-  const [name = 'month', arg, id] = location.hash.replace(/^#\/?/, '').split('#')[0].split('/');
+  const [name = 'month', arg, id, tab, which] = location.hash.replace(/^#\/?/, '').split('#')[0].split('/');
   const state = store.get();
   const current = monthKey(now.y, now.m);
   if (name === 'flock') {
     const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-    if (arg === 'buddy' && uuid.test(id || '')) return { name, sub: 'buddy', id };
+    if (arg === 'buddy' && uuid.test(id || '')) {
+      if (tab === 'year' && /^\d{4}$/.test(which || '')) return { name, sub: 'buddy', id, tab, year: Number(which) };
+      if (tab === 'month' && /^\d{4}-(0[1-9]|1[0-2])$/.test(which || '')) return { name, sub: 'buddy', id, tab, key: which };
+      return { name, sub: 'buddy', id, tab: 'month', key: current };
+    }
     if (arg === 'gang' && (id === 'new' || uuid.test(id || ''))) return { name, sub: 'gang', id };
     return { name };
   }
@@ -70,7 +74,9 @@ function route() {
 }
 
 // The address that matches a route, so a corrected route doesn't leave a wrong URL behind.
-const hashOf = (r) => (r.name === 'flock' ? `#/flock${r.sub ? `/${r.sub}/${r.id}` : ''}` : `#/${r.name}/${r.key || r.year}`);
+const hashOf = (r) => (r.name !== 'flock' ? `#/${r.name}/${r.key || r.year}`
+  : r.sub === 'buddy' ? `#/flock/buddy/${r.id}/${r.tab}/${r.tab === 'year' ? r.year : r.key}`
+    : `#/flock${r.sub ? `/${r.sub}/${r.id}` : ''}`);
 
 // ---------- Render ----------
 let queued = false;
@@ -104,7 +110,8 @@ function render() {
 
   $$('.views a').forEach((a) => {
     const v = a.dataset.view;
-    a.href = v === 'flock' ? '#/flock' : v === 'year' ? `#/year/${r.year || (r.key ? parseKey(r.key).y : now.y)}` : `#/${v}/${r.key || monthKey(now.y, now.m)}`;
+    const own = r.name !== 'flock';
+    a.href = v === 'flock' ? '#/flock' : v === 'year' ? `#/year/${own ? (r.year || (r.key ? parseKey(r.key).y : now.y)) : now.y}` : `#/${v}/${own && r.key ? r.key : monthKey(now.y, now.m)}`;
     if (v === r.name || (v === 'year' && r.name === 'fold')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   $('[data-cranes-chip]').innerHTML = `<b>${year.cranes}</b> cranes in ${now.y}`;
@@ -112,8 +119,8 @@ function render() {
   if (r.name === 'year') view.innerHTML = yearView(r.year);
   else if (r.name === 'fold') view.innerHTML = foldView(r.year);
   else if (r.name === 'habits') view.innerHTML = habitsView(r.key);
-  else if (r.name === 'flock') view.innerHTML = flock.render(r);
-  else view.innerHTML = monthView(r.key, year);
+  else if (r.name === 'flock') view.innerHTML = flock.render(r, { month: monthView, year: yearView });
+  else view.innerHTML = monthView(r.key);
 
   placeCrane();
   const grid = $('.grid-scroll', view);
@@ -131,23 +138,42 @@ function placeCrane() {
   if (p !== lastProgress) { stage.setProgress(p, lastProgress >= 0); lastProgress = p; }
 }
 
+// ---------- Whose tracker a view draws (D-052) ----------
+// The Month and Year views draw your own tracker, or a buddy's, read-only: nothing to tick, no
+// times, no wish, none of your own bars. A buddy's source comes from Flock (src/ui/flock.js).
+const mine = {
+  own: true,
+  state: () => store.get(),
+  view: (key) => store.view(key),
+  color: (id) => store.color(id),
+  first: () => firstMonthKey(store.get(), now),
+  firstYear: () => yearBounds(store.get(), now).first,
+  monthHref: (key) => `#/month/${key}`,
+  yearHref: (y) => `#/year/${y}`,
+  title: (text) => text,
+};
+
 // ---------- Month ----------
-function monthView(key, year) {
+function monthView(key, src = mine) {
   const { y, m } = parseKey(key);
-  const state = store.get();
-  const month = store.view(key);
+  const month = src.view(key);
   const s = monthStats(month, y, m, now);
   const isCurrent = s.isCurrent;
-  const color = (id) => store.color(id);
+  const color = (id) => src.color(id);
 
   const nav = `<div class="month-nav">
       ${viewSwitch()}
-      ${stepLink('month', key, -1, icon.prev)}
-      ${isCurrent ? '' : `<a class="icon-btn" href="#/month/${monthKey(now.y, now.m)}">This month</a>`}
-      ${stepLink('month', key, 1, icon.next)}
+      ${stepLink(key, -1, icon.prev, src)}
+      ${isCurrent ? '' : `<a class="icon-btn" href="${src.monthHref(monthKey(now.y, now.m))}">This month</a>`}
+      ${stepLink(key, 1, icon.next, src)}
     </div>`;
+  const title = src.title(`${monthName(m)} ${y}`);
 
   if (!s.habits.length) {
+    if (!src.own) {
+      return `<div class="title-row"><h1>${esc(title)}</h1><p class="finding">Nothing to show in ${monthName(m)}.</p>${nav}</div>
+        <section class="panel empty-state"><h2>A blank sheet</h2><p>No habits in this month, or only private ones.</p></section>`;
+    }
     return `<div class="title-row"><h1>${monthName(m)} ${y}</h1><p class="finding">No habits in this month yet.</p>${nav}</div>
       <section class="panel empty-state"><h2>An empty sheet of paper</h2><p>Add the habits you want to fold this month.</p><a class="btn" href="#/habits/${key}">Add habits</a></section>`;
   }
@@ -163,10 +189,25 @@ function monthView(key, year) {
     : `<strong>${s.total.done} folds</strong>: ${say(monthWords)}. ${esc(lead.name)} leads at ${say(leadWords)}; ${esc(best.name)} had the longest run, ${best.longest} days.`;
 
   const blocks = [];
+  if (!src.own) {
+    // A buddy's month: the same sheet, to look at. Their cranes this year stand in for the 3D one.
+    const ys = yearStats(src.state(), y, now);
+    blocks.push(summaryPanel(s, color));
+    blocks.push(`<section class="panel span-4 buddy-cranes"><div class="panel-head"><h2>Cranes in ${y}</h2></div>
+      <div class="buddy-crane-mark">${craneMark()}</div><p class="crane-count">${ys.cranes}<small>of ${CRANE_GOAL_TEXT} cranes</small></p></section>`);
+    blocks.push(figuresPanel(s));
+    blocks.push(gridPanel(key, s, color, src));
+    blocks.push(dailyPanel(s));
+    blocks.push(weeklyPanel(s));
+    blocks.push(rankedPanel(s, color, 'span-12'));
+    return `<div class="title-row"><h1>${esc(title)}</h1><p class="finding">${finding}</p>${nav}</div>
+      <div class="board">${blocks.join('')}</div>`;
+  }
+  const year = yearStats(store.get(), now.y, now);
   blocks.push(isCurrent ? todayPanel(key, s, color) : summaryPanel(s, color));
   blocks.push(cranePanel(s, year));
   blocks.push(figuresPanel(s));
-  blocks.push(gridPanel(key, s, color));
+  blocks.push(gridPanel(key, s, color, src));
   blocks.push(dailyPanel(s));
   blocks.push(weeklyPanel(s));
   const timed = s.habits.filter((h) => h.time);
@@ -182,14 +223,14 @@ function monthView(key, year) {
 }
 
 // Previous / next month: a link while there is somewhere to go, a disabled button at the ends.
-function stepLink(name, key, delta, glyph) {
+function stepLink(key, delta, glyph, src = mine, name = 'month') {
   const { y, m } = parseKey(key);
   const to = shiftMonth(y, m, delta);
   const toKey = monthKey(to.y, to.m);
   const label = `${monthName(to.m)} ${to.y}`;
-  const open = delta < 0 ? toKey >= firstMonthKey(store.get(), now) : toKey <= lastMonthKey(now);
+  const open = delta < 0 ? toKey >= src.first() : toKey <= (src.own ? lastMonthKey(now) : monthKey(now.y, now.m));
   return open
-    ? `<a class="icon-btn" href="#/${name}/${toKey}" aria-label="${label}">${glyph}</a>`
+    ? `<a class="icon-btn" href="${name === 'month' ? src.monthHref(toKey) : `#/${name}/${toKey}`}" aria-label="${label}">${glyph}</a>`
     : `<button class="icon-btn" type="button" disabled aria-label="${label}">${glyph}</button>`;
 }
 
@@ -332,9 +373,9 @@ function liveRun(s) {
   return `<div><p class="big">${r.run.n}<small> ${unit}</small></p><p class="label">longest run going: ${esc(r.h.name)}</p></div>`;
 }
 
-function gridPanel(key, s, color) {
+function gridPanel(key, s, color, src = mine) {
   const { y, m } = s;
-  const state = store.get();
+  const state = src.state();
   const todayCol = s.isCurrent ? now.d : 0;
   const days = Array.from({ length: s.days }, (_, i) => i + 1);
   const isWeekend = (d) => [0, 6].includes(weekday(y, m, d));
@@ -377,13 +418,14 @@ function gridPanel(key, s, color) {
       if (h.due[i] === 'rest' && !c) return `<td class="${d === todayCol ? 'is-today' : ''}"><span class="cell rest" title="Rest day: ${esc(h.name)} isn't due"></span></td>`;
       const future = s.isCurrent ? d > now.d : s.lastDay === 0;
       const kind = h.due[i] === 'flex' ? ' flex' : '';
+      if (!src.own) return `<td class="${d === todayCol ? 'is-today' : ''}"><span class="cell${kind}${c ? ' is-on' : ''}${future ? ' future' : ''}" role="img" aria-label="${esc(label)}: ${c ? 'ticked' : future ? 'still to come' : 'not ticked'}"></span></td>`;
       return `<td class="${d === todayCol ? 'is-today' : ''}"><button class="cell${kind}${future ? ' future' : ''}" type="button" aria-pressed="${c}" aria-label="${esc(label)}" data-toggle="${h.id}:${d}" data-focus="cell:${h.id}:${d}" data-r="${h.id}" data-d="${d}"></button></td>`;
     }).join('');
     const sched = cadenceOf(h) === 'daily' ? '' : `${esc(describe(h))} · `;
     const runCell = run === null ? '<td class="sum muted">—</td>'
       : `<td class="sum" title="${runWords(run)}">${run.n}${run.unit === 'day' || !run.n ? '' : `<small>${run.unit === 'week' ? 'wk' : 'mo'}</small>`}</td>`;
     return `<tr style="--c:${color(h.id)}">
-      <th class="h-name" scope="row"><div class="h-name-inner"><i></i><b title="${esc(h.name)}">${esc(h.name)}</b><small>${store.challengeOf(h.id) ? '<span class="gang-mark">gang</span> ' : ''}${h.time ? `${esc(h.time)} · ` : ''}${sched}goal ${h.goal}</small></div></th>
+      <th class="h-name" scope="row"><div class="h-name-inner"><i></i><b title="${esc(h.name)}">${esc(h.name)}</b><small>${src.own && store.challengeOf(h.id) ? '<span class="gang-mark">gang</span> ' : ''}${h.time ? `${esc(h.time)} · ` : ''}${sched}goal ${h.goal}</small></div></th>
       ${cells}${cols.map(([, , cell]) => cell(h)).join('')}
       ${runCell}<td class="sum">${h.longest}</td></tr>`;
   }).join('');
@@ -392,9 +434,9 @@ function gridPanel(key, s, color) {
   const barRow = `<tr><th scope="row">Score</th>${s.perDay.map((d) => `<td><div class="day-bar${d.goal && d.done === d.goal ? ' perfect' : ''}" title="${d.done} of ${d.goal}"><span style="height:${Math.round(d.pct * 100)}%"></span></div></td>`).join('')}<td colspan="${nSum}"></td></tr>`;
 
   return `<section class="panel grid-panel span-12" aria-labelledby="grid-h">
-    <div class="panel-head"><h2 id="grid-h">The month</h2><p>Tap a square to tick it. Arrow keys move around.</p></div>
+    <div class="panel-head"><h2 id="grid-h">The month</h2><p>${src.own ? 'Tap a square to tick it. Arrow keys move around.' : 'To look at, not to tick'}</p></div>
     <div class="grid-scroll">
-      <table class="habit-grid" data-grid>
+      <table class="habit-grid${src.own ? '' : ' is-readonly'}"${src.own ? ' data-grid' : ''}>
         <colgroup><col class="c-name">${days.map(() => '<col class="c-day">').join('')}${'<col class="c-sum">'.repeat(nSum)}</colgroup>
         <thead>${head1}${head2}${head3}</thead>
         <tbody>${rows}</tbody>
@@ -452,8 +494,8 @@ function dayPanel(key, s, color) {
 }
 
 // ---------- Year ----------
-function yearView(y) {
-  const state = store.get();
+function yearView(y, src = mine) {
+  const state = src.state();
   const ys = yearStats(state, y, now);
   const v = pctView();
   const lead = shown(v)[0];
@@ -470,13 +512,13 @@ function yearView(y) {
     const key = monthKey(y, x.m);
     const month = state.months[key];
     if (!month || !month.habits.length) {
-      const reachable = key >= firstMonthKey(state, now) && key <= lastMonthKey(now);
-      const inner = `<h3>${monthName(x.m)}<span>—</span></h3><p>${key > monthKey(now.y, now.m) ? 'Still ahead' : 'Not started'}</p>`;
-      return reachable ? `<a class="month-card empty" href="#/month/${key}">${inner}</a>` : `<div class="month-card empty">${inner}</div>`;
+      const reachable = key >= src.first() && key <= (src.own ? lastMonthKey(now) : monthKey(now.y, now.m));
+      const inner = `<h3>${monthName(x.m)}<span>—</span></h3><p>${key > monthKey(now.y, now.m) ? 'Still ahead' : src.own ? 'Not started' : 'Nothing to show'}</p>`;
+      return reachable ? `<a class="month-card empty" href="${src.monthHref(key)}">${inner}</a>` : `<div class="month-card empty">${inner}</div>`;
     }
     const s = monthStats(month, y, x.m, now);
-    const heat = s.habits.map((h) => h.cells.map((c) => `<i class="${c ? 'on' : ''}" style="--c:${store.color(h.id)}"></i>`).join('')).join('');
-    return `<a class="month-card" href="#/month/${key}"><h3>${monthName(x.m)}<span title="${v === 'both' ? 'Days · goal' : of[lead]}">${rateText(x)}</span></h3>
+    const heat = s.habits.map((h) => h.cells.map((c) => `<i class="${c ? 'on' : ''}" style="--c:${src.color(h.id)}"></i>`).join('')).join('');
+    return `<a class="month-card" href="${src.monthHref(key)}"><h3>${monthName(x.m)}<span title="${v === 'both' ? 'Days · goal' : of[lead]}">${rateText(x)}</span></h3>
       <div class="heat" style="grid-template-columns:repeat(${s.days},minmax(0,1fr))" aria-hidden="true">${heat}</div>
       <p>${s.total.done} of ${s.total.possible} ticks · ${s.perfectDays} perfect day${s.perfectDays === 1 ? '' : 's'}</p></a>`;
   }).join('');
@@ -488,9 +530,9 @@ function yearView(y) {
     return `<li class="${r === null ? 'muted' : ''}"><span class="long">${monthShort(x.m)}</span><span class="short">${monthShort(x.m)[0]}</span><b>${main}</b>${extra}</li>`;
   };
   const rangeNote = { days: 'Ticks against the days in each month (so far, for this one)', goal: 'Ticks against each month\'s goals', both: 'Mountains show days; the goal figure sits under each month' }[v];
-  return `<div class="title-row"><h1>${y}</h1><p class="finding">${finding}</p>
-      <div class="month-nav">${viewSwitch()}${yearStep(y, -1, icon.prev)}${yearStep(y, 1, icon.next)}</div></div>
-    ${yearSlip(y, ys)}
+  return `<div class="title-row"><h1>${esc(src.title(String(y)))}</h1><p class="finding">${finding}</p>
+      <div class="month-nav">${viewSwitch()}${yearStep(y, -1, icon.prev, src)}${yearStep(y, 1, icon.next, src)}</div></div>
+    ${src.own ? yearSlip(y, ys) : ''}
     <div class="board">
       <section class="panel span-12" aria-labelledby="range-h">
         <div class="panel-head"><h2 id="range-h">Success rate by month</h2><p>${rangeNote}</p></div>
@@ -501,15 +543,15 @@ function yearView(y) {
       <section class="panel span-3"><p class="big">${percent(sum.average)}</p><p class="label">average month, ${of[lead]}</p></section>
       <section class="panel span-3"><p class="big">${sum.best ? monthShort(sum.best.m) : '—'}</p><p class="label">best month${sum.best ? `, ${percent(sum.bestRate)} ${of[lead]}` : ''}</p></section>
       <section class="panel span-3"><p class="big">${perfect}</p><p class="label">perfect days</p></section>
-      ${flock.stampBook(y)}
+      ${src.own ? flock.stampBook(y) : ''}
       <div class="span-12"><h2 class="visually-hidden">Months</h2><div class="months">${cards}</div></div>
     </div>`;
 }
 
-function yearStep(y, delta, glyph) {
+function yearStep(y, delta, glyph, src = mine) {
   const to = y + delta;
-  return to >= yearBounds(store.get(), now).first && to <= now.y
-    ? `<a class="icon-btn" href="#/year/${to}" aria-label="${to}">${glyph}</a>`
+  return to >= src.firstYear() && to <= now.y
+    ? `<a class="icon-btn" href="${src.yearHref(to)}" aria-label="${to}">${glyph}</a>`
     : `<button class="icon-btn" type="button" disabled aria-label="${to}">${glyph}</button>`;
 }
 
@@ -624,7 +666,7 @@ function habitsView(key) {
 
   return `<div class="title-row"><h1>Habits for ${monthName(m)}</h1>
       <p class="finding">Changes apply to ${monthName(m)} ${y}. A new month starts with the habits of the month before, so set it up once.</p>
-      <div class="month-nav">${stepLink('habits', key, -1, icon.prev)}<a class="icon-btn" href="#/month/${key}">Back to the month</a>${stepLink('habits', key, 1, icon.next)}</div></div>
+      <div class="month-nav">${stepLink(key, -1, icon.prev, mine, 'habits')}<a class="icon-btn" href="#/month/${key}">Back to the month</a>${stepLink(key, 1, icon.next, mine, 'habits')}</div></div>
     <div class="board">
       <section class="span-8" aria-labelledby="list-h">
         <h2 id="list-h" class="visually-hidden">This month's habits</h2>
@@ -712,7 +754,7 @@ const menu = createAccountMenu($('[data-account]'), { page: 'app', onChoose: cho
 
 // Flock (D-044): buddies, as name cards. A card handed over by link is picked up before anything draws.
 captureCard();
-const flock = createFlock({ view, store, getClient, toast, rerender: scheduleRender, drawNow: () => render(), openAccount: () => menu.open(), today });
+const flock = createFlock({ view, store, getClient, toast, rerender: scheduleRender, openAccount: () => menu.open(), today });
 flock.captureStart();
 wireCraneNotes(view);
 wireReorder(view, (ids) => store.reorderHabits(route().key, ids));
@@ -1249,5 +1291,5 @@ setTimeout(() => startAuth(onAccount, toast), 0);
 // Back online, or back to this tab: send what's queued and fetch what other devices changed.
 window.addEventListener('online', () => sync.pull());
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync.pull(); });
-setInterval(() => { if (document.visibilityState === 'visible') sync.pull(); }, 5 * 60 * 1000);
+setInterval(() => { if (document.visibilityState === 'visible') sync.pull(); }, SYNC_PULL_MS);
 if (!reduced) gsap.from('.panel, .title-row', { opacity: 0, y: 18, duration: 0.6, stagger: 0.05, ease: 'power3.out', clearProps: 'opacity,transform' });

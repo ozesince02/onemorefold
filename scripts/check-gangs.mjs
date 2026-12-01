@@ -1,7 +1,7 @@
 // Gangs (D-046): what a gang shows is worked out from members' ticks with the tracker's own
-// schedule maths; who has folded, who hasn't yet, the stamps, and the gang link through sync.
+// schedule maths; who has folded, who hasn't yet, the board, and the gang link through sync.
 import assert from 'node:assert/strict';
-import { groupGangs, gangStatus, stampRows, namesText, endFor } from '../src/lib/gangs.js';
+import { groupGangs, gangStatus, namesText, endFor } from '../src/lib/gangs.js';
 import { cleanState } from '../src/lib/sanitize.js';
 import { stateToRows, rowsToState, mergeStates } from '../src/lib/sync/rows.js';
 
@@ -58,11 +58,6 @@ s = gangStatus(swim, { y: 2026, m: 11, d: 6 });
 assert.equal(s.period, 'week');
 assert.deepEqual([s.folded.map((x) => x.name), s.waiting.map((x) => x.name)], [['oze'], ['Asha']], 'three times this week: oze has, Asha not yet');
 
-// Stamps: the last 7 days, each member stamped or not, rest days marked.
-const stamps = stampRows(gang, { y: 2026, m: 11, d: 5 });
-assert.deepEqual(stamps.map((r) => r.key), ['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05'], 'nothing before the start');
-assert.deepEqual(stamps[4].stamped, [true, true, false, false]);
-assert.equal(stampRows(gym, { y: 2026, m: 11, d: 5 }).find((r) => r.key === '2026-11-03').rest, true, 'rest days are marked');
 assert.equal(endFor('2026-11-01', 7), '2026-11-07', 'a week ends on the 7th day');
 assert.equal(endFor('2026-12-28', 7), '2027-01-03', 'across the year');
 

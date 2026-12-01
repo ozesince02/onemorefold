@@ -161,22 +161,21 @@ There's no search: you can only add someone by sending them a link.
 - **Limits:** up to 50 buddies and 10 unused invites at a time.
 
 ### What a buddy sees
-Each person chooses, for each buddy, one of three levels. The two sides choose separately: I can
-share my habits with you while you share only your consistency with me.
+Each person chooses, for each buddy, one of two levels (D-052, 2 Dec 2026; there were three
+before). The two sides choose separately.
 
 | Level | Your buddy sees |
 | --- | --- |
 | **Just buddies** | That you're buddies, and your name. Nothing about your habits. |
-| **How I'm doing** | Your consistency: due habits done over the last 7 and 30 days ("18 of 24 due, last 7 days"), whether it's rising or falling, and your longest current run. No habit names. |
-| **My habits** | The above, plus the habits you pick for that buddy, each with its name and progress this month ("German: 12 of 18 due"); and, if you say yes, the days you ticked them, as your Month tab shows them (D-051). |
+| **My month and year** | Your Month and Year tabs as you see them, read-only: every habit except private ones, its colour, goal, schedule and ticks. Habit names only if you tick "Habit names"; otherwise "Habit 1", "Habit 2". |
 
 - **Private habits:** any habit can be marked private, and is then never shown to any buddy at any
   level, nor counted by name.
-- **Default for a new buddy:** "How I'm doing". You can change it at any time, for each buddy.
+- **Default for a new buddy:** the one who sends the card starts at "My month and year", names
+  hidden; the one accepting picks. You can change it at any time, for each buddy.
 - **Tags, not emails:** buddies see your user tag (below). Your email is never shown to them.
-- **Figures, not grids** (changed 17 Nov 2026, D-051): buddies see totals and trends, never times
-  or wishes. At "My habits", someone may now also show the days they ticked the habits they picked,
-  as a separate yes that starts off for everyone who chose "My habits" before.
+- **Figures, not grids** (changed 17 Nov 2026, D-051, and again 2 Dec 2026, D-052): at "My month
+  and year" buddies see your days, as your own tabs show them; never times or wishes.
   This changes an earlier rule ("misses are never shown to buddies", [data-storage.md](data-storage.md)):
   the owner wants a buddy to notice when someone is struggling, so consistency is shown, but only as
   a total over days, never as a list of the days that were missed.

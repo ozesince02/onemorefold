@@ -172,6 +172,9 @@ async function run(now: Date) {
   }
   await db.from('push_log').delete().lt('day', logCutoff(now));
   await db.from('push_actions').delete().lt('expires_at', now.toISOString());
+  // Buddy and gang cards that were used, declined or ran out: the privacy notice keeps their hash
+  // only until then (D-052 tidying, 2 Dec 2026).
+  await db.from('invites').delete().or(`used_at.not.is.null,expires_at.lt.${now.toISOString()}`);
   return total;
 }
 

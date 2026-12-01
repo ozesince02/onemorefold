@@ -7,6 +7,18 @@
 
 export const PATCHES = [
   {
+    version: '0.22',
+    date: '2026-12-02',
+    title: 'Look over a buddy’s shoulder',
+    sticker: 'ノゾキ',
+    notes: [
+      ['A buddy is their Month and Year.', 'Open a buddy and flip between their Month and Year tabs, the same pages they see. You can look, but no ticking for them, however tempting.'],
+      ['Two choices, one box.', '"Just buddies" or "My month and year", plus a Habit names box. Leave it off and they see Habit 1, Habit 2, like a spy novel with very boring code names.'],
+      ['Heads up: sharing moved up.', 'If you shared "How I\'m doing" or "My habits" before, buddies now see your month and year (names hidden if you only shared totals). Too much? Pick "Just buddies" on their page. Private habits still never show.'],
+      ['Tidier inside.', 'Old cards that were used or ran out are swept away now, as promised, and a pile of code nobody used went in the recycling.'],
+    ],
+  },
+  {
     version: '0.21',
     date: '2026-11-17',
     title: 'Roll the dice (there are no dice)',

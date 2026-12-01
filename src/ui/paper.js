@@ -30,7 +30,7 @@ function tornPolygon(w, h, { edges = 'trbl', amp = 7, step = 14, seed = 1 }) {
   return `polygon(${pts.join(',')})`;
 }
 
-const torn = new Map();
+const torn = new WeakMap(); // forgets elements once they leave the page
 const ro = typeof ResizeObserver !== 'undefined'
   ? new ResizeObserver((entries) => entries.forEach((e) => applyTear(e.target)))
   : null;

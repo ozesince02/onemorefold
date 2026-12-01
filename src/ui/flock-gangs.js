@@ -34,7 +34,7 @@ const seal = (code, extra = '') => `<span class="hanko${extra}" data-len="${Stri
 const lengthOf = (a, b) => Math.round((Date.UTC(...ymd(b)) - Date.UTC(...ymd(a))) / 86400000) + 1;
 const ymd = (k) => { const { y, m, d } = parseDay(k); return [y, m - 1, d]; };
 
-export const GANG_PAPERS = ['ai', 'matcha', 'yamabuki', 'sakura', 'sora', 'kraft'];
+const GANG_PAPERS = ['ai', 'matcha', 'yamabuki', 'sakura', 'sora', 'kraft'];
 const go = (hash) => { location.hash = hash; };
 export const CHEVRON = '<svg class="flock-row-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export const BACK = '<a class="back-link" href="#/flock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Flock</a>';

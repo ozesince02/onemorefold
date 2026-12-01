@@ -59,7 +59,7 @@ so a yellow sheet never glares).
 - **Fixed objects** look the same in every theme: the fake Google Sheets scrap and the wooden story
   scroll. Their lines are marked `theme-fixed` (a whole file: `/* theme-fixed file`).
 - **Things drawn outside CSS** (the 3D crane, canvases) read a token with `token('sheet')` from
-  `src/lib/theme.js`, and can redraw on `onThemeChange()`.
+  `src/lib/theme.js`.
 - Each habit owns one paper colour (`store.color(id)`); it marks that habit everywhere. Text on a
   habit colour uses `inkOn(hex)` from `src/ui/paper.js`.
 - No gradients, no glows, no violet. Halftone dots are an SVG pattern, not a gradient.
@@ -145,9 +145,12 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
     Under 480px the standing moves under the name and the chevron goes.
   - **The end of a list:** a dashed slip with a dashed "+" ring ("Start a gang", "Hand over your
     card").
-- **Flock pages** (D-050): a back link ("‹ Flock") above the title. A buddy's page puts their seal
-  beside their name; their month uses the Month tab's grid with `.is-readonly` (cells are images,
-  ticked = `.is-on`, nothing to press).
+- **Flock pages** (D-050): a back link ("‹ Flock") above the title.
+- **A buddy's Month and Year** (D-052): a slim sheet bar (`.buddy-bar`) with their seal, name and
+  what they share, and Month / Year tabs (`.buddy-tabs`, like the Days/Goal switch) on the right.
+  Below it, the tracker's own Month or Year view, titled "Asha's November 2026", read-only: the
+  grid's cells are images (`.is-readonly`, ticked = `.is-on`), and a "Cranes in 2026" panel with a
+  flat crane mark stands where the 3D crane would be. What you share with them sits at the end.
 - **Sugoroku board** (`.sugoroku`, `src/ui/sugoroku.js`, D-050): squares in rows of seven on a
   `--bg` board, snaking back and forth, joined by a dotted `--ink-3` path drawn behind them.
   - **Everyone folded:** the square takes a tint of a paper (sora, sakura, matcha, yamabuki in turn,
