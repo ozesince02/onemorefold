@@ -44,7 +44,7 @@
 .panel h2 { font-size: 20px; line-height: 1.15; letter-spacing: 0; }
 .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
 .panel-head p { color: var(--ink-2); font-size: 15px; }
-.span-12 { grid-column: span 12; } .span-8 { grid-column: span 8; } .span-7 { grid-column: span 7; } .span-6 { grid-column: span 6; }
+.span-12 { grid-column: span 12; } .span-8 { grid-column: span 8; } .span-6 { grid-column: span 6; }
 .span-5 { grid-column: span 5; } .span-4 { grid-column: span 4; } .span-3 { grid-column: span 3; }
 
 /* Today */
@@ -351,7 +351,7 @@ td.is-today .cell:not([aria-pressed="true"]):not(.is-on) { outline: 2px solid va
   .fold-form.span-4 { grid-column: 1 / -1; }
   .fold-keep { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
   .span-5, .span-4, .span-3 { grid-column: span 6; }
-  .span-8, .span-7, .span-6 { grid-column: span 12; }
+  .span-8, .span-6 { grid-column: span 12; }
   .crane-panel { grid-row: span 1; }
   .months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .edit-row { grid-template-columns: 40px minmax(0, 1fr) 110px 84px 84px; }
@@ -367,7 +367,7 @@ td.is-today .cell:not([aria-pressed="true"]):not(.is-on) { outline: 2px solid va
   .title-row { grid-template-columns: 1fr; }
   .month-nav { grid-row: auto; grid-column: 1; }
   .board { gap: 16px; }
-  .span-12, .span-8, .span-7, .span-6, .span-5, .span-4, .span-3 { grid-column: 1 / -1; }
+  .span-12, .span-8, .span-6, .span-5, .span-4, .span-3 { grid-column: 1 / -1; }
   .panel { padding: 18px 16px 20px; }
   .grid-panel .panel-head, .grid-scroll, .grid-legend { padding-left: 16px; padding-right: 16px; }
   .habit-grid { min-width: 980px; }

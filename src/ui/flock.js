@@ -502,5 +502,5 @@ export function createFlock({ view, store, getClient, toast, rerender, openAccou
     return true;
   }
 
-  return { render, onAccount, refresh, captureStart, stampBook: (year) => (signedIn() && loaded ? gangs.stampBook(year) : ''), onStore: () => publish(5000), hasCard: () => Boolean(card.token || readCard()) };
+  return { render, onAccount, refresh, captureStart, stampBook: (year) => (signedIn() && loaded ? gangs.stampBook(year) : ''), onStore: () => publish(5000) };
 }

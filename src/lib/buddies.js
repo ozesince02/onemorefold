@@ -15,7 +15,6 @@ export const LEVEL_HINTS = {
   habits: 'The totals, plus the habits you pick: their names, this month so far and, only if you turn it on, which days you ticked them.',
 };
 export const BUDDY_LIMIT = 50;
-export const INVITE_LIMIT = 10;
 export const INVITE_DAYS = 7;
 
 // Done and due over `days` days ending on `end` ({ y, m, d }), counted as the month grid's daily

@@ -8,7 +8,7 @@ import { hills, mountains, ring } from './ui/charts.js';
 import { daysLeftInYear, longestRun } from './ui/insights.js';
 import { clampKey, yearBounds, firstMonthKey, lastMonthKey, wishOf, foldedAt, yearToFold, closingHabits } from './lib/years.js';
 import { esc } from './lib/sanitize.js';
-import { CRANE_GOAL, CRANE_GOAL_TEXT } from './config.js';
+import { CRANE_GOAL, CRANE_GOAL_TEXT, SYNC_PULL_MS } from './config.js';
 import { createCraneStage } from './three/stage.js';
 import { startAuth, getClient } from './lib/auth.js';
 import { createAccountMenu } from './ui/account-menu.js';
@@ -712,7 +712,7 @@ const menu = createAccountMenu($('[data-account]'), { page: 'app', onChoose: cho
 
 // Flock (D-044): buddies, as name cards. A card handed over by link is picked up before anything draws.
 captureCard();
-const flock = createFlock({ view, store, getClient, toast, rerender: scheduleRender, drawNow: () => render(), openAccount: () => menu.open(), today });
+const flock = createFlock({ view, store, getClient, toast, rerender: scheduleRender, openAccount: () => menu.open(), today });
 flock.captureStart();
 wireCraneNotes(view);
 wireReorder(view, (ids) => store.reorderHabits(route().key, ids));
@@ -1249,5 +1249,5 @@ setTimeout(() => startAuth(onAccount, toast), 0);
 // Back online, or back to this tab: send what's queued and fetch what other devices changed.
 window.addEventListener('online', () => sync.pull());
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync.pull(); });
-setInterval(() => { if (document.visibilityState === 'visible') sync.pull(); }, 5 * 60 * 1000);
+setInterval(() => { if (document.visibilityState === 'visible') sync.pull(); }, SYNC_PULL_MS);
 if (!reduced) gsap.from('.panel, .title-row', { opacity: 0, y: 18, duration: 0.6, stagger: 0.05, ease: 'power3.out', clearProps: 'opacity,transform' });
