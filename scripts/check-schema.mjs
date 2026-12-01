@@ -294,6 +294,16 @@ assert.ok(rows.every((r) => r.name === null && /^\d+$/.test(r.habit)), 'names hi
 assert.equal(new Set(rows.map((r) => r.habit)).size, rows.length, 'one number per habit in a month');
 assert.equal((await look(B, A)).their_names, false, 'my_buddies says names are hidden');
 assert.ok(rows.some((r) => String(r.days).startsWith('1,2')), 'the ticks are still there');
+{
+  // Two habits added together, in the same place: the numbers mustn't follow their names' order.
+  await as(A, "insert into public.habits (user_id, slug, color) values ($1, 'alpha', '#999999'), ($1, 'zeta', '#111111')", [A]);
+  await as(A, "insert into public.months (user_id, month) values ($1, '2026-11-01') on conflict do nothing", [A]);
+  await as(A, "insert into public.habit_months (user_id, slug, month, name) values ($1, 'alpha', '2026-11-01', 'Alpha'), ($1, 'zeta', '2026-11-01', 'Zeta')", [A]);
+  const nov = (await year(B, A)).filter((r) => ym(r.month) === '2026-11');
+  const num = (color) => Number(nov.find((r) => r.color === color).habit);
+  assert.ok(num('#111111') < num('#999999'), 'hidden numbers break ties on colour, not on names (security review, 2 Dec 2026)');
+  await as(A, "delete from public.habits where slug in ('alpha', 'zeta')");
+}
 
 // Just buddies: nothing about habits.
 await as(A, "update public.buddies set level = 'none' where buddy_id = $1", [B]);

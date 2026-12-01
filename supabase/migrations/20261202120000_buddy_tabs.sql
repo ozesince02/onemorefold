@@ -110,31 +110,51 @@ $$;
 -- One year of a buddy's tracker, as their Month and Year tabs read it: for each month and habit,
 -- the habit as set up that month (name if shown, colour, goal, first day, schedule, order) and the
 -- days ticked. Never times, wishes or private habits.
+-- With names hidden, habits are numbered by when they were added, then where they first sit in the
+-- list, then colour: the id (made from the name) decides only an exact tie, so the numbers don't
+-- give away the names' alphabetical order (security review, 2 Dec 2026).
 create function public.buddy_year(p_buddy uuid, p_year int)
 returns table (
   month date, habit text, name text, color text, goal smallint, start_day smallint, cadence text,
   weekdays smallint[], times_per_week smallint, "position" smallint, days smallint[]
 )
 language sql stable security definer set search_path = '' as $$
-  select hm.month,
-         case when o.names then hm.slug else (dense_rank() over (order by h.created_at, h.slug))::text end,
-         case when o.names then hm.name end,
-         h.color, hm.goal, hm.start_day, hm.cadence, hm.weekdays, hm.times_per_week, hm.position,
+  with shared as (
+    select hm.user_id, hm.slug, hm.month, hm.name, hm.goal, hm.start_day, hm.cadence, hm.weekdays,
+           hm.times_per_week, hm.position, h.color, h.created_at as added, o.names,
+           first_value(hm.position) over (partition by hm.slug order by hm.month) as first_position
+    from public.buddies m
+    join public.buddies o on o.user_id = m.buddy_id and o.buddy_id = m.user_id
+    join public.habit_months hm on hm.user_id = o.user_id
+    join public.habits h on h.user_id = hm.user_id and h.slug = hm.slug
+    where m.user_id = (select auth.uid())
+      and m.buddy_id = p_buddy
+      and o.level = 'shared'
+      and not h.private
+      and p_year between 1900 and extract(year from current_date)::int + 1
+      and hm.month >= make_date(p_year, 1, 1) and hm.month < make_date(p_year + 1, 1, 1)
+  ),
+  numbered as (
+    select s.*, dense_rank() over (order by s.added, s.first_position, s.color, s.slug) as n from shared s
+  )
+  select x.month,
+         case when x.names then x.slug else x.n::text end,
+         case when x.names then x.name end,
+         x.color, x.goal, x.start_day, x.cadence, x.weekdays, x.times_per_week, x.position,
          coalesce((select array_agg(extract(day from t.day)::smallint order by t.day)
                    from public.ticks t
-                   where t.user_id = hm.user_id and t.slug = hm.slug and t.month = hm.month), '{}')
-  from public.buddies m
-  join public.buddies o on o.user_id = m.buddy_id and o.buddy_id = m.user_id
-  join public.habit_months hm on hm.user_id = o.user_id
-  join public.habits h on h.user_id = hm.user_id and h.slug = hm.slug
-  where m.user_id = (select auth.uid())
-    and m.buddy_id = p_buddy
-    and o.level = 'shared'
-    and not h.private
-    and p_year between 1900 and extract(year from current_date)::int + 1
-    and hm.month >= make_date(p_year, 1, 1) and hm.month < make_date(p_year + 1, 1, 1)
-  order by hm.month, hm.position, hm.slug
+                   where t.user_id = x.user_id and t.slug = x.slug and t.month = x.month), '{}')
+  from numbered x
+  order by x.month, x.position, x.n
 $$;
 
 revoke all on function public.my_buddies(), public.buddy_year(uuid, int) from public, anon;
 grant execute on function public.my_buddies(), public.buddy_year(uuid, int) to authenticated;
+
+-- ---------- Tidying (2 Dec 2026) ----------
+-- Cards that were used, declined or ran out: the privacy notice says a card's hash is kept only
+-- until then. From now on the reminder job clears them on every run, with its own old logs.
+delete from public.invites where used_at is not null or expires_at < now();
+-- Figures nobody can be shown any more: their owner shares with no buddy at 'shared'.
+delete from public.buddy_figures f
+  where not exists (select 1 from public.buddies b where b.user_id = f.user_id and b.level = 'shared');

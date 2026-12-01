@@ -377,6 +377,26 @@ At "My habits", someone can now let a buddy see the days they ticked the habits 
 - **Tests:** `check-schema.mjs` covers the yes being off, someone else's row, levels below "My
   habits", private and unpicked habits, the month range, strangers and visitors.
 
+### 2 December 2026 — a buddy's Month and Year (branch `feature/buddy-tabs`)
+
+Sharing with a buddy is now "Just buddies" or "My month and year", with a habit names yes (D-052).
+- **Reading:** only `buddy_year()`, SECURITY DEFINER for `auth.uid()`: the pair both ways, the
+  other side at `shared`, never a private habit, one year at a time; no times, no wishes. No grant
+  to visitors. `my_buddies()` returns figures and the first month only at `shared`.
+- **Names hidden:** neither names nor habit ids (made from names) are returned, only a number per
+  habit. The review found the numbers followed the names' alphabetical order when habits were
+  added together (ties fell to the id); fixed by numbering on when they were added, their first
+  place in the list, then colour. Tested in `check-schema.mjs`.
+- **Writing:** `level` and `names` are the only columns a person may update, on their own rows.
+- **Shown in the page:** buddy rows are reshaped in `loadBuddyYear` (ids checked, names through
+  `safeName` and `esc()`, colours through `safeColor`, days and schedules range-checked). The
+  Month and Year views draw a buddy's grid as images, with nothing to press.
+- **Wider sharing, by decision:** everyone sharing before moved up to "My month and year"; a card's
+  sender starts there too, names hidden. Recorded in D-052 and said plainly in the release notes.
+- **Tidying:** used and expired cards are deleted (once in the migration, then by the reminder
+  job), and so are figures nobody can be shown. `npm run db:audit` compares the live database
+  with the migrations, read-only.
+
 ### Accepted risks (owner's decision, 24 Oct 2026, D-016)
 
 - The repository is public and holds the owner's January–October 2026 habit log (names, times,

@@ -1095,3 +1095,10 @@ Accepted · 2 Dec 2026 · replaces D-051, and the buddy page of D-050
   `buddy_year()` returns one year at a time, only for a pair that exists both ways at `shared`,
   never a private habit. With names hidden it returns neither names nor habit ids (ids are made
   from names), only a number per habit for that year.
+- **Hidden numbers:** with names hidden, habits are numbered by when they were added, then where
+  they first sit in the list, then colour, so the numbers don't follow the names' alphabetical
+  order (security review, 2 Dec 2026).
+- **Tidying the database:** the same migration deletes used and expired cards (the privacy notice
+  keeps a card's hash only until then) and figures nobody can be shown; the reminder job clears
+  old cards on every run from now on. `npm run db:audit` prints a read-only query that compares the
+  live database with the migrations, so leftovers are found rather than guessed.
