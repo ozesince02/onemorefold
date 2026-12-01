@@ -130,22 +130,6 @@ export function gangStatus(g, now) {
   };
 }
 
-// The stamp banner: for each of the last `days` days of the gang up to today, who folded.
-export function stampRows(g, now, days = 7) {
-  const start = parseDay(g.starts);
-  const end = parseDay(g.ends);
-  const last = before(end, now) ? end : now;
-  const out = [];
-  for (let i = days - 1; i >= 0; i--) {
-    const d = addDays(last, -i);
-    if (before(d, start)) continue;
-    const h = habitFor(g, d.y, d.m);
-    const rest = !isFlexible(h) && !isDueDay(h, d.y, d.m, d.d);
-    out.push({ day: d, key: dayKey(d), rest, stamped: g.members.map((mem) => mem.days.has(dayKey(d))) });
-  }
-  return out;
-}
-
 // "Ravi", "Ravi and jo", "Ravi, jo and Asha".
 export function namesText(list) {
   const names = list.map((x) => x.name);

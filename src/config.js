@@ -21,7 +21,6 @@ export const TERMS_PATH = env.DEV ? '/terms.html' : '/terms';
 export const PATCH_NOTES_PATH = env.DEV ? '/patch-notes.html' : '/patch-notes';
 
 // ---------- Product ----------
-export const APP_NAME = 'One More Fold';
 // A thousand cranes grant a wish (senbazuru). Every tick folds one.
 export const CRANE_GOAL = 1000;
 export const CRANE_GOAL_TEXT = CRANE_GOAL.toLocaleString('en-GB'); // "1,000"
@@ -42,3 +41,7 @@ export const STORE_KEY = 'eightfold:v1';
 export const LEGACY_STORE_KEY = 'orizuru:v1'; // the working name before Eightfold, which became One More Fold (D-038)
 // The reader's paper: light, warm or dark (D-033). Per device; public/theme.js reads it too.
 export const THEME_KEY = `${STORE_KEY}:theme`;
+// The sync queue and who this browser last synced for: { user, linked, ops } or { lastUser } (D-020).
+export const SYNC_KEY = `${STORE_KEY}:sync`;
+// How often an open, visible tab fetches what other devices changed, besides the live broadcast.
+export const SYNC_PULL_MS = 5 * 60 * 1000;

@@ -59,7 +59,7 @@ so a yellow sheet never glares).
 - **Fixed objects** look the same in every theme: the fake Google Sheets scrap and the wooden story
   scroll. Their lines are marked `theme-fixed` (a whole file: `/* theme-fixed file`).
 - **Things drawn outside CSS** (the 3D crane, canvases) read a token with `token('sheet')` from
-  `src/lib/theme.js`, and can redraw on `onThemeChange()`.
+  `src/lib/theme.js`.
 - Each habit owns one paper colour (`store.color(id)`); it marks that habit everywhere. Text on a
   habit colour uses `inkOn(hex)` from `src/ui/paper.js`.
 - No gradients, no glows, no violet. Halftone dots are an SVG pattern, not a gradient.
