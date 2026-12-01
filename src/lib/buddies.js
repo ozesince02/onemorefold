@@ -1,19 +1,20 @@
-// Buddies (D-029, D-045): your own figures as your buddies may see them, and how a buddy's figures
-// read on their card. Worked out on your device with the tracker's own maths (monthStats, the
-// summaries' best run), so a buddy never sees a number your tracker disagrees with. Pure functions
-// of the state and a date, checked by scripts/check-buddies.mjs.
+// Buddies (D-029, D-045, D-052): the two levels of sharing, your own figures as your buddies see
+// them in the Flock list, and how a buddy's figures read there. Worked out on your device with the
+// tracker's own maths (monthStats, the summaries' best run), so a buddy never sees a number your
+// tracker disagrees with. Pure functions of the state and a date, checked by
+// scripts/check-buddies.mjs.
 // Voice (docs/design.md): every number says what it counts; a quiet week is quieter, not a failure.
 import { monthKey, shiftMonth, daysIn, pad } from './dates.js';
 import { monthStats } from './stats.js';
 import { bestRun } from './summaries.js';
 
-export const LEVELS = ['none', 'doing', 'habits'];
-export const LEVEL_LABELS = { none: 'Just buddies', doing: "How I'm doing", habits: 'My habits' };
+export const LEVELS = ['none', 'shared'];
+export const LEVEL_LABELS = { none: 'Just buddies', shared: 'My month and year' };
 export const LEVEL_HINTS = {
   none: "That you're buddies, and your tag. Nothing about your habits.",
-  doing: 'Your totals over the last 7 and 30 days, the trend and your longest run going. No habit names.',
-  habits: 'The totals, plus the habits you pick: their names, this month so far and, only if you turn it on, which days you ticked them.',
+  shared: 'Your Month and Year tabs as you see them, to look at but not touch: every habit except private ones, and its ticks. Never your times or your wishes.',
 };
+export const NAMES_HINT = 'Show habit names. When off, they see Habit 1, Habit 2 and so on.';
 export const BUDDY_LIMIT = 50;
 export const INVITE_DAYS = 7;
 
@@ -37,31 +38,18 @@ function tally(state, end, days, now, cache) {
   return { done, due, end: { y, m, d } };
 }
 
-// The row for buddy_figures. `shared`: habit ids picked for at least one buddy at "My habits";
-// private habits are left out here as well as by the database.
-export function figuresOf(state, now, shared = []) {
+// The row for buddy_figures: totals only, no habit names.
+export function figuresOf(state, now) {
   const cache = new Map();
   const week = tally(state, now, 7, now, cache);
   const prev = tally(state, week.end, 7, now, cache);
   const month = tally(state, now, 30, now, cache);
-  const key = monthKey(now.y, now.m);
-  const picked = new Set(shared);
-  const habits = [];
-  if (picked.size && state.months[key]?.habits.length) {
-    if (!cache.has(key)) cache.set(key, monthStats(state.months[key], now.y, now.m, now));
-    for (const h of cache.get(key).habits) {
-      if (!picked.has(h.id) || state.private?.[h.id]) continue;
-      const due = Math.min(99, h.daysSoFar || 0);
-      habits.push({ slug: h.id, name: h.name, done: Math.min(due, h.doneSoFar || 0), due });
-    }
-  }
   return {
     as_of: `${now.y}-${pad(now.m)}-${pad(now.d)}`,
     week_done: week.done, week_due: week.due,
     prev_done: prev.done, prev_due: prev.due,
     month_done: month.done, month_due: month.due,
     run: Math.min(9999, bestRun(state, now)?.n || 0),
-    habits,
   };
 }
 

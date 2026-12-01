@@ -73,6 +73,7 @@ That's enough for most work.
 | `npm audit` | Must report 0 vulnerabilities |
 | `npm run shared` | Copies the shared reminder logic into the Edge Function, after changing it in `src/lib` |
 | `npm run vapid` | One-time key setup for closed-app reminders (owner only; [docs/push-setup.md](docs/push-setup.md)) |
+| `npm run db:audit` | Prints a read-only query for the Supabase SQL editor: anything in the live database the migrations don't make, anything missing, and rows that should have gone |
 
 ## What's where
 

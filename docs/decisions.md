@@ -1050,7 +1050,7 @@ Accepted · 17 Nov 2026 · replaces D-048
   and the stamp banner, which the board replaces.
 
 ## D-051 Buddies may share their days
-Accepted · 17 Nov 2026 · changes D-029's "figures, not grids"
+Replaced by D-052 (2 Dec 2026) · Accepted · 17 Nov 2026 · changes D-029's "figures, not grids"
 
 - **Context:** D-029 kept buddies to totals and trends, never a day-by-day grid, so a buddy could
   notice someone going quiet without seeing which days they missed. For the buddy page (D-050) the
@@ -1067,3 +1067,38 @@ Accepted · 17 Nov 2026 · changes D-029's "figures, not grids"
   - **Read-only:** nobody can tick for anyone else.
 - **Not changed:** "Just buddies" and "How I'm doing" show what they did; buddies still never see
   times, wishes or private habits.
+
+## D-052 A buddy's Month and Year
+Accepted · 2 Dec 2026 · replaces D-051, and the buddy page of D-050
+
+- **Context:** the buddy page (D-050) took a lot of work to read: figures, a grid of picked habits,
+  a separate yes for days, and four settings per buddy. The owner asked for something simpler: open
+  a buddy and see their Month and Year tabs, exactly as they see their own, with the buddy deciding
+  whether habit names show.
+- **Decision:** two levels per buddy, chosen by the person sharing:
+  - **Just buddies:** your tag, nothing about your habits.
+  - **My month and year:** your Month and Year tabs, read-only: every habit except private ones,
+    with its colour, goal, schedule and ticks. Never times or wishes. A **habit names** box decides
+    whether they see names or "Habit 1", "Habit 2". Off by default when choosing this level.
+  - **Private** stays the way to keep one habit out. The per-buddy habit picker is gone.
+- **Moving up (the owner's call):** everyone sharing before moves to "My month and year": "My
+  habits" with names, "How I'm doing" without. This shows more than some of them chose, including
+  day grids to people who shared only totals; the release notes say so plainly, and anyone can go
+  back to "Just buddies".
+- **How it's drawn:** the tracker's own Month and Year views take a source: your store, or a
+  buddy's year from `buddy_year()`. For a buddy they're read-only (cells are images), and leave out
+  what isn't theirs to show or yours to act on: the Today panel, the 3D crane (their cranes this
+  year stand in), times, the wish, the fold, backup and invite bars. Routes:
+  `#/flock/buddy/<id>/month/2026-11` and `#/flock/buddy/<id>/year/2026`.
+- **In the database:** `buddies.level` is `none` or `shared`, plus `names`; `habits` and `days` are
+  gone, and so are the habit names in `buddy_figures` (the Flock list keeps its totals).
+  `buddy_year()` returns one year at a time, only for a pair that exists both ways at `shared`,
+  never a private habit. With names hidden it returns neither names nor habit ids (ids are made
+  from names), only a number per habit for that year.
+- **Hidden numbers:** with names hidden, habits are numbered by when they were added, then where
+  they first sit in the list, then colour, so the numbers don't follow the names' alphabetical
+  order (security review, 2 Dec 2026).
+- **Tidying the database:** the same migration deletes used and expired cards (the privacy notice
+  keeps a card's hash only until then) and figures nobody can be shown; the reminder job clears
+  old cards on every run from now on. `npm run db:audit` prints a read-only query that compares the
+  live database with the migrations, so leftovers are found rather than guessed.
