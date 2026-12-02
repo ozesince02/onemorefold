@@ -1,4 +1,4 @@
-// Six made-up habits for the landing page's "Try it with these six" demo (D-016).
+// Six made-up habits for the home page's "Try it with these six" demo (D-016).
 // Generic on purpose: nothing here is anyone's real habit or schedule.
 
 export const DEMO_HABITS = [
@@ -10,7 +10,7 @@ export const DEMO_HABITS = [
   { id: 'demo-read', name: 'Read ten pages', time: '22:30', color: '#C9A57A' },
 ];
 
-// The landing page shows real numbers from oze's own sheet (D-016, D-021), but under everyday
+// Our story shows real numbers from oze's own sheet (D-016, D-021, D-053), but under everyday
 // habit names: every habit id in the sheet gets a stand-in, with a time for those that had one.
 export const STORY_ALIASES = {
   german: { name: 'Make your bed', time: '07:00' },

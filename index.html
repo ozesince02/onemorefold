@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>One More Fold — fall seven, rise eight</title>
-  <meta name="description" content="A free paper-craft habit tracker, built for the community: no ads, no tracking. Fall seven times, rise eight: tick a habit and it becomes a fold; a thousand folds make a wish.">
+  <meta name="description" content="A free paper-craft habit tracker for anyone who has started over: tick a habit and it becomes a fold, a whole day folds a crane. Reminders, buddies and gangs. No ads, no tracking, no account needed.">
   <!-- Link previews on X, LinkedIn, WhatsApp, Slack (D-040). The card is public/og.png (npm run og). -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="One More Fold">
   <meta property="og:title" content="One More Fold — fall seven, rise eight">
-  <meta property="og:description" content="A free paper-craft habit tracker, built for the community: no ads, no tracking. Fall seven times, rise eight: tick a habit and it becomes a fold; a thousand folds make a wish.">
+  <meta property="og:description" content="A free paper-craft habit tracker for anyone who has started over: tick a habit and it becomes a fold, a whole day folds a crane. Reminders, buddies and gangs. No ads, no tracking, no account needed.">
   <meta property="og:url" content="https://onemorefold.com/">
   <meta property="og:image" content="https://onemorefold.com/og.png">
   <meta property="og:image:width" content="1200">
@@ -34,10 +34,10 @@
   <header class="bar">
     <a class="wordmark" href="./" aria-label="One More Fold home"><span data-mark></span><span class="wordmark-text">onemorefold</span></a>
     <nav class="bar-links" aria-label="Sections">
-      <a href="#why">Why</a>
-      <a href="#keeps">What it keeps</a>
-      <a href="#year">The year</a>
-      <a href="#new">What's new</a>
+      <a href="#month">How it works</a>
+      <a href="#nudges">Reminders</a>
+      <a href="#together">Flock</a>
+      <a href="our-story.html" data-story-link>Our story</a>
     </nav>
     <a class="btn bar-cta" href="app.html">Open <span class="cta-the">the </span>tracker</a>
     <div data-account></div>
@@ -49,12 +49,13 @@
     <!-- HERO: the live thing. Tick these six habits and the square folds into a crane. -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title" class="reveal">Fall seven, rise eight.</h1>
-        <p class="lede reveal">One More Fold is a habit tracker for anyone who has started over more times than they can count. Tick a habit and it becomes a fold. Tick them all and you have a crane. A thousand cranes make a wish.</p>
+        <h1 id="hero-title" class="reveal">Tick a habit, fold a crane.</h1>
+        <p class="lede reveal">One More Fold is a free habit tracker for anyone who has started over more times than they can count. Every habit you tick is a fold. Tick the whole day and the crane is done.</p>
         <div class="hero-actions reveal">
           <a class="btn" href="app.html">Open the tracker</a>
-          <a class="btn btn--quiet" href="#why">Why the name?</a>
+          <a class="btn btn--quiet" href="#month">See how it works</a>
         </div>
+        <p class="hero-free reveal">Free. No ads, no tracking, no account needed.</p>
       </div>
 
       <div class="stage" data-stage>
@@ -87,119 +88,177 @@
       </div>
     </section>
 
-    <!-- WHY: the story, told with the sheet itself as the prop. -->
-    <section class="why" id="why" aria-labelledby="why-title">
-      <div class="why-text">
-        <h2 id="why-title" class="reveal">Seven falls, then a spreadsheet.</h2>
-        <p class="reveal">For most of my life I started habits and dropped them: a few weeks of running, a burst of DSA, then nothing. It hardly mattered until life got harder and the missing discipline started to show. So I'm starting again. Fall seven times, rise eight: always one more rise than fall. Every tick is one more fold, and that's the name.</p>
-        <p class="reveal">Since January the eighth try has lived in a Google Sheet called <em>oze's Habit Tracker v2</em>: thirteen tabs, a checkbox for every habit on every day, and a wall of COUNTIFs holding it together like sticky tape on a paper model. It worked. It also looked like a tax return.</p>
-        <p class="reveal">So I'm folding it into something lighter: the same habits and the same numbers, nothing to babysit, and a crane at the end of every good day. Every tick is a fold, and a missed day is only a fall. You get up, you fold again.</p>
-        <dl class="tickets" data-why-numbers></dl>
-        <p class="story-note reveal">These are oze's own numbers, from 1 January to 22 October 2026, the day before this tracker was born.</p>
+    <!-- MONTH: the whole month on one sheet, with schedules and figures that say what they count. -->
+    <section class="month" id="month" aria-labelledby="month-title">
+      <div class="month-head">
+        <h2 id="month-title" class="reveal">The whole month on one sheet.</h2>
+        <div>
+          <p class="reveal">Every habit down the side, every day across, one tap to tick. Each habit keeps its own schedule: every day, chosen days, a few times a week, weekly or monthly. A day off is rest, never a miss.</p>
+          <p class="reveal">Goals, streaks, weekly totals and a score for every day are worked out from your ticks the moment you make them.</p>
+        </div>
       </div>
-
-      <div class="why-collage">
-        <figure class="book cutout sheet-wrap tilt reveal" style="--r:-3deg">
-          <img src="/img/thousand-cranes-book.jpg" width="1400" height="934" alt="An open woodblock-printed book from 1797 showing a crane feeding beside children under a plum tree" loading="lazy">
-          <figcaption>A Thousand Cranes and How to Fold Them, the oldest origami book, 1797.</figcaption>
-        </figure>
-        <div class="sheet-scrap sheet-wrap sheet-wrap--high tilt reveal" style="--r:4deg" aria-hidden="true">
-          <div class="sheet" data-tear="trbl" data-amp="8" data-seed="21">
-            <span class="tape" style="top:-12px;left:-18px;transform:rotate(-38deg)"></span>
-            <div class="fx-bar"><b>fx</b> =COUNTIF(J37:AN37, TRUE) / I37</div>
-            <table class="scrap-grid" data-scrap></table>
+      <div class="month-sheet reveal">
+        <div class="month-note sheet-wrap tilt" style="--r:3deg">
+          <span class="tape" style="top:-14px;left:30%;transform:rotate(-4deg)" aria-hidden="true"></span>
+          <div class="sheet sheet--yamabuki" data-tear="trbl" data-amp="5" data-seed="83">Every number says what it counts: 15 of 18 days, never a bare 83%.</div>
+        </div>
+        <div class="sheet-wrap">
+          <div class="sheet" data-tear="trbl" data-amp="7" data-seed="81">
+            <div class="mg-title"><h3 data-mg-title>November</h3><p>An example month, on the 19th</p></div>
+            <div class="mg-scroll">
+              <div class="mg" role="img" data-mg></div>
+            </div>
+            <ul class="mg-legend" aria-label="What the squares mean">
+              <li><i class="mg-cell is-on" aria-hidden="true"></i>Done</li>
+              <li><i class="mg-cell" aria-hidden="true"></i>Not done</li>
+              <li><i class="mg-cell is-rest" aria-hidden="true"></i>Rest day</li>
+              <li><i class="mg-cell is-flex" aria-hidden="true"></i>Any day counts</li>
+              <li><i class="mg-cell is-future" aria-hidden="true"></i>Still to come</li>
+            </ul>
           </div>
         </div>
-        <span class="sfx why-sfx boil" style="--r:-6deg" aria-hidden="true">ビリッ</span>
       </div>
     </section>
 
-    <!-- KEEPS: the accordion-folded zine of every feature the sheet had. -->
-    <section class="keeps" id="keeps" aria-labelledby="keeps-title">
-      <div class="keeps-head">
-        <h2 id="keeps-title" class="reveal">The whole sheet, minus the formulas.</h2>
-        <p class="reveal" data-keeps-lede>Every number from the old tabs is still here, worked out from your ticks the moment you make them. The examples are oze's real October, with everyday names in place of oze's habits.</p>
-        <figure class="keeps-page cutout sheet-wrap tilt reveal" style="--r:3deg">
-          <img src="/img/senbazuru-page.jpg" width="961" height="1400" alt="A page from the 1797 folding book with a line drawing of a paper crane and its folding square" loading="lazy">
+    <!-- NUDGES: reminders, the night's summary and the Sunday recap, as paper notifications. -->
+    <section class="remind" id="nudges" aria-labelledby="nudges-title">
+      <div class="remind-collage reveal" aria-hidden="true">
+        <figure class="remind-print cutout sheet-wrap tilt" style="--r:-2deg">
+          <img src="/img/crane-flying-over-wave.jpg" width="1400" height="947" alt="" loading="lazy">
         </figure>
-      </div>
-      <div class="zine-viewport">
-        <ol class="zine" data-zine></ol>
-      </div>
-    </section>
-
-    <!-- YEAR: the annual tab as a paper mountain range. -->
-    <section class="year" id="year" aria-labelledby="year-title">
-      <div class="year-head">
-        <h2 id="year-title" class="reveal" data-year-title>The year so far.</h2>
-        <p class="reveal" data-year-lede></p>
-      </div>
-      <div class="range sheet-wrap">
-        <div class="range-sky sheet sheet--sora" data-tear="t" data-amp="10" data-seed="31">
-          <figure class="range-print cutout sheet-wrap tilt" style="--r:2deg">
-            <img src="/img/multitudes-of-cranes.jpg" width="1400" height="1070" alt="A woodblock print of a long flight of cranes crossing a red sun" loading="lazy">
-          </figure>
-          <svg class="range-svg" viewBox="0 0 1200 420" preserveAspectRatio="none" role="img" aria-label="Monthly success rates as paper mountains" data-range></svg>
+        <div class="notif notif--a sheet-wrap sheet-wrap--high tilt" style="--r:2deg">
+          <div class="sheet" data-tear="b" data-amp="4" data-seed="91">
+            <p class="notif-app"><span data-mark></span>One More Fold<time>18:00</time></p>
+            <p class="notif-title">Walk outside · 18:00</p>
+            <p class="notif-body">Next up: Walk outside at 18:00.</p>
+            <p class="notif-acts"><span>Done</span><span>Later</span></p>
+          </div>
         </div>
-        <ol class="range-labels" data-range-labels></ol>
+        <div class="notif notif--b sheet-wrap sheet-wrap--high tilt" style="--r:-1.5deg">
+          <div class="sheet" data-tear="b" data-amp="4" data-seed="93">
+            <p class="notif-app"><span data-mark></span>One More Fold<time>21:30</time></p>
+            <p class="notif-title">Today: 5 of 6 folded</p>
+            <p class="notif-body">5 of 6 habits due today are done. Read ten pages: a 12-day run, still going. Good folding. Tomorrow, one more.</p>
+          </div>
+        </div>
+        <div class="notif notif--c sheet-wrap sheet-wrap--high tilt" style="--r:1deg">
+          <div class="sheet" data-tear="b" data-amp="4" data-seed="97">
+            <p class="notif-app"><span data-mark></span>One More Fold<time>Sun</time></p>
+            <p class="notif-title">Your week: 34 of 40 folded</p>
+            <p class="notif-body">34 of 40 due this week are done (85% of due). Up from 72% the week before.</p>
+          </div>
+        </div>
+      </div>
+      <div class="remind-text">
+        <h2 id="nudges-title" class="reveal">Nudges, even with the app closed.</h2>
+        <p class="reveal">Give a habit a time and One More Fold lays your day out from morning to night, then reminds you when each one is due. Tick it straight from the notification, or tap Later to hear about it again.</p>
+        <p class="reveal">If you like, a short summary at night and a recap every Sunday. Each one turns on or off on its own.</p>
+        <p class="small reveal">With an account, reminders arrive on your phone or laptop even when the tracker is closed. On an iPhone, add it to your Home Screen first.</p>
       </div>
     </section>
 
-    <!-- NEW: what the paper version adds. -->
-    <section class="new" id="new" aria-labelledby="new-title">
-      <h2 id="new-title" class="reveal">Things a spreadsheet can't do.</h2>
-      <div class="new-collage">
-        <article class="piece piece--wish sheet-wrap reveal">
-          <div class="sheet sheet--ai" data-tear="trbl" data-amp="7" data-seed="41">
-            <figure class="wish-photo cutout tilt" style="--r:-2deg">
-              <img src="/img/crane-strings-kyoto.jpg" width="931" height="1400" alt="Thousands of paper cranes on strings hanging at a shrine in Kyoto" loading="lazy">
-            </figure>
-            <div class="wish-body">
-              <h3>A thousand cranes by New Year's Eve</h3>
-              <p data-wish-text>Every tick folds one crane. Legend says a thousand of them grant a wish.</p>
-              <div class="wish-meter" data-wish-meter><span></span></div>
-              <p class="wish-figure" data-wish-figure></p>
-              <!-- A folded note: it unfolds into the story of the thousand cranes (D-023). -->
-              <button class="fold-note" type="button" aria-haspopup="dialog" data-fold-note>
-                <span class="fold-note-paper" aria-hidden="true">
-                  <i class="flap flap--t"></i><i class="flap flap--r"></i><i class="flap flap--b"></i><i class="flap flap--l"></i>
-                  <b class="fold-note-seal">千</b>
-                </span>
-                <span class="fold-note-label">Why a thousand?<small>Unfold the story</small></span>
-              </button>
+    <!-- TOGETHER: Flock, buddies and gangs, for people who know each other. -->
+    <section class="together" id="together" aria-labelledby="together-title">
+      <div class="together-head">
+        <h2 id="together-title" class="reveal">Fold alongside people you know.</h2>
+        <p class="reveal">Accounts start private. Nobody can look you up: there's no search, no feed and no chat. You hand your card to the people you choose, by link.</p>
+      </div>
+      <div class="together-pieces">
+        <div class="together-piece reveal">
+          <div class="tg-card sheet-wrap tilt" style="--r:-2deg" aria-hidden="true">
+            <div class="sheet" data-tear="trbl" data-amp="4" data-seed="101">
+              <span class="tg-seal">K7Q2</span>
+              <p class="tg-name">Asha</p>
+              <p class="tg-fig"><b>18 of 24</b> folds, last 7 days</p>
+              <p class="tg-share">Asha sees<span>My month and year, with habit names</span></p>
             </div>
           </div>
-        </article>
-
-        <article class="piece piece--day sheet-wrap reveal tilt" style="--r:-1deg">
-          <div class="sheet" data-tear="trbl" data-amp="6" data-seed="43">
-            <h3>Your day, in order</h3>
-            <p>Give a habit a time and One More Fold lays your day out from morning to night, shows what's next and nudges you when one is due.</p>
-            <ol class="dayline" data-dayline></ol>
+          <p><b>Buddies</b>For each buddy you choose: just buddies, or your month and year, with or without your habit names. Private habits never show, and you can change your mind any time.</p>
+        </div>
+        <div class="together-piece reveal">
+          <div class="tg-gang sheet-wrap tilt" style="--r:1deg" aria-hidden="true">
+            <div class="sheet" data-tear="trbl" data-amp="4" data-seed="103">
+              <div class="tg-gang-head"><h3>Morning run</h3><p>4 people · 1 to 30 November</p></div>
+              <ol class="tg-board" data-board></ol>
+              <p class="tg-today"><b>3 of 4</b> folded today. Waiting on Ravi.</p>
+            </div>
           </div>
-        </article>
+          <p><b>Gangs</b>Up to ten people take on one habit together, for a week, a month or a year, each ticking their own. Every day everyone folds, the gang's crane is stamped on the board.</p>
+        </div>
+      </div>
+    </section>
 
-        <article class="piece piece--sched sheet-wrap reveal tilt" style="--r:1.5deg">
-          <div class="sheet sheet--washi" data-tear="trbl" data-amp="6" data-seed="47">
-            <figure class="sched-print cutout">
-              <img src="/img/crane-flying-over-wave.jpg" width="1400" height="947" alt="A Hiroshige woodblock print of a red-crowned crane diving over a breaking wave" loading="lazy">
+    <!-- YEAR: the months as paper mountains, and the wish at the end of the year. -->
+    <section class="wish-year" id="year" aria-labelledby="year-title">
+      <div class="wish-year-head">
+        <h2 id="year-title" class="reveal">A year of paper, then a wish.</h2>
+        <p class="reveal">The Year view lays your months out as a mountain range. In December, fold the year: look back, pick your habits for January and write next year's wish.</p>
+      </div>
+      <article class="wish-card sheet-wrap sheet-wrap--high tilt reveal" style="--r:-1.5deg" aria-labelledby="wish-title">
+        <div class="sheet sheet--ai" data-tear="trbl" data-amp="6" data-seed="113">
+          <h3 id="wish-title">A thousand cranes, then a wish</h3>
+          <p>Every tick folds one crane. Write a wish in January, and a thousand cranes by New Year's Eve grant it, or so the legend goes.</p>
+          <div class="wish-meter" data-wish-meter><span></span></div>
+          <p class="wish-figure" data-wish-figure>640 of 1,000 cranes</p>
+          <!-- A folded note: it unfolds into the story of the thousand cranes (D-023). -->
+          <button class="fold-note" type="button" aria-haspopup="dialog" data-fold-note>
+            <span class="fold-note-paper" aria-hidden="true">
+              <i class="flap flap--t"></i><i class="flap flap--r"></i><i class="flap flap--b"></i><i class="flap flap--l"></i>
+              <b class="fold-note-seal">千</b>
+            </span>
+            <span class="fold-note-label">Why a thousand?<small>Unfold the story</small></span>
+          </button>
+        </div>
+      </article>
+      <div class="wish-stage">
+        <div class="range sheet-wrap">
+          <div class="range-sky sheet sheet--sora" data-tear="t" data-amp="10" data-seed="111">
+            <figure class="range-print cutout sheet-wrap tilt" style="--r:2deg">
+              <img src="/img/multitudes-of-cranes.jpg" width="1400" height="1070" alt="A woodblock print of a long flight of cranes crossing a red sun" loading="lazy">
             </figure>
-            <h3>Habits on your schedule</h3>
-            <p>Every day, chosen days, a few times a week, weekly or monthly. A day off is rest, never a miss.</p>
-            <ul class="sched" data-sched aria-label="Three example habits and their week"></ul>
+            <svg class="range-svg" viewBox="0 0 1200 420" preserveAspectRatio="none" role="img" aria-label="An example year: each month a paper mountain, as tall as its share of due days done" data-range></svg>
           </div>
-        </article>
+          <ol class="range-labels" data-range-labels></ol>
+          <p class="range-caption">An example year. Each mountain is a month, as tall as its share of due days done.</p>
+        </div>
+      </div>
+    </section>
 
-        <article class="piece piece--perfect sheet-wrap reveal tilt" style="--r:-2deg">
-          <div class="sheet sheet--yamabuki" data-tear="trbl" data-amp="6" data-seed="53">
-            <span class="sfx perfect-sfx" aria-hidden="true">パーフェクト!</span>
-            <h3>Perfect days get confetti</h3>
-            <p data-perfect-text>Tick every habit in a day and the crane takes off.</p>
-            <button class="btn btn--ink" type="button" data-confetti>Throw some</button>
-          </div>
-        </article>
+    <!-- YOURS: free, private, and what happens to your data. -->
+    <section class="yours" id="yours" aria-labelledby="yours-title">
+      <div class="yours-text">
+        <span class="sfx yours-sfx boil" style="--r:8deg" aria-hidden="true">タダ</span>
+        <h2 id="yours-title" class="reveal">Free, private, and yours.</h2>
+        <p class="reveal">No ads, nothing to buy, and nobody watching what you tick.</p>
+        <p class="yours-link reveal">The <a href="privacy.html" data-privacy-link>privacy page</a> says the rest in plain words.</p>
+      </div>
+      <div class="yours-sheet sheet-wrap tilt reveal" style="--r:.8deg">
+        <div class="sheet" data-tear="trbl" data-amp="6" data-seed="121">
+          <ul class="promises">
+            <li><b>No account needed</b>Open it and start. Your folds stay in this browser, and it works offline.</li>
+            <li><b>Sign in when you want</b>With Google or an emailed link, and the same folds on your phone and laptop.</li>
+            <li><b>No ads, no tracking</b>No ad networks, no analytics, and our own fonts, so no other company hears about your visits.</li>
+            <li><b>Take it with you</b>Save a backup file any time. Delete your account and everything in it in one go.</li>
+            <li><b>Three papers to read on</b>Light, Warm for evenings and Dark for late nights.</li>
+            <li><b>Open on GitHub</b>Every line of the code is public, so anyone can check what it does.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-        <article class="piece piece--later sheet-wrap reveal tilt" style="--r:1deg">
+    <!-- CLOSING: how to start, and what's coming next. -->
+    <section class="closing" aria-labelledby="closing-title">
+      <figure class="closing-print cutout sheet-wrap tilt reveal" style="--r:-2deg">
+        <img src="/img/pines-and-cranes.jpg" width="1223" height="1400" alt="A woodblock print of cranes flying past seaside pine trees" loading="lazy">
+      </figure>
+      <div class="closing-copy">
+        <h2 id="closing-title" class="reveal">Start with one habit today.</h2>
+        <p class="reveal">Open the tracker, add a habit, tick it. Nothing to install, nobody to sign up with. Whatever you dropped last time, the next fold starts today.</p>
+        <div class="closing-actions reveal">
+          <a class="btn" href="app.html">Open the tracker</a>
+          <a class="btn btn--quiet" href="our-story.html" data-story-link>Read our story</a>
+        </div>
+        <div class="next-slip sheet-wrap tilt reveal" style="--r:1deg">
           <div class="sheet sheet--sakura" data-tear="trbl" data-amp="6" data-seed="59">
             <h3>Next on the folding table</h3>
             <ul class="later">
@@ -210,19 +269,7 @@
             </ul>
             <p class="later-link"><a href="patch-notes.html" data-patch-link>Read the patch notes</a></p>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="closing" aria-labelledby="closing-title">
-      <figure class="closing-print cutout sheet-wrap tilt reveal" style="--r:-2deg">
-        <img src="/img/pines-and-cranes.jpg" width="1223" height="1400" alt="A woodblock print of cranes flying past seaside pine trees" loading="lazy">
-      </figure>
-      <div class="closing-copy">
-        <h2 id="closing-title" class="reveal">Pick up where you left off.</h2>
-        <p class="reveal">Whatever you dropped last time, the next fold starts today. Your tracker opens empty and keeps everything on this device; sign in only if you want it on your phone too.</p>
-        <blockquote class="closing-quote reveal"><p>“I built this for my eighth try. I hope it holds yours.”</p><cite>oze, who made One More Fold</cite></blockquote>
-        <a class="btn reveal" href="app.html">Open the tracker</a>
+        </div>
       </div>
     </section>
   </main>
@@ -233,7 +280,7 @@
         <p data-author>Made by oze, folded out of oze's Habit Tracker v2.</p>
         <p class="foot-links" data-author-links></p>
       </div>
-      <p class="credits">Pictures: “A Thousand Cranes and How to Fold Them” and “Hiden Senbazuru Orikata” by Shimokōbe Shūsui, 1797 (The Met; Wikimedia Commons). “Multitudes of Cranes” by Bokushin, 1863, and “Crane flying over wave” by Utagawa Hiroshige (Art Institute of Chicago). “Sea-Side Landscape with Pine Trees and Flying Cranes” by Kubo Shunman (The Met). Crane strings at Azumamaro-jinja, Kyoto, by DimiTalen (CC0). All public domain.</p>
+      <p class="credits">Pictures: “Multitudes of Cranes” by Bokushin, 1863, and “Crane flying over wave” by Utagawa Hiroshige (Art Institute of Chicago). “Sea-Side Landscape with Pine Trees and Flying Cranes” by Kubo Shunman (The Met). “Hiden Senbazuru Orikata” by Shimokōbe Shūsui, 1797 (The Met). All public domain.</p>
     </div>
     <p class="foot-mark" aria-hidden="true">onemorefold</p>
   </footer>

@@ -1,12 +1,12 @@
 // oze's own habit log, January to 22 October 2026, transcribed from "oze's Habit Tracker v2" (Google
-// Sheets). It tells the landing page's story (D-016, D-021), shared by its owner for that purpose.
+// Sheets). It tells Our story (D-016, D-021, D-053), shared by its owner for that purpose.
 // **Not covered by the MIT licence** (D-036): it's personal data, not code to reuse. The tracker never
 // loads it, and the checks use the invented year in sample.js instead.
 // Each habit lists the days of the month that were ticked. The ids link the same
 // habit across months even when its name changed, so streaks can cross the 1st.
 // `start` marks a habit added mid-month (the sheet had no checkbox before it).
 
-// The sheet's last day: Eightfold was born the next day, 23 October 2026 (D-021). The landing page
+// The sheet's last day: Eightfold was born the next day, 23 October 2026 (D-021). Our story
 // tells the story as of this date, so its numbers never drift with the calendar.
 export const STORY_DATE = { y: 2026, m: 10, d: 22 };
 export const STORY_SPAN = '1 January to 22 October 2026';
@@ -114,7 +114,7 @@ export const SEED_MONTHS = {
 // Used only to check the transcription; the app computes its own numbers.
 export const SHEET_RATES = { 1: 45, 2: 44, 3: 57, 4: 42, 5: 37, 6: 37, 7: 37, 8: 30, 9: 50, 10: 43 };
 
-// The sheet's data as a tracker state. The landing page tells its story with it (D-016); the
+// The sheet's data as a tracker state. Our story tells it (D-016); the
 // tracker itself starts empty for everyone.
 export function sheetState() {
   const months = {};

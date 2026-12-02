@@ -14,8 +14,8 @@ centre. Cute but sophisticated: never girly-pop, never childish.
 
 ## Voice
 
-- Plain, warm, first person on the landing page ("I started habits and dropped them").
-  Second person in the app ("Next up: German at 07:00").
+- Plain, warm. First person on Our story ("I started habits and dropped them"); second person
+  on the home page and in the app ("Next up: German at 07:00").
 - Paper words instead of app words: fold, crane, sheet, crease. "45 folds", not "45 completions".
 - A miss is a fall, not a failure. Never scold. ("There's still time today.")
 - Every number says what it counts: "13 of 30 days", "13 of 20 goal days", never a bare "65%".
@@ -105,9 +105,16 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
 
 ## Layout
 
-- **Landing:** one frame, 16–40px outer gutters (`--gutter`), max 1440px, sections 64–128px apart
-  (`--section-gap`, a margin: never padding on a section that gets pinned).
-  Every section mixes a collage piece with its text; neighbouring sections never share a layout.
+- **Landing (home and Our story, D-053):** one frame, 16–40px outer gutters (`--gutter`), max
+  1440px, sections 64–128px apart (`--section-gap`, a margin: never padding on a section that gets
+  pinned). Every section mixes a collage piece with its text; neighbouring sections never share a
+  layout.
+- **Home sections:** hero with the six-habit demo; the month on one sheet (an example grid
+  `.mg` across the frame, with a taped yamabuki note and a legend); reminders (paper notification
+  slips `.notif` over a print); Flock (a buddy card `.tg-card` and a gang's board `.tg-board`); the
+  year (mountains, with the ai wish card hanging over the sky); "Free, private, and yours" (a sheet
+  of `.promises`); and the closing with the "Next on the folding table" slip. Example data is made
+  up and labelled as an example.
 - **Tracker:** 12-column board, 24px gaps (16px on phones). Panels are `.panel` sheets with a
   20px-ish heading and a one-line note at the right of the head (`.panel-head p`).
 - Phones get their own composition: panels stack in reading order, the grid scrolls sideways with
