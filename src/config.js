@@ -19,6 +19,8 @@ export const PRIVACY_PATH = env.DEV ? '/privacy.html' : '/privacy';
 export const TERMS_PATH = env.DEV ? '/terms.html' : '/terms';
 // What's new, version by version (D-032).
 export const PATCH_NOTES_PATH = env.DEV ? '/patch-notes.html' : '/patch-notes';
+// The story behind One More Fold, on its own page so the home page can be about the tracker (D-053).
+export const OUR_STORY_PATH = env.DEV ? '/our-story.html' : '/our-story';
 
 // ---------- Product ----------
 // A thousand cranes grant a wish (senbazuru). Every tick folds one.

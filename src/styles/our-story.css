@@ -1,0 +1,143 @@
+/* Our story (D-053): how One More Fold began. Loaded after landing.css, which holds the header,
+   footer, mountains and the folded note both pages share. */
+
+/* Why */
+.why {
+  display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px);
+  align-items: center; margin-top: clamp(24px, 4vw, 56px);
+}
+.why h1 { font-size: clamp(40px, 4.4vw, 68px); line-height: 1; letter-spacing: -0.02em; max-width: 14ch; }
+.why-text p { margin-top: 22px; max-width: 56ch; font-size: 18px; }
+.why-text p:first-of-type { margin-top: 32px; }
+.tickets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0; }
+.ticket {
+  padding: 18px 16px 16px; filter: var(--lift);
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 94% 50%, 100% 60%, 100% 100%, 0 100%, 0 60%, 6% 50%, 0 40%);
+}
+.ticket:nth-child(1) { background: var(--yamabuki); transform: rotate(-2deg); }
+.ticket:nth-child(2) { background: var(--sora); transform: rotate(1deg); }
+.ticket:nth-child(3) { background: var(--accent); color: var(--on-color); transform: rotate(-1deg); }
+.ticket dt { font-family: var(--display); font-size: clamp(32px, 3.4vw, 52px); line-height: 1; }
+.ticket dd { margin: 8px 0 0; font-size: 15px; font-weight: 700; line-height: 1.3; }
+
+.why-collage { position: relative; min-height: 640px; }
+.book { position: absolute; top: 0; right: 0; width: 92%; }
+.book img { aspect-ratio: 1400 / 934; }
+.book figcaption { font-size: 14px; padding: 10px 2px 2px; color: var(--ink-2); }
+.sheet-scrap { position: absolute; left: -2%; bottom: 0; width: 72%; z-index: 2; }
+.sheet-scrap .sheet { padding: 14px 14px 20px; }
+.fx-bar { /* theme-fixed: imitates Google Sheets */ font: 13px/1.4 Arial, Helvetica, sans-serif; color: #444; padding: 6px 8px; background: #fff; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fx-bar b { /* theme-fixed */ color: #888; margin-right: 8px; font-style: italic; }
+.scrap-grid { /* theme-fixed */ border-collapse: collapse; width: 100%; font: 12px/1 Arial, Helvetica, sans-serif; color: #333; }
+.scrap-grid td, .scrap-grid th { /* theme-fixed */ border: 1px solid #d6d6d6; padding: 5px 4px; text-align: center; background: #fff; }
+.scrap-grid th { /* theme-fixed */ background: #f1f3f4; color: #5f6368; font-weight: 400; }
+.scrap-grid td:first-child { text-align: left; white-space: nowrap; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+.scrap-grid .t { color: #188038; } /* theme-fixed */
+.scrap-grid .f { color: #b3261e; } /* theme-fixed */
+.why-sfx { position: absolute; right: 4%; bottom: 18%; font-size: 52px; z-index: 3; }
+
+/* Keeps: the folded zine */
+.keeps { margin-top: var(--section-gap); padding-top: 24px; }
+.keeps-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); gap: 32px; align-items: end; }
+.keeps-head h2 { grid-column: 1; grid-row: 1; }
+.keeps-head .keeps-page { grid-column: 2; grid-row: 1; justify-self: center; }
+.keeps-head p { grid-column: 3; grid-row: 1; justify-self: end; }
+.keeps h2 { font-size: var(--step-2); line-height: 1.04; }
+.keeps-head p { font-size: 18px; max-width: 36ch; }
+.keeps-page { width: 100%; max-width: 190px; justify-self: end; }
+.zine-viewport { margin-top: clamp(24px, 4vh, 48px); perspective: 1600px; overflow: clip; overflow-clip-margin: 24px; }
+.zine { list-style: none; margin: 0; padding: 12px 0 24px; display: flex; gap: 0; transform-style: preserve-3d; }
+.panel {
+  flex: 0 0 clamp(280px, 26vw, 360px);
+  /* As tall as the screen allows, so the whole card shows while the section is pinned. */
+  min-height: clamp(340px, calc(100svh - 360px), 470px); padding: 24px 22px;
+  display: flex; flex-direction: column; gap: 14px;
+  background: var(--sheet);
+  transform-style: preserve-3d;
+  filter: var(--lift);
+}
+.panel:nth-child(odd) { transform-origin: right center; }
+.panel:nth-child(even) { transform-origin: left center; background: var(--bg-2); }
+.zine > .panel:nth-child(3n) { background: var(--sakura); }
+.zine > .panel:nth-child(5) { background: var(--sora); }
+.panel h3 { font-size: 24px; line-height: 1.08; }
+.panel p { font-size: 16px; }
+.panel-viz { margin-top: auto; }
+
+.mini-grid { display: grid; gap: 3px; }
+.mini-grid i { aspect-ratio: 1; background: var(--bg-3); display: block; }
+.mini-grid i.on { background: var(--c); }
+.mini-grid i.is-today { outline: 2px solid var(--ink); outline-offset: -2px; }
+.goal-bars { display: grid; gap: 10px; }
+.goal-bar { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 14px; font-weight: 700; }
+.goal-bar span:last-of-type { font-variant-numeric: tabular-nums; }
+.goal-track { grid-column: 1 / -1; height: 12px; background: var(--line); position: relative; }
+.goal-fill { position: absolute; inset: 0 auto 0 0; background: var(--c); }
+.chain { display: flex; flex-wrap: wrap; gap: 4px; }
+.chain i { width: 22px; height: 22px; background: var(--c); display: block; clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%); }
+.chain-label { font-size: 14px; font-weight: 700; margin-top: 10px; }
+.weeks { display: grid; gap: 8px; }
+.week { display: grid; grid-template-columns: 64px 1fr 56px; gap: 10px; align-items: center; font-size: 14px; font-weight: 700; }
+.week-track { height: 18px; background: var(--line); position: relative; }
+.week-fill { position: absolute; inset: 0 auto 0 0; background: var(--ai); }
+.week span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.hills { width: 100%; height: auto; }
+.ranked { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.ranked li { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 7px 10px; background: var(--c); font-size: 14px; font-weight: 700; clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%); }
+.ranked li span:last-child { font-variant-numeric: tabular-nums; padding-right: 10px; }
+.mini-range { width: 100%; height: auto; }
+
+/* A note that says whose numbers these are (D-021). */
+.story-note { margin-top: 18px; font-size: 14px; color: var(--ink-2); max-width: 56ch; }
+.closing-quote { margin: 0 0 32px; padding-left: 18px; border-left: 4px solid var(--accent); }
+.closing-quote p { font-size: var(--step-0); font-weight: 700; margin: 0; max-width: 40ch; }
+.closing-quote cite { display: block; margin-top: 6px; font-style: normal; font-size: 14px; color: var(--ink-2); }
+/* Laptops with short screens: the pinned zine drops its decorative page so every card fits. */
+@media (min-width: 761px) and (max-height: 900px) {
+  .keeps-page { display: none; }
+  .keeps-head { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }
+  .keeps-head p { grid-column: 2; }
+  .keeps h2 { font-size: clamp(26px, 1.2rem + 1.4vw, 38px); }
+}
+
+
+/* Why a thousand cranes: an ai sheet with the Kyoto strings, oze's count and the door to the scroll. */
+.cranes { margin-top: var(--section-gap); }
+.cranes-sheet .sheet { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(24px, 3vw, 44px); }
+.wish-photo { padding: 8px; }
+.wish-photo img { aspect-ratio: 3 / 4.2; }
+.wish-body h2 { font-size: var(--step-2); line-height: 1.04; }
+.wish-body p { margin-top: 16px; font-size: 18px; max-width: 52ch; }
+.wish-body .wish-figure { font-size: clamp(34px, 3.6vw, 56px); margin-top: 16px; }
+
+/* The closing: oze's line, large and on its own. */
+.story-close { position: relative; margin-top: var(--section-gap); text-align: center; padding: clamp(72px, 7vw, 96px) 0 0; }
+.story-quote { margin: 0 auto; }
+.story-quote p { font-family: var(--display); font-size: var(--step-2); line-height: 1.1; max-width: 22ch; margin: 0 auto; }
+.story-quote cite { display: block; margin-top: 18px; font-style: normal; font-size: 15px; color: var(--ink-2); }
+.story-close-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
+.story-close-sfx { position: absolute; left: 8%; top: 0; font-size: clamp(32px, 3.6vw, 52px); }
+
+@media (max-width: 1080px) {
+  .why { grid-template-columns: 1fr; }
+  .why-collage { min-height: 560px; }
+  .keeps-head { grid-template-columns: minmax(0, 1fr) 160px; }
+  .keeps-head p { grid-column: 1 / 2; grid-row: 2; justify-self: start; }
+  .keeps-page { grid-row: 1 / 3; grid-column: 2; }
+}
+@media (max-width: 760px) {
+  .why h1 { font-size: clamp(30px, 9.4vw, 52px); }
+  .tickets { gap: 8px; }
+  .ticket { padding: 14px 10px 12px; }
+  .ticket dd { font-size: 13px; }
+  .why-collage { min-height: 520px; }
+  .book { width: 100%; }
+  .sheet-scrap { width: 92%; left: 0; }
+  .keeps-head { grid-template-columns: 1fr; }
+  .keeps-page { display: none; }
+  .zine { flex-direction: column; gap: 16px; }
+  .panel { flex: none; min-height: 0; }
+  .cranes-sheet .sheet { grid-template-columns: 1fr; }
+  .wish-photo img { aspect-ratio: 16 / 10; }
+  .story-close-sfx { left: 0; top: -12px; }
+}

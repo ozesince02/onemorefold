@@ -103,7 +103,7 @@ const boot = read('public/theme.js');
 const config = read('src/config.js');
 assert.match(boot, /'eightfold:v1:theme'/, 'theme.js reads eightfold:v1:theme');
 assert.match(config, /THEME_KEY = `\$\{STORE_KEY\}:theme`/, 'config.js names the same key');
-for (const page of ['index.html', 'app.html', 'privacy.html', 'terms.html', 'patch-notes.html', '404.html']) {
+for (const page of ['index.html', 'app.html', 'privacy.html', 'terms.html', 'patch-notes.html', 'our-story.html', '404.html']) {
   const html = read(page);
   const at = html.indexOf('<script src="/theme.js"></script>');
   assert.ok(at > 0, `${page} loads theme.js`);

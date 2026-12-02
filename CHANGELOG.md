@@ -3,6 +3,17 @@
 What changed, for people using the app. Why it changed lives in [docs/decisions.md](docs/decisions.md).
 Dates are when the work landed.
 
+## Unreleased
+
+### Changed
+- **A new home page.** It now says what One More Fold does for you: the six habits to fold a crane
+  with, then the month on one sheet, reminders with the app closed, buddies and gangs, the year and
+  the wish, and what happens to your data. Everything on it is an example, not anyone's real habits.
+
+### Added
+- **Our story** (onemorefold.com/our-story): why One More Fold exists, oze's old spreadsheet and
+  real numbers, and why a thousand cranes. It used to be the home page.
+
 ## 0.22.0 — 2 December 2026
 
 ### Changed

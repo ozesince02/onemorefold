@@ -337,7 +337,7 @@ Accepted · 24 Oct 2026
   makes it fail.
 
 ## D-021 The landing page tells oze's story, under everyday names
-Accepted · 24 Oct 2026
+Accepted · 24 Oct 2026 · the story moved to its own page, Our story, on 3 Dec 2026 (D-053)
 
 - **Context:** the landing page showed the owner's real habits and numbers as if they were the
   visitor's, and phrased them as "now" ("October is still being folded"). With the app open to
@@ -1102,3 +1102,31 @@ Accepted · 2 Dec 2026 · replaces D-051, and the buddy page of D-050
   keeps a card's hash only until then) and figures nobody can be shown; the reminder job clears
   old cards on every run from now on. `npm run db:audit` prints a read-only query that compares the
   live database with the migrations, so leftovers are found rather than guessed.
+
+## D-053 A home page for someone deciding; the story on its own page
+Accepted · 3 Dec 2026 · moves the story of D-021 to Our story
+
+- **Context:** the home page told the owner's story more than it showed the product. Someone who
+  had never heard of One More Fold read a life story (seven falls, a Google Sheet, the owner's
+  year) before learning what the tracker would do for them.
+- **Decision:** two pages.
+  - **Home (`index.html`, `src/landing.js`)** is for a potential user, in the second person. It
+    keeps the six-habit demo in the hero (the quickest way to see a day with it, and the first door
+    to the cranes story), then: the month on one sheet, reminders with the app closed, Flock
+    (buddies and gangs), the year and the wish, "Free, private, and yours", and how to start.
+  - **Our story (`our-story.html`, `src/our-story.js`, at `/our-story`)** takes everything that was
+    the owner's: "Seven falls, then a spreadsheet", the real numbers and spreadsheet scrap, the
+    pinned zine of oze's October, oze's year as mountains, oze's count of cranes and the closing
+    quote. D-016 and D-021 apply to it unchanged.
+- **Example screens are drawn, not screenshots:** the month grid, notifications, buddy card,
+  gang board and year are built in HTML from role tokens, so they follow Light, Warm and Dark. Their
+  data is made up for the page and labelled "An example month" and "An example year"; nothing on the
+  home page is a real person's (D-016). The notification wording copies the real reminder, summary
+  and recap code, and the page says closed-app reminders need an account (and, on an iPhone, the
+  Home Screen), so it promises only what the app does.
+- **Shared code:** `src/ui/site.js` holds what both pages need: the header mark, footer links,
+  the account paper and sign-in after load, nudges while open, section entrances, and the folded
+  note that opens the cranes scroll (D-023), which now has a door on each page. `landing.css`
+  holds the shared shell and the home sections; `our-story.css` the story's.
+- **Dropped from the home page:** the "Perfect days get confetti" and "Your day, in order" cards
+  (the demo already throws confetti and shows the day in order).
