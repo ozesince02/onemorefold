@@ -113,7 +113,8 @@
 /* The closing: oze's line, large and on its own. */
 .story-close { position: relative; margin-top: var(--section-gap); text-align: center; padding: clamp(72px, 7vw, 96px) 0 0; }
 .story-quote { margin: 0 auto; }
-.story-quote p { font-family: var(--display); font-size: var(--step-2); line-height: 1.1; max-width: 22ch; margin: 0 auto; }
+/* A statement, not a headline: 24px on a phone and 36px at most, so a few lines read as a quotation. */
+.story-quote p { font-family: var(--display); font-size: clamp(24px, 0.9rem + 1.5vw, 36px); line-height: 1.1; max-width: 24ch; margin: 0 auto; }
 .story-quote cite { display: block; margin-top: 18px; font-style: normal; font-size: 15px; color: var(--ink-2); }
 .story-close-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
 .story-close-sfx { position: absolute; left: 8%; top: 0; font-size: clamp(32px, 3.6vw, 52px); }
@@ -139,5 +140,5 @@
   .panel { flex: none; min-height: 0; }
   .cranes-sheet .sheet { grid-template-columns: 1fr; }
   .wish-photo img { aspect-ratio: 16 / 10; }
-  .story-close-sfx { left: 0; top: -12px; }
+  .story-close-sfx { left: 8px; top: -12px; }
 }

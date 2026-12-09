@@ -110,3 +110,6 @@
   94% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .note-crane .crane-mark { animation: none; } }
+
+/* The close icon (src/ui/icons.js) inside the round close buttons. */
+.icon-x { display: block; width: 18px; height: 18px; margin: auto; }

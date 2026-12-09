@@ -3,6 +3,7 @@
 import { NOTICES } from '../data/bulletin.js';
 import { STORE_KEY, APP_PATH, PATCH_NOTES_PATH, PRIVACY_PATH, TERMS_PATH } from '../config.js';
 import { esc } from '../lib/sanitize.js';
+import { CLOSE } from './icons.js';
 
 // Older versions remembered closed notices here; closing now lasts one visit, so it's cleared.
 const OLD_KEY = `${STORE_KEY}:bulletin-closed`;
@@ -28,13 +29,13 @@ export function bulletinHTML(b) {
   return `<section class="noren" aria-label="${esc(b.label || 'Notice')}">
     <span class="noren-rod" aria-hidden="true"></span>
     <ul class="noren-cloth">${panels}</ul>
-    <div class="noren-foot">${link}<button class="noren-x" type="button" aria-label="Hide this notice">✕</button></div>
+    <div class="noren-foot">${link}<button class="noren-x" type="button" aria-label="Hide this notice">${CLOSE}</button></div>
   </section>`;
 }
 
 // Hangs the noren and, when there's more than one notice, turns to the next every TURN_MS: the
 // cloth lifts away and the next one sways in. It holds still while hovered or focused (a pause
-// for anything that changes by itself), and changes without movement for reduced motion. The ✕
+// for anything that changes by itself), and changes without movement for reduced motion. The close button
 // takes it down for this visit only; the next visit hangs it again.
 export function hangBulletin(slot) {
   if (!slot) return;
