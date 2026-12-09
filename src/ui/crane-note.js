@@ -11,6 +11,7 @@ import { gsap } from 'gsap';
 import { Crane } from '../three/crane.js';
 import { NOTES, NOTE_SIGN } from '../data/notes.js';
 import { esc } from '../lib/sanitize.js';
+import { CLOSE } from './icons.js';
 import { token } from '../lib/theme.js';
 
 const COLOR = '#C8302C';            // shu, like every crane on the site
@@ -39,7 +40,7 @@ function build() {
   el.innerHTML = `
     <canvas class="cnote-sky" aria-hidden="true"></canvas>
     <article class="cnote-letter">
-      <button class="cnote-x" type="button" data-cnote-close aria-label="Fold the note back">✕</button>
+      <button class="cnote-x" type="button" data-cnote-close aria-label="Fold the note back">${CLOSE}</button>
       <div class="cnote-text" data-cnote-text></div>
     </article>`;
   document.body.append(el);
