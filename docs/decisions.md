@@ -1130,3 +1130,28 @@ Accepted · 3 Dec 2026 · moves the story of D-021 to Our story
   holds the shared shell and the home sections; `our-story.css` the story's.
 - **Dropped from the home page:** the "Perfect days get confetti" and "Your day, in order" cards
   (the demo already throws confetti and shows the day in order).
+
+## D-054 A plainer home page: no rays, flat fragments, one type scale, the noren at the way out
+Accepted · 12 Dec 2026 · changes part of D-040
+
+- **Context:** a design review of the site against common "generated page" tells (private notes)
+  found that, under the paper, the home page was falling back on stock devices: every card tilted
+  with a shadow and lifting on hover, about twenty font sizes, a "New" notice sitting right above
+  the headline, and only three real pictures. Separately, rays behind a red disc read as the Rising
+  Sun flag, which is politically charged in Korea and China.
+- **Decision:**
+  - **No rays.** The hero's sun is a flat red disc on the sky, as on `og.png` (which never had
+    rays). The speed lines are gone from `index.html`, `src/landing.js` and `landing.css`.
+  - **Tilt and shadow only for what's taped or pinned on:** the sky, the six-habit sheet, the month
+    note and the woodblock prints. Drawn app pieces (notifications, the buddy card, the gang board,
+    the wish card, the promises list, the "next" slip) lie flat, with no hover lift; the
+    notifications keep their shadow because real ones float.
+  - **One type scale** on the home page: 14, 16, 18, `--step-1` (card headings and the lede),
+    `--step-2` (section headings and figures) and `--size-display` (the hero and the closing line),
+    plus the footer wordmark.
+  - **The noren hangs at the way out,** between the last section and the footer, instead of under
+    the header. Everything else in D-040 stands. On phones its strips stack, a line each, instead
+    of joining with dots.
+  - **A fourth picture:** the crane strings at Azumamaro-jinja beside "Fold alongside people you
+    know", cranes folded by many hands.
+

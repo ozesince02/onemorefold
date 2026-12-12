@@ -19,6 +19,10 @@ Dates are when the work landed.
   page no longer scrolls sideways.
 - Close buttons show a drawn ✕ instead of a text character, so it looks the same on every device.
 - On the home page, the タダ sound effect no longer covers "Free, private, and yours."
+- The red sun on the home page is a plain disc, without rays behind it.
+- The home page is calmer: drawn app pieces lie flat instead of tilting, the type sizes are fewer,
+  the notice curtain hangs above the footer instead of over the headline, and a photo of crane
+  strings in Kyoto sits beside the buddies and gangs.
 - On Our story, oze's closing quote is sized as a quotation, two lines on a phone, and the picture
   credits wrap at a readable width.
 
