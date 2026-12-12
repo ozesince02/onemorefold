@@ -13,7 +13,7 @@
 .views a { padding: 8px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; transition: background-color .2s; }
 .views a:hover { background: var(--bg-3); }
 .views a[aria-current="page"] { background: var(--inverse); color: var(--on-inverse); }
-.cranes-chip { font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+.cranes-chip { font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .cranes-chip b { font-family: var(--display); font-weight: 400; font-size: 20px; }
 /* Sync status (D-020): matcha in step, yamabuki saving or offline, shu when the account can't be reached */
 .sync-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--matcha); flex: none; }
@@ -356,6 +356,13 @@ td.is-today .cell:not([aria-pressed="true"]):not(.is-on) { outline: 2px solid va
   .months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .edit-row { grid-template-columns: 40px minmax(0, 1fr) 110px 84px 84px; }
   .edit-row .row-actions { grid-column: 2 / -1; }
+}
+/* Tablets: four things share one row, so the account keeps just its paper (its name stays in
+   aria-label) and the gaps tighten, rather than the crane count wrapping or the row overflowing. */
+@media (max-width: 1080px) {
+  .topbar { gap: 16px; }
+  .topbar .acct-label { display: none; }
+  .views a { padding: 8px 14px; }
 }
 @media (max-width: 760px) {
   .fold-facts { grid-template-columns: 1fr 1fr; }

@@ -5,6 +5,7 @@
 // here and contains nothing from storage or the address bar.
 import '../styles/story.css';
 import { APP_PATH, CRANE_GOAL_TEXT } from '../config.js';
+import { CLOSE } from './icons.js';
 
 const CHAPTERS = [
   ['一', 'The bird of a thousand years', `
@@ -56,7 +57,7 @@ function build(page) {
     : '<button class="btn" type="button" data-story-close>Back to folding</button>';
   el.innerHTML = `
     <div class="story-scroll">
-      <button class="story-x" type="button" data-story-close aria-label="Close the story">✕</button>
+      <button class="story-x" type="button" data-story-close aria-label="Close the story">${CLOSE}</button>
       <span class="story-rod" aria-hidden="true"></span>
       <div class="story-roll">
         <div class="story-paper">
@@ -78,7 +79,7 @@ function build(page) {
     </div>`;
   document.body.append(el);
 
-  // Escape, the ✕, the buttons and a tap outside the scroll all roll it back up first.
+  // Escape, the close button, the buttons and a tap outside the scroll all roll it back up first.
   el.addEventListener('cancel', (e) => { e.preventDefault(); rollUp(); });
   // The browser can close it on its own (a second Escape, say). Its close event may arrive late,
   // so it only counts while the dialog is actually closed.

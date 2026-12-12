@@ -23,22 +23,6 @@ function cloud(seed) {
 }
 $$('[data-cloud]').forEach((el, i) => { el.innerHTML = cloud(i * 13 + 5); });
 
-const lines = $('[data-speedlines]');
-if (lines) {
-  const r = rng(9);
-  let s = '';
-  for (let i = 0; i < 46; i++) {
-    const a = (i / 46) * Math.PI * 2 + r() * 0.05;
-    const inner = 190 + r() * 60, outer = 430;
-    const w = 1 + r() * 3.5;
-    const x1 = 300 + Math.cos(a) * inner, y1 = 300 + Math.sin(a) * inner;
-    const x2 = 300 + Math.cos(a - 0.012 * w) * outer, y2 = 300 + Math.sin(a - 0.012 * w) * outer;
-    const x3 = 300 + Math.cos(a + 0.012 * w) * outer, y3 = 300 + Math.sin(a + 0.012 * w) * outer;
-    s += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} L${x3.toFixed(1)} ${y3.toFixed(1)} Z" fill="var(--paper-back)"/>`;
-  }
-  lines.innerHTML = s;
-}
-
 // ---------- The live thing: fold today's habits into a crane ----------
 // Generic tasks, not anyone's real habits (D-016).
 const demoDone = new Set();
@@ -193,7 +177,7 @@ wireFoldNote($('[data-fold-note]'));
 tearAll();
 
 // ---------- Motion ----------
-revealSections({ drift: '.remind-print, .range-print, .closing-print', lift: '.notif, .tg-card, .tg-gang, .next-slip' });
+revealSections({ drift: '.remind-print, .range-print, .closing-print, .together-print' });
 if (reduced) {
   $('[data-wish-meter] span').style.width = meterWidth;
 } else {
@@ -201,7 +185,6 @@ if (reduced) {
   gsap.timeline({ defaults: { ease: 'back.out(1.6)' } })
     .fromTo('.stage-sky', { opacity: 0, y: -40, rotate: -8 }, { opacity: 1, y: 0, rotate: -1.5, duration: 0.7 })
     .fromTo('.stage-sun', { scale: 0 }, { scale: 1, duration: 0.5 }, '-=0.35')
-    .fromTo('.speedlines', { opacity: 0, scale: 0.8 }, { opacity: 0.55, scale: 1, duration: 0.6, ease: 'power2.out' }, '-=0.3')
     .fromTo('.cloud', { opacity: 0, x: (i) => (i ? 60 : -60) }, { opacity: 1, x: 0, duration: 0.6, stagger: 0.1 }, '-=0.4')
     .fromTo('.today', { opacity: 0, y: 60, rotate: 6 }, { opacity: 1, y: 0, rotate: 1.2, duration: 0.7 }, '-=0.3')
     .fromTo('.stage-sfx', { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(3)' }, '-=0.2');

@@ -9,7 +9,7 @@ changing any screen. When a rule here changes, change it here first and note it 
 Fall seven times, rise eight. Every habit ticked is a **fold**; a day with every habit done folds
 a **crane**; a thousand cranes grant a **wish** (senbazuru). The look is a **paper-cut collage**:
 sheets of washi paper with torn edges, tape and cast shadows, cut-out woodblock prints, with
-**anime** touches (katakana sound effects, speed lines, a flat red sun) and **origami** at the
+**anime** touches (katakana sound effects, a flat red sun with no rays: D-054) and **origami** at the
 centre. Cute but sophisticated: never girly-pop, never childish.
 
 ## Voice
