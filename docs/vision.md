@@ -114,6 +114,17 @@ the week you never missed. Saved as images to share, with habit names optional (
 Plus **comparisons between years**: 2027 against 2026 per habit, month by month, as two mountain
 ranges laid over each other. "Fold the year" (D-017) is the first step and already shows a short
 look back; the data is ready for this (habit ids stay the same across years).
+- **15 Dec 2026:** the recap is now planned in [fold-your-year.md](fold-your-year.md) (D-055):
+  eight cards that open crease by crease, three voices (strong, steady, quiet) and a quote bank.
+  Comparisons between years stay an idea here.
+
+### A daruma for the wish (15 Dec 2026)
+On 1 January, paint one eye on a paper daruma as you write the year's wish; paint the second when
+crane 1,000 is folded. It could close the recap ("Fold 2027") and fits the daruma tick style.
+
+### A star from the jar (15 Dec 2026)
+The recap's jar of perfect days stays with you. On a hard day next year, the tracker offers one:
+"14 March: you folded all six." Last year's wins, kept for when they're needed.
 
 ### Wish at 1,000
 When crane 1,000 is folded, the wish written on the Habits page is revealed on a big paper scroll.
@@ -127,6 +138,9 @@ stands for, in paper art or pixel art.
 - **Your own words too:** people can add quotes they believe in, the ones that work for them.
 - **To decide later:** a new quote each visit, or one per day (a quote of the day); where it sits
   on the page; paper art or pixel art, or both.
+- **15 Dec 2026:** Pulkit's own collection is sorted into the quote bank in
+  [fold-your-year.md](fold-your-year.md), with attributions checked. One way to show a daily
+  quote: an omikuji, a folded paper fortune drawn once a day, with the quote inside.
 
 ### Tick styles: more than boxes (11 Nov 2026, from the owner)
 A person looked at the month grid and asked "what is this, so many boxes? I want to get rid of
