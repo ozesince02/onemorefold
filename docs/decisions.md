@@ -1166,8 +1166,9 @@ Proposed · 15 Dec 2026 · builds on D-017 · plan in [fold-your-year.md](fold-y
   - **Eight cards, opened crease by crease:** the crane unfolds into the first card and folds
     back up with the wish at the end. Eight, for fall seven times, rise eight. Tapped, never
     autoplayed; every card reads without its animation.
-  - **Falls and rises are the heart of it.** A fall is a run that broke; a rise is folding that
-    habit again afterwards. Counting both says what the app has always said: a miss is a fall to
+  - **Falls and rises are the heart of it.** A fall is a run that broke (several misses in a row
+    are one fall, dated at the first; a habit never started has none); a rise is the next tick of
+    that habit afterwards, within the year. The full definitions are in the plan. Counting both says what the app has always said: a miss is a fall to
     get up from.
   - **Three voices** picked by the year's % of due days: strong (80% or more) appreciates, steady
     (40 to 79%) tells the fall and the rise, quiet (under 40%) welcomes back. The voice changes
@@ -1178,4 +1179,6 @@ Proposed · 15 Dec 2026 · builds on D-017 · plan in [fold-your-year.md](fold-y
   - **Worked out in the browser** from the data already there; nothing new is sent or stored. The
     share image leaves out habit names unless switched on, and never shows the wish.
   - **Videos are linked, not embedded,** so the CSP gains no new origin.
+  - **Trademarks stay out of headings:** "Stay hard" is never used; "Thoughts become things" (a
+    registered trademark) only paraphrased; "The Secret" only as a book title in a credit.
 

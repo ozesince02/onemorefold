@@ -60,17 +60,34 @@ words on cards 2, 5 and 8, never the figures.
 
 ### Book ideas, card by card
 
-| Card | Idea | Book |
-| --- | --- | --- |
-| 2 | Start with one small task done well, every day | *Make Your Bed* |
-| 3 | What you return to without being asked is close to your reason to get up | *Ikigai* |
-| 4 | Doing it when you don't feel like it hardens the mind (the callused mind) | *Can't Hurt Me* |
-| 6 | A jar of past wins to reach into on a hard day (the cookie jar) | *Can't Hurt Me* |
-| 7 | Steady, unhurried practice; never really retiring from what you love | *Ikigai* |
-| 8 | Thoughts become things; picture the wish as already done | *The Secret* |
+Researched 15 December 2026 (the full notes, with sources and lines for each voice, are private).
+One line per card, in our words; `{braces}` are figures from `yearRecap`.
 
-A fuller list of ideas, with where each comes from and lines for each voice, is being researched
-(private notes) and will be added here.
+| Card | Line (steady voice) | After |
+| --- | --- | --- |
+| 1 | There will only ever be one {year}. You folded {folds} cranes in it. | *Ikigai*: ichi-go ichi-e (ch. IX) |
+| 2 | You started {active} days with one small thing done. That's how a big year gets made. | *Make Your Bed*: lesson 1 |
+| 3 | {count} folds of {habit}. It's part of who you are now. | *The Secret*: acting as if (ch. 3) |
+| 4 | {run} days in a row. You had more in you than the tired days said. | *Can't Hurt Me*: the governor (ch. 7) |
+| 5 | {rises} times you came back after a gap. Each return folded the crease a little deeper. | *Make Your Bed*: lesson 5, the circus |
+| 6 | Your jar holds {perfect} perfect days. Keep them. On a hard morning, they're proof you can. | *Can't Hurt Me*: the cookie jar (ch. 6) |
+| 7 | A steady time turns a task into a ritual. | *Ikigai*: flow (ch. IV) |
+| 8 | The wish is written. Believing looks like one fold, then another. | *The Secret*: ask, believe, receive (ch. 3) |
+
+- Not every card shows its book line: a design review found five taped book slips in a row read as
+  a template. Two or three per recap, the rest of the cards speak in figures.
+- **Left out on purpose:** Goggins' "40%" (a slogan figure that breaks D-006), "taking souls"
+  (about beating rivals), and anything in *The Secret* about attracting a bad year, health or money.
+- *Ikigai* reportedly opens its resilience chapter with "fall seven times, rise eight": to check in
+  Pulkit's copy before a card says so. McRaven's famous line from lesson 1 is left for Pulkit to
+  take from his own copy, with permission.
+- **Trademarks** (US records, checked 15 Dec 2026; not legal advice): "Stay hard" is Goggins'
+  brand, never used. "Thoughts become things" is a registered trademark of Mike Dooley's company:
+  paraphrase it, never a heading, feature name or slogan. "The Secret" only as the book's title in a
+  credit.
+- **Videos,** linked out, never embedded: McRaven's full 2014 commencement speech from the
+  University of Texas at Austin's own channel on card 2 (not a re-cut); the others only where the
+  card fits, and none that uses other studios' clips without credit.
 
 ### Quote bank
 
@@ -91,7 +108,7 @@ Picked from Pulkit's own collection for the recap. Grouped by where they fit.
 | Quiet | "To lose patience is to lose the battle." | Credited to Gandhi | Already in D-015 |
 | Quiet | "The only way to eat an elephant is one bite at a time." | Proverb, heard in *The Six Triple Eight* | Already in D-015 |
 | Quiet | "It always takes longer than you expect, even when you take into account Hofstadter's Law." | Douglas Hofstadter | For a smile, not a sermon |
-| 8, every voice | "Thoughts become things." | Mike Dooley, in *The Secret* | The phrase is Dooley's |
+| 8, every voice | "Thoughts become things." | Mike Dooley, in *The Secret* | A registered trademark: paraphrase it on cards, never a heading |
 | 8, every voice | "All that we are is the result of what we have thought." | The Buddha, *Dhammapada* | Translations differ |
 | 8, every voice | "Not everything we wish for comes true, but everything we must do begins with a wish." | Might Guy, *Naruto* | Pulkit's paraphrase of the line; keep it as a paraphrase or find the exact subtitle |
 | 8, every voice | "What you seek is seeking you." | Credited to Rumi | Disputed: "credited to" |
@@ -109,8 +126,32 @@ about 25 words, which won't fit a card.
 - **Between cards:** each change opens one crease, not a sideways slide. Under about 700ms.
 - **Close:** the sheet folds back into the crane, which flies off top right with the wish.
 - Reduced motion: plain fades, the crane drawn still. Without WebGL, the cards alone.
-- A prototype of the timings is being made (private notes), reusing the crane note's approach
-  (D-031).
+- **Timings from the prototype** (private notes): opening about 2.4s (lift 0.2s, unfold about
+  0.9s, hand-over to the page 0.12s, panels 0.6s, words 0.42s staggered 0.07s); each crease 0.6s,
+  power2.inOut, the card lifting on one edge and showing its white back, alternating a side and a
+  top crease; farewell about 2.5s. Ran at 120fps at phone size with the CPU slowed 4x in desktop
+  Chromium; still to try on a real Android phone and iPhone.
+- For the build: share the crane note's 3D setup (a common paper stage) instead of copying it; a
+  `--crease-shade` token for the shadow under a lifting crease; the opening crane in shu, the
+  farewell crane in the last card's paper, read from the tokens.
+
+## Definitions
+
+Settled while building `yearRecap` (PR #109); they are what the cards' words mean.
+
+- **Units follow the schedule** (D-013): due days for daily and chosen-days habits (rest days
+  neither break nor extend a run), weeks for times-a-week and weekly habits, the month for monthly.
+- **Run:** done units in a row for one habit, from 1 January. An unticked today doesn't break it.
+  Letting a habit go, changing its unit or a month with no data ends a run without a fall.
+- **Fall:** a run of at least one unit that broke, dated at the first missed unit. Several misses in
+  a row are one fall; missing before a habit ever started is not one.
+- **Rise:** the next tick of that habit after the miss. Within the year only.
+- **Longest run:** the one covering the most calendar days; ties go to more units, then the earlier.
+- **Hardest month:** the lowest % of due days among months with at least 7 due.
+- **Morning / evening:** a habit time before 09:00 / at 17:00 or later; others count in neither.
+- **Folds** count every tick of the year, matching the crane count; showed up, perfect days, runs
+  and rhythm stop at today.
+- Habit names and the wish come back as typed: the cards pass them through `esc()`.
 
 ## Data and privacy
 
@@ -135,6 +176,19 @@ about 25 words, which won't fit a card.
 5. Words: the three voices and the quote bank, reviewed by Pulkit.
 
 ## Open questions
+
+From the design review of the mockups (private notes):
+
+- Which two or three books stay in the recap, and what replaces "thoughts become things" as the
+  year's last line if it goes (it leans on wishing; the app is about showing up).
+- Card 5 in Dark: the yellow "got up" line on the blue (ai) paper is only 2.88:1, so the mockup
+  puts card 5 on the dark ground. Keep that, or keep the blue with another colour for the line.
+- Card 6 says "paper stars" but draws squares: draw stars, or say squares.
+- Sizing for long wishes (up to 200 characters), long habit names (up to 120), very long runs and a
+  full jar.
+- Whether the share card gets its own idea instead of four figures.
+
+Earlier ones:
 
 - Should the recap also be offered to buddies' gangs ("your gang's 2026")?
 - A second look in January for people who missed it in December, or only from the Year view?
