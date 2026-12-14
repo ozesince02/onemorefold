@@ -1155,3 +1155,27 @@ Accepted · 12 Dec 2026 · changes part of D-040
   - **A fourth picture:** the crane strings at Azumamaro-jinja beside "Fold alongside people you
     know", cranes folded by many hands.
 
+## D-055 Fold your year: eight creases, three voices, ideas in our own words
+Proposed · 15 Dec 2026 · builds on D-017 · plan in [fold-your-year.md](fold-your-year.md)
+
+- **Context:** Pulkit wanted a year-end recap in the spirit of Spotify Wrapped, without a video,
+  with simple paper motion, and with the words of the books and quotes that keep him going (*The
+  Secret*, *Make Your Bed*, *Can't Hurt Me*, *Ikigai*, his own collection), so that people end the
+  year seeing that they showed up.
+- **Decision (proposed):**
+  - **Eight cards, opened crease by crease:** the crane unfolds into the first card and folds
+    back up with the wish at the end. Eight, for fall seven times, rise eight. Tapped, never
+    autoplayed; every card reads without its animation.
+  - **Falls and rises are the heart of it.** A fall is a run that broke; a rise is folding that
+    habit again afterwards. Counting both says what the app has always said: a miss is a fall to
+    get up from.
+  - **Three voices** picked by the year's % of due days: strong (80% or more) appreciates, steady
+    (40 to 79%) tells the fall and the rise, quiet (under 40%) welcomes back. The voice changes
+    words, never figures, and never scolds.
+  - **Books give ideas in our own words,** credited "After ..."; exact quotations only after
+    checking permission. Quotes from others are short, credited honestly ("credited to" when the
+    attribution is doubtful), and never about battle, enemies or death.
+  - **Worked out in the browser** from the data already there; nothing new is sent or stored. The
+    share image leaves out habit names unless switched on, and never shows the wish.
+  - **Videos are linked, not embedded,** so the CSP gains no new origin.
+

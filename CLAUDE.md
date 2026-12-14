@@ -33,6 +33,7 @@ private file. Read `private/` when it exists; it may hold context the public doc
 - [docs/data-storage.md](docs/data-storage.md): the plan for accounts and cloud data.
 - [docs/buddies-and-notifications.md](docs/buddies-and-notifications.md): the plan for buddies,
   challenges and closed-app notifications.
+- [docs/fold-your-year.md](docs/fold-your-year.md): the plan for the year-end recap.
 - [docs/vision.md](docs/vision.md): future ideas.
 
 ## Branches (D-034)
