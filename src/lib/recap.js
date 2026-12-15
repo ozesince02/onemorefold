@@ -22,11 +22,11 @@
 //   in that year's recap.
 //
 // Names and the wish come back as typed: whatever renders them must escape them (esc()).
-import { monthKey, minutesOf } from './dates.js';
+import { monthKey, minutesOf, daysIn } from './dates.js';
 import { monthStats, pct } from './stats.js';
 import { habitWeeks, isoWeekday } from './schedule.js';
 import { wishOf } from './years.js';
-import { CRANE_GOAL } from '../config.js';
+import { CRANE_GOAL, RECAP_OPENS, RECAP_CLOSES } from '../config.js';
 
 // The voice the recap speaks in, by the share of due units folded this year.
 export const VOICES = [
@@ -41,6 +41,10 @@ export const EVENING_FROM = 17 * 60;
 // The hardest month needs at least a week's worth of due units, so a habit added on the 30th
 // can't make a two-day month the hardest. If no month has that many, any month counts.
 export const HARDEST_MIN_DUE = 7;
+// A comeback within this many days of the miss counts as a quick one.
+export const QUICK_RISE_DAYS = 2;
+// Lally et al. (2010): a median of 66 days of practice for a habit to reach its peak automaticity.
+export const HABIT_DAYS = 66;
 
 const DAY_MS = 86400000;
 const dayNo = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / DAY_MS);
@@ -50,6 +54,26 @@ const dateOf = (n) => {
 };
 const rate = (done, due) => ({ done, due, pct: due > 0 ? pct(done, due) : null });
 export const voiceOf = (share) => (share === null ? null : VOICES.find((v) => share >= v.from).voice);
+
+// A day on the recap's calendar: BEFORE the first habit started, FUTURE not reached yet, 0 nothing folded, 1 to 3 some, about half
+// or most of the day's due habits folded, PERFECT every one of them (as the jar counts them).
+export const FUTURE = -1;
+export const BEFORE = -2;
+export const PERFECT = 4;
+export function dayLevel(done, goal, any) {
+  if (goal > 0 && done === goal) return PERFECT;
+  if (!any) return 0;
+  const share = goal > 0 ? done / goal : 0.5; // a day with only any-day habits, folded
+  return share < 1 / 3 ? 1 : share < 2 / 3 ? 2 : 3;
+}
+
+// The year the recap tab offers on this day, or null: from RECAP_OPENS in December to RECAP_CLOSES
+// in January (both counted). Outside that window the recap lives on its year's Year page only.
+export function recapYear(now, opens = RECAP_OPENS, closes = RECAP_CLOSES) {
+  if (now.m === 12 && now.d >= opens.d) return now.y;
+  if (now.m === 1 && now.d <= closes.d) return now.y - 1;
+  return null;
+}
 
 // The last day the recap counts: today, or 31 December once the year is over. Null before it starts.
 function lastCounted(year, now) {
@@ -111,11 +135,18 @@ export function yearRecap(state, year, now) {
   const weekdays = Array.from({ length: 7 }, (_, i) => ({ weekday: i + 1, done: 0, due: 0 }));
   const times = { morning: { done: 0, due: 0 }, evening: { done: 0, due: 0 } };
   const perfect = [];
+  const calendar = []; // a row per month, a level per day (see dayLevel)
+  const showedDays = []; // day numbers with at least one fold, up to today
   let showedUp = 0, folds = 0, firstDay = null, lastHabitMonth = 0;
 
   for (let m = 1; m <= 12; m++) {
     const month = state.months?.[monthKey(year, m)];
-    if (!end || m > end.m || !month?.habits?.length) { months.push({ m, ...rate(0, 0) }); continue; }
+    const lastToday = !end || m > end.m ? 0 : m < end.m ? daysIn(year, m) : end.d;
+    if (!end || m > end.m || !month?.habits?.length) {
+      months.push({ m, ...rate(0, 0) });
+      calendar.push(Array.from({ length: daysIn(year, m) }, (_, i) => (i < lastToday ? 0 : FUTURE)));
+      continue;
+    }
     const s = monthStats(month, year, m, now);
     months.push({ m, ...rate(s.total.doneSoFar, s.total.daysSoFar) });
     lastHabitMonth = m;
@@ -141,10 +172,14 @@ export function yearRecap(state, year, now) {
       ticks.set(h.id, list);
     }
 
+    const row = Array.from({ length: daysIn(year, m) }, (_, i) => (i < lastToday ? 0 : FUTURE));
+    calendar.push(row);
     for (let d = 1; d <= s.lastDay; d++) {
       const i = d - 1;
       const day = s.perDay[i];
-      if (s.habits.some((h) => h.cells[i])) showedUp++;
+      const any = s.habits.some((h) => h.cells[i]);
+      if (any) { showedUp++; showedDays.push(dayNo(year, m, d)); }
+      row[i] = dayLevel(day.done, day.goal, any);
       if (day.goal > 0 && day.done === day.goal) perfect.push({ m, d });
       const w = weekdays[isoWeekday(year, m, d) - 1];
       w.done += day.done;
@@ -158,6 +193,9 @@ export function yearRecap(state, year, now) {
       }
     }
   }
+
+  // Days before the first habit started are not misses.
+  if (firstDay) calendar.forEach((row, i) => row.forEach((_, d) => { if (dayNo(year, i + 1, d + 1) < firstDay) row[d] = BEFORE; }));
 
   // Runs, falls and rises, habit by habit.
   const falls = [];
@@ -187,10 +225,10 @@ export function yearRecap(state, year, now) {
   }
 
   const fallsByWeekday = Array(7).fill(0);
-  let rises = 0, riseDays = 0, dayFalls = 0;
+  let rises = 0, riseDays = 0, dayFalls = 0, quickRises = 0;
   for (const f of falls) {
     const next = (ticks.get(f.id) || []).find((n) => n > f.at);
-    if (next !== undefined) { rises++; riseDays += next - f.at; }
+    if (next !== undefined) { rises++; riseDays += next - f.at; if (next - f.at <= QUICK_RISE_DAYS) quickRises++; }
     if (f.unit === 'day') {
       const { y, m, d } = dateOf(f.at);
       fallsByWeekday[isoWeekday(y, m, d) - 1]++;
@@ -198,6 +236,30 @@ export function yearRecap(state, year, now) {
     }
   }
   const mostFalls = dayFalls ? Math.max(...fallsByWeekday) : 0;
+
+  // How the longest run ended: its fall (the first missed unit after it) and the next fold after.
+  let runEnd = null;
+  if (longest && !longest.going) {
+    const fall = falls.filter((f) => f.id === longest.id && f.at > longest.to).sort((a, b) => a.at - b.at)[0];
+    if (fall) {
+      const back = (ticks.get(longest.id) || []).find((n) => n > fall.at);
+      runEnd = { fell: dateOf(fall.at), back: back === undefined ? null : dateOf(back) };
+    }
+  }
+
+  // The week (Monday to Sunday, within the year) with the most days showed up; the earliest wins.
+  let bestWeek = null;
+  if (showedDays.length) {
+    const weeks = new Map();
+    const mondayOf = (n) => n - ((isoWeekday(dateOf(n).y, dateOf(n).m, dateOf(n).d) + 6) % 7);
+    for (const n of showedDays) weeks.set(mondayOf(n), (weeks.get(mondayOf(n)) || 0) + 1);
+    for (const [mon, days] of weeks) {
+      if (!bestWeek || days > bestWeek.days || (days === bestWeek.days && mon < bestWeek.mon)) bestWeek = { mon, days };
+    }
+    const from = Math.max(bestWeek.mon, jan1);
+    const to = Math.min(bestWeek.mon + 6, dayNo(end.y, end.m, end.d));
+    bestWeek = { from: dateOf(from), to: dateOf(to), days: bestWeek.days, of: to - from + 1 };
+  }
 
   // Hardest month by % of due, and the month after it.
   const rated = months.filter((x) => x.due > 0);
@@ -216,6 +278,8 @@ export function yearRecap(state, year, now) {
       since: { m: h.firstMonth, d: h.start },
       letGo: h.lastMonth < lastHabitMonth,
       longest: h.longest ? runOut(h.longest) : null,
+      // The day of its HABIT_DAYS-th fold, if it got there (the median in Lally et al., 2010).
+      practised: (ticks.get(h.id) || []).length >= HABIT_DAYS ? dateOf(ticks.get(h.id)[HABIT_DAYS - 1]) : null,
     };
   });
 
@@ -239,18 +303,23 @@ export function yearRecap(state, year, now) {
     // Card 3
     habits: habitList,
     // Card 4
-    longestRun: longest ? runOut(longest) : null,
+    longestRun: longest ? { ...runOut(longest), ended: runEnd } : null,
     // Card 5
     falls: {
       count: falls.length,
       rises,
       avgDaysToRise: rises ? riseDays / rises : null,
+      quickRises, // back within QUICK_RISE_DAYS
     },
     months,
     hardest: hardest ? { ...hardest } : null,
     afterHardest: after ? { ...after } : null,
     // Card 6
     perfectDays: { count: perfect.length, first: perfect[0] || null, latest: perfect[perfect.length - 1] || null },
+    // Card 2's calendar and the share card: a row per month, a level per day.
+    calendar,
+    lastFold: showedDays.length ? dateOf(showedDays[showedDays.length - 1]) : null,
+    bestWeek,
     // Card 7
     weekdays: weekdayRates,
     bestWeekdays: allBest(weekdayRates, (w) => w.pct).map((w) => w.weekday),

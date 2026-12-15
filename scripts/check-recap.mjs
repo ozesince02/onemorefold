@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { sampleState } from '../src/data/sample.js';
 import { monthStats, yearStats } from '../src/lib/stats.js';
 import { monthKey } from '../src/lib/dates.js';
-import { yearRecap, voiceOf, HARDEST_MIN_DUE } from '../src/lib/recap.js';
+import { yearRecap, voiceOf, recapYear, dayLevel, HARDEST_MIN_DUE, HABIT_DAYS, FUTURE, PERFECT, BEFORE } from '../src/lib/recap.js';
 import { CRANE_GOAL } from '../src/config.js';
 
 const habit = (id, extra = {}) => ({ id, name: id.toUpperCase(), goal: 20, time: '', start: 1, ...extra });
@@ -16,6 +16,7 @@ const dec15 = date(2026, 12, 15); // a Tuesday
 const jan3 = date(2027, 1, 3);
 
 // The recap reads the state and writes nothing: every object in it is frozen.
+const c0 = (rec) => rec.calendar.flat().filter((n) => n === 4).length;
 const freeze = (o) => { Object.values(o).forEach((v) => v && typeof v === 'object' && freeze(v)); return Object.freeze(o); };
 
 // ---- No data ---------------------------------------------------------------------------------
@@ -25,7 +26,12 @@ for (const state of [{ months: {} }, { months: {}, years: {} }, {}]) {
   assert.equal(r.folds, 0);
   assert.deepEqual(r.habits, []);
   assert.equal(r.longestRun, null);
-  assert.deepEqual(r.falls, { count: 0, rises: 0, avgDaysToRise: null });
+  assert.deepEqual(r.falls, { count: 0, rises: 0, avgDaysToRise: null, quickRises: 0 });
+  assert.equal(r.lastFold, null);
+  assert.equal(r.bestWeek, null);
+  assert.deepEqual(r.calendar.map((row) => row.length), [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], 'a calendar row per month');
+  assert.equal(r.calendar[11][14], 0, 'today counts as a day with nothing folded');
+  assert.equal(r.calendar[11][15], FUTURE, 'tomorrow is still to come');
   assert.equal(r.hardest, null);
   assert.deepEqual(r.perfectDays, { count: 0, first: null, latest: null });
   assert.deepEqual(r.bestWeekdays, [], 'no best weekday without anything due');
@@ -76,7 +82,7 @@ assert.deepEqual(r.habits.find((h) => h.id === 'e').since, { m: 12, d: 8 }, 'E s
 assert.equal(r.habits.reduce((s, h) => s + h.folds, 0), r.folds);
 
 // Card 4: A ran from 12 November to 14 December, and today (not ticked yet) doesn't break it.
-assert.deepEqual(r.longestRun, { id: 'a', name: 'A', unit: 'day', n: 33, days: 33, from: date(2026, 11, 12), to: date(2026, 12, 14), going: true });
+assert.deepEqual(r.longestRun, { id: 'a', name: 'A', unit: 'day', n: 33, days: 33, from: date(2026, 11, 12), to: date(2026, 12, 14), going: true, ended: null });
 const longestOf = (id) => r.habits.find((h) => h.id === id).longest;
 assert.deepEqual([longestOf('b').n, longestOf('b').from, longestOf('b').going], [3, date(2026, 12, 9), true], 'rest days neither break nor extend B\'s run');
 assert.deepEqual([longestOf('c').n, longestOf('c').unit, longestOf('c').days, longestOf('c').going], [4, 'week', 17, true], 'C: four weeks, 23 Nov to 9 Dec, this week still open');
@@ -89,6 +95,7 @@ assert.equal(longestOf('e'), null, 'E has no run yet');
 assert.equal(r.falls.count, 3);
 assert.equal(r.falls.rises, 3);
 assert.equal(r.falls.avgDaysToRise, 5 / 3);
+assert.equal(r.falls.quickRises, 3, 'all three came back within two days');
 // Weekdays: only daily and chosen-day falls have one. Monday and Wednesday tie.
 assert.deepEqual(r.fallsByWeekday, { counts: [1, 0, 1, 0, 0, 0, 0], of: 2, most: [1, 3], mostCount: 1 });
 
@@ -134,9 +141,11 @@ assert.deepEqual(q.perfectDays, { count: 0, first: null, latest: null }, 'a year
 assert.deepEqual(q.showedUp, { days: 10, of: 283, since: date(2026, 10, 1), daysSinceStart: 10 });
 assert.deepEqual(q.habits.map((h) => [h.id, h.rank]), [['x', 1], ['y', 1]], 'equal folds, equal rank');
 // X falls on 2, 4, 6, 8 (the 10th is today); Y on 3, 5, 7, 9 (missing the 1st broke no run).
-assert.deepEqual(q.falls, { count: 8, rises: 8, avgDaysToRise: 1 });
+assert.deepEqual(q.falls, { count: 8, rises: 8, avgDaysToRise: 1, quickRises: 8 });
 assert.deepEqual(q.fallsByWeekday.most, [5], 'two falls on Fridays (the 2nd and the 9th)');
 assert.deepEqual([q.longestRun.id, q.longestRun.n, q.longestRun.from], ['x', 1, date(2026, 10, 1)], 'equal runs: the earlier one');
+assert.deepEqual(q.longestRun.ended, { fell: date(2026, 10, 2), back: date(2026, 10, 3) }, 'X fell on the 2nd and folded again on the 3rd');
+assert.equal(c0(q), 0, 'no perfect day: no top level on the calendar');
 
 // ---- Schedules that change, habits let go, and the hardest month -----------------------------
 // S: every day in October (all 31), then once a week in November: the 2nd, then nothing.
@@ -190,6 +199,32 @@ const oct22 = yearRecap(sample, 2026, date(2026, 10, 22));
 assert.equal(oct22.daysSoFar, 295);
 assert.ok(oct22.showedUp.days <= 295);
 assert.ok(oct22.perfectDays.latest.m < 10 || oct22.perfectDays.latest.d <= 22);
+
+// ---- The calendar, the last fold, the best week, the 66th fold ------------------------------
+assert.equal(r.calendar[10][0], PERFECT, '1 November, everything folded');
+assert.equal(r.calendar[10][10], 0, '11 November, nothing folded');
+assert.equal(r.calendar[11][13], PERFECT, '14 December, the latest perfect day');
+assert.equal(r.calendar[11][19], FUTURE, 'the 20th was ticked ahead but is still to come');
+assert.equal(r.calendar.flat().filter((n) => n === PERFECT).length, r.perfectDays.count, 'the calendar has every perfect day');
+assert.equal(r.calendar.flat().filter((n) => n > 0).length, r.showedUp.days, 'and every day showed up');
+assert.equal(r.calendar[0][0], BEFORE, 'January came before the first habit: not a miss');
+assert.equal(r.calendar[9][30], BEFORE, 'nor 31 October');
+assert.deepEqual(r.lastFold, date(2026, 12, 14), 'the last fold up to today');
+assert.deepEqual(r.bestWeek, { from: date(2026, 11, 2), to: date(2026, 11, 8), days: 7, of: 7 }, 'the first full week of November');
+assert.equal(r.habits.find((h) => h.id === 'a').practised, null, `44 folds is short of ${HABIT_DAYS}`);
+const top = whole.habits.find((h) => h.folds >= HABIT_DAYS);
+assert.ok(top, 'the example has a habit past 66 folds');
+assert.ok(top.practised && (top.practised.m > 1 || top.practised.d >= HABIT_DAYS - 31), 'its 66th fold has a date');
+assert.equal(whole.calendar.flat().filter((n) => n === PERFECT).length, whole.perfectDays.count);
+assert.deepEqual([dayLevel(3, 3, true), dayLevel(0, 3, false), dayLevel(1, 4, true), dayLevel(2, 4, true), dayLevel(3, 4, true), dayLevel(0, 0, true)], [PERFECT, 0, 1, 2, 3, 2]);
+
+// ---- The recap tab's window: 15 December to 7 January -----------------------------------------
+assert.equal(recapYear(date(2026, 12, 14)), null);
+assert.equal(recapYear(date(2026, 12, 15)), 2026);
+assert.equal(recapYear(date(2026, 12, 31)), 2026);
+assert.equal(recapYear(date(2027, 1, 7)), 2026);
+assert.equal(recapYear(date(2027, 1, 8)), null);
+assert.equal(recapYear(date(2026, 6, 1)), null);
 
 // ---- The voice ----------------------------------------------------------------------------------
 assert.equal(voiceOf(0.8), 'strong');
