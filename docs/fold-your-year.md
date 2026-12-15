@@ -185,8 +185,11 @@ Settled while building `yearRecap` (PR #109); they are what the cards' words mea
 ## The card to share
 
 - One 4:5 image (1080 x 1350), drawn in the browser. It tells the story in one line, "I fell 23
-  times. I got up 23 times.", over the year as a dot a day (dark: showed up, red: everything
-  folded), and ends on "Nobody folds every day. I kept coming back." and the motto.
+  times. I got up 23 times.", over the year as a square a day, and ends on the motto.
+- **The day calendar is one colour,** like GitHub's: an empty square for a missed day, then deeper
+  shu the more of that day's habits were folded, full shu for a perfect day, with a legend from
+  "Missed" to "Everything folded". Pulkit, 16 Dec: several colours read as several kinds of miss.
+  The same calendar is on card 2. `yearRecap` needs each day's share of due habits folded.
 - **No habit names and no wish.** The dots show the shape of a year without saying what was folded.
 - Saved or shared with the device's own share sheet. No upload.
 
@@ -222,15 +225,15 @@ Settled on 16 Dec 2026: the books (*Make Your Bed*, *Can't Hurt Me*, *The Secret
 wish, card 5 in Dark (the "got up" line now sits on a yamabuki strip in paper ink, readable on the
 ai paper in every theme), paper stars in the jar, long text (above) and the share card (above).
 
-From the second design review (16 Dec, private notes):
+From the second design review, settled by Pulkit on 16 Dec:
 
-- The small titles above headings on cards 3, 4, 6 and 7 ("Your longest stretch") are eyebrows,
-  which design.md bans. Keep them as chapter titles and say so in design.md, or fold each into its
-  heading as card 2 does.
-- Every card now cites a book or a study. Drop *Make Your Bed* from card 2? And should *The Secret*
-  sit in the same small print as peer-reviewed studies?
-- Dark card 5's bars are 2.7 to 2.9:1 on the night blue, under the 3:1 that shapes need.
-- "The habit that became part of you" is a claim made from a count: keep it, or soften it.
+- **Chapter titles** above the headings stay; design.md now allows them in the recap only.
+- **Books are credited as books worth reading,** with the author ("From the book *Make Your Bed*
+  by Admiral William H. McRaven. Worth reading."), apart from the study citations, and card 8
+  ends on a shelf of the three books: "The books behind these cards. Read them in 2027."
+- **Dark card 5's chart:** the bars are light stone (`--ink-2`) on the night blue, July's comeback
+  full off-white and June a dashed outline, all 3:1 or more.
+- **"The habit that became part of you"** stays.
 
 Earlier ones:
 
