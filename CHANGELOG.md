@@ -11,6 +11,11 @@ Dates are when the work landed.
   the wish, and what happens to your data. Everything on it is an example, not anyone's real habits.
 
 ### Added
+- **Fold your year.** From 15 December to 7 January a new tab next to Flock opens your year as a
+  story, eight paper cards turned over one crease at a time: the days you showed up, the habit
+  that stuck, your longest run, every fall and every time you got up, your perfect days, your
+  rhythm, and the wish. After the first week of January it lives on that year's Year page, so
+  every past year keeps its recap.
 - **Our story** (onemorefold.com/our-story): why One More Fold exists, oze's old spreadsheet and
   real numbers, and why a thousand cranes. It used to be the home page.
 
