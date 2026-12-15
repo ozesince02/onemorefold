@@ -26,13 +26,13 @@ story about my year to me").
 
 | # | Card | The story it tells | Words (steady voice, example) |
 | --- | --- | --- | --- |
-| 1 | **Cover** | This is your year, falls included | "Your 2026, folded. The story of your year: the days you showed up, the days you didn't, and every time you came back." |
+| 1 | **Cover** | This is your year, falls included | "Your 2026, folded." The story of the year, falls and comebacks included |
 | 2 | **You showed up** | You chose the harder thing, again and again, when most people stop | "This year, 251 times, you picked up the paper when skipping was easier." The year as a dot a day; most resolutions don't reach summer, and it's December |
-| 3 | **Who you became** | A habit turned into part of you | The top habit's name, its folds, and the date it passed about 66 days of practice |
-| 4 | **The stretch** | You did it on the days you didn't feel like it | "41 days in a row", one square a day; ends on "On 25 March the run ended. What you did next is on the next card." |
-| 5 | **Fell and rose** | Nobody is perfect; coming back is what counts | "You fell 23 times this year. And you got up 23 times." Even successful resolvers slip about 14 times |
+| 3 | **Who you became** | A habit turned into part of you | The top habit's name, its folds, and the date it reached 66 days of practice (the median in Lally's study, anywhere from 18 to 254) |
+| 4 | **The stretch** | You did it on the days you didn't feel like it | "41 days in a row", one square a day; ends on "On the 27th you folded German again." |
+| 5 | **Fell and rose** | Slips are normal; coming back is what counts | "You fell 23 times this year. And you got up 23 times." About half of the people who kept a resolution for two years had slipped along the way |
 | 6 | **The jar** | Your best days, kept for the hard ones | "19 days with everything folded." Then: "The other 232 days you showed up count just as much. Nobody needs a perfect year." |
-| 7 | **What your year knows** | Your strengths, and one plan for your weak spot | "You're strongest on Tuesdays." "Fridays are where 9 of your 23 falls began. So decide now: Friday, 19:00, I fold first." |
+| 7 | **What your year knows** | Your strengths, and one plan for your weak spot | "You're strongest on Tuesdays." "Fridays are where 9 of your 23 falls began." An if-then plan: "If it's Friday at 19:00, I fold before anything else." |
 | 8 | **The wish** | It's closer than ever; a clean sheet is coming | The wish, cranes of 1,000, what one more fold a day would do, then *The Secret*'s ask, believe, act as if |
 
 - Every percentage says what it counts (D-006): "% of due days", never a bare number.
@@ -73,10 +73,11 @@ is the feeling we're after; a real figure carries it better than a made-up one.
 
 | What the card says | The research | Used on |
 | --- | --- | --- |
-| Most resolutions don't reach summer: about 4 in 10 last six months | Norcross & Vangarelli (1988), 200 resolvers followed for two years: 77% kept going a week, 19% two years | 2, strong voice |
-| Even the people who succeeded slipped, about 14 times on average | Same study: 53% of successful resolvers slipped at least once, 14 slips on average | 5, quiet voice |
-| A habit starts to feel automatic after about 66 days of practice, on average; a missed day barely sets it back | Lally et al. (2010), 96 volunteers; median 66 days, range 18 to 254 | 3 |
-| Deciding now what you'll do in the hard moment works | Gollwitzer & Sheeran (2006), meta-analysis of implementation intentions | 7 |
+| Most resolutions don't reach summer: about 4 in 10 last six months | Norcross & Vangarelli (1988), 200 resolvers followed for two years: 77% kept going a week, 55% a month, about 40% six months, 19% two years | 2 |
+| Fewer than 1 in 5 were still going after two years | Same study | Strong voice |
+| Slips are normal: about half of the people who succeeded had slipped, 14 times on average | Same study: 53% of the successful resolvers slipped at least once; those slips averaged 14 | 5, quiet voice |
+| A habit took a median of 66 days of practice to reach its peak automaticity, anywhere from 18 to 254 | Lally et al. (2010), 96 volunteers, curves fitted for 39; checked through summaries, the paper itself not yet | 3 |
+| If-then plans ("if it's Friday at 19:00, I fold first") help people follow through | Gollwitzer & Sheeran (2006), a review of 94 studies; a 2025 review of 642 tests (Sheeran, Listrom & Gollwitzer) found smaller but real effects, so the card says "help", not "strong evidence" | 7 |
 
 Ideas from psychology behind the order and the words, not cited on the cards: a story where a low
 point turns into a recovery (a redemption story) is linked with wellbeing (McAdams); being kind to
@@ -91,7 +92,7 @@ Researched 15 December 2026 (the full notes, with sources, are private). In our 
 
 | Card | Line on the mockup | After |
 | --- | --- | --- |
-| 2 | Each of those days began with one small thing done. | *Make Your Bed*: lesson 1 |
+| 2 | One small thing done makes the next one easier. | *Make Your Bed*: lesson 1 |
 | 4 | Some of those days you were tired, busy or not in the mood, and you folded anyway. Goggins says that's how a mind grows calluses: on exactly those days. | *Can't Hurt Me*: the callused mind |
 | 6 | Celebrate them, then keep them for the hard days. Next year, when a morning goes wrong, open the jar. | *Can't Hurt Me*: the cookie jar (ch. 6) |
 | 8 | Ask for it, believe it's coming, and act as if it already is. Every fold this year was you acting as if. | *The Secret*: ask, believe, receive (ch. 3) |
@@ -220,6 +221,16 @@ Settled while building `yearRecap` (PR #109); they are what the cards' words mea
 Settled on 16 Dec 2026: the books (*Make Your Bed*, *Can't Hurt Me*, *The Secret*), ending on the
 wish, card 5 in Dark (the "got up" line now sits on a yamabuki strip in paper ink, readable on the
 ai paper in every theme), paper stars in the jar, long text (above) and the share card (above).
+
+From the second design review (16 Dec, private notes):
+
+- The small titles above headings on cards 3, 4, 6 and 7 ("Your longest stretch") are eyebrows,
+  which design.md bans. Keep them as chapter titles and say so in design.md, or fold each into its
+  heading as card 2 does.
+- Every card now cites a book or a study. Drop *Make Your Bed* from card 2? And should *The Secret*
+  sit in the same small print as peer-reviewed studies?
+- Dark card 5's bars are 2.7 to 2.9:1 on the night blue, under the 3:1 that shapes need.
+- "The habit that became part of you" is a claim made from a count: keep it, or soften it.
 
 Earlier ones:
 
