@@ -400,9 +400,10 @@ td.is-today .cell:not([aria-pressed="true"]):not(.is-on) { outline: 2px solid va
 .range-labels .short { display: none; }
 @media (max-width: 760px) { .range-labels .short { display: inline; } }
 
-/* The narrowest phones (an old iPhone SE is 320px): the crane mark alone, the name kept for screen
-   readers, so the bar never scrolls sideways (D-038). */
-@media (max-width: 359px) {
+/* Phones: the crane mark alone, the name kept for screen readers, so the bar never scrolls
+   sideways (D-038). With a three- or four-figure crane count the name, the count and the account
+   need about 475px, more than any phone has. */
+@media (max-width: 479px) {
   .wordmark-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
