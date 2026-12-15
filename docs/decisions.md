@@ -1174,7 +1174,11 @@ Proposed · 15 Dec 2026 · builds on D-017 · plan in [fold-your-year.md](fold-y
     (40 to 79%) tells the fall and the rise, quiet (under 40%) welcomes back. The voice changes
     words, never figures, and never scolds.
   - **Books give ideas in our own words,** credited "After ..."; exact quotations only after
-    checking permission. Quotes from others are short, credited honestly ("credited to" when the
+    checking permission. Three books: *Make Your Bed*, *Can't Hurt Me* and *The Secret*, which
+    closes the year on the wish (16 Dec 2026).
+  - **A story, honestly told.** Each card says something about the person, with the figure as its
+    evidence. Comparisons with other people come only from published research, cited on the card,
+    never from an invented figure. Quotes from others are short, credited honestly ("credited to" when the
     attribution is doubtful), and never about battle, enemies or death.
   - **Worked out in the browser** from the data already there; nothing new is sent or stored. The
     share image leaves out habit names unless switched on, and never shows the wish.
