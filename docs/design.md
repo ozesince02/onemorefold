@@ -245,11 +245,26 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
   technical; the voice rules above still apply.
 - Ends with a sakura "Next on the folding table" slip: promises, not dates.
 
+## The year recap (Fold your year)
+
+- **Chapter titles:** each card may open with a short title above its heading ("Your longest
+  stretch", "Your jar of perfect days"): sentence case, the text face, 17px bold, in the card's
+  ink. They name the chapter of the year's story, so they are allowed here, and only here; never
+  uppercase, letter-spaced or numbered.
+- **Book credits** say it's a book worth reading: a small open-book mark, then "From the book
+  *Can't Hurt Me* by David Goggins. Worth reading." Studies are cited apart, as author and year
+  only, so a book is never mistaken for a study. The last card ends on a shelf of the books.
+- The plan, with the cards and their words: [fold-your-year.md](fold-your-year.md).
+
 ## Charts
 
 - Charts are cut paper, not chart-library defaults: hills for the daily score, mountains for the
   year, a ring for a month total, bars for weeks and habits. Code: [src/ui/charts.js](../src/ui/charts.js).
 - One hue per chart, from the paper set. Red only for "perfect" and the current-month flag.
+- **A day calendar** (the year recap) is one hue in five steps, GitHub style: an empty square for
+  a missed day, then shu mixed with white at a quarter, a half and three quarters for some, about
+  half and most of the day's habits, and full shu for a perfect day. Rounded squares, a legend
+  under it ("Missed" to "Everything folded"). Steps, never a gradient.
 - Every chart's head says what it measures, including which percentage view.
 - Months not started are dashed outlines, not zeros.
 
@@ -295,7 +310,8 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
 
 - Gradients, glass blur, glows, emoji, icon-in-a-tinted-square cards, rows of identical cards.
 - Monospace (except the fake spreadsheet scrap, which imitates Google Sheets on purpose).
-- Small uppercase letter-spaced labels, "eyebrows" above headings, 01/02/03 numbering.
+- Small uppercase letter-spaced labels, "eyebrows" above headings, 01/02/03 numbering. One
+  exception: the year recap's chapter titles (below).
 - Bare percentages. A third typeface. Orange-vermilion with cream.
 - Class names that clash across pages: `.today` was once both a hero card and a grid cell.
   Prefix state classes with `is-`.
