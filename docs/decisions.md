@@ -1149,7 +1149,7 @@ Accepted · 12 Dec 2026 · changes part of D-040
   - **One type scale** on the home page: 14, 16, 18, `--step-1` (card headings and the lede),
     `--step-2` (section headings and figures) and `--size-display` (the hero and the closing line),
     plus the footer wordmark.
-  - **The noren hangs at the way out,** between the last section and the footer, instead of under
+  - *(Changed by D-058: back under the header, for news only.)* **The noren hangs at the way out,** between the last section and the footer, instead of under
     the header. Everything else in D-040 stands. On phones its strips stack, a line each, instead
     of joining with dots.
   - **A fourth picture:** the crane strings at Azumamaro-jinja beside "Fold alongside people you
@@ -1232,3 +1232,23 @@ Accepted · 17 Dec 2026 · builds on D-055, D-056
 - **Not yet tried on Safari** (iPhone, Mac), which handles `foreignObject` images its own way.
   Tried in Chromium-based Edge in all three papers, also under the production CSP. If drawing
   fails, the card says "Couldn't make the image. Try again."
+
+## D-058 The noren goes back under the header, for news only
+Accepted · 17 Dec 2026 · changes part of D-040, D-043 and D-054
+
+- **Context:** D-054 moved the noren to the foot of the home page, because a "New" notice right
+  above the headline read like a template. Pulkit found it there, took it for a bug, and asked what
+  use news is at the bottom of the page. Few people scroll that far, and its sway was over before
+  they arrived. The real trouble was what it said: "New: Flock" had no end date and was over a month
+  old, and "Free, for everyone" repeated the line under the hero's buttons. It was always up, so it
+  was decoration.
+- **Decision:**
+  - **Back under the header,** where news gets seen and the sway plays as the page opens.
+  - **Every notice needs a last day** (`until`, by the reader's own clock). One without it never
+    hangs, and `check-bulletin.mjs` fails on it. With no news there is no noren and the page opens
+    on its headline.
+  - **Slimmer:** the link has a strip of its own and the close button sits beside the cloth, so
+    it's one row instead of two. The hero gives up the same height while it hangs.
+  - **First notice:** Fold your year, until its tab closes on 7 January (D-056). It links to the
+    patch notes rather than the tracker, since someone new has no year to open yet.
+- **Not changed:** notices still take turns when there are several, and closing lasts one visit.
