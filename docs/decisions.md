@@ -1208,3 +1208,27 @@ Accepted · 16 Dec 2026 · builds on D-055
 - **Why not a route (`#/recap/2026`):** a route would make the recap a place to land on and
   bookmark, and it would need its own empty and error states; an overlay over the page you were
   on keeps it a moment, not a destination. Shared links can come with the share card.
+
+## D-057 Recap cards download as story-sized images, drawn by the browser
+Accepted · 17 Dec 2026 · builds on D-055, D-056
+
+- **Context:** Pulkit wanted people to be able to download the recap's cards, from a button next
+  to the close button, in high quality.
+- **Decision:**
+  - **The card on screen, as a 1080 x 1920 PNG** (a phone story), in the paper the person uses,
+    with no buttons and the wordmark and "Fold your 2026" at the foot. A card with more to say
+    than fits is drawn a little smaller on the same paper, so every image is exactly that size.
+    Named `fold-your-2026-card-3-of-8.png`.
+  - **Drawn by the browser from the card itself** (`src/ui/card-image.js`): the card is copied
+    into an SVG `<foreignObject>` with our own stylesheets and the font slices its text needs
+    (fetched from this site and embedded as data URLs), loaded as an image and painted onto a
+    canvas at 2.7 device pixels per CSS pixel. No library, no new origin, no CSP change
+    (`img-src data: blob:` already allowed it).
+  - **It is a copy of what you see,** habit names and wish included: it is made on the device and
+    saved there, nothing is uploaded. The separate share card still to come keeps its own rule
+    (no habit names, no wish) because it is made to be posted.
+- **Why not a library** (html-to-image, modern-screenshot): one more dependency in the supply
+  chain for about 120 lines we can read, and they do the same thing underneath.
+- **Not yet tried on Safari** (iPhone, Mac), which handles `foreignObject` images its own way.
+  Tried in Chromium-based Edge in all three papers, also under the production CSP. If drawing
+  fails, the card says "Couldn't make the image. Try again."

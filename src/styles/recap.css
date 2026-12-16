@@ -47,6 +47,20 @@
 .rc-back { width: 52px; height: 52px; }
 .rc-back svg, .rc-next svg { width: 16px; height: 16px; }
 .rc-x:hover, .rc-back:hover { background: color-mix(in srgb, currentColor 18%, transparent); }
+.rc-tools { display: flex; gap: 8px; }
+.rc-x[aria-busy="true"] { cursor: progress; }
+.rc-x[aria-busy="true"] svg { animation: rc-busy .9s steps(4) infinite; }
+@keyframes rc-busy { 50% { translate: 0 3px; } }
+
+/* A card being drawn as an image (D-057): laid out off screen at a phone's width, its whole story
+   on one sheet with no scrolling, no buttons, and the wordmark at the foot. */
+.rc-stage { position: fixed; left: -10000px; top: 0; width: 400px; pointer-events: none; }
+.rc-card.is-export { position: relative; inset: auto; width: 400px; cursor: auto; padding: 30px 26px 24px; }
+.rc-card.is-export .rc-body { flex: 1 0 auto; overflow: visible; }
+.rc-mark { display: flex; align-items: center; gap: 8px; margin: 20px 0 0; font-size: 13px; color: var(--ink-2); }
+.rc-mark .crane-mark { width: 28px; height: auto; }
+.rc-mark b { font-family: var(--display); font-weight: 400; font-size: 17px; color: var(--ink); }
+.rc-mark span { margin-left: auto; }
 
 .rc-body { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; padding: 16px 2px 4px; }
 .rc-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; }
