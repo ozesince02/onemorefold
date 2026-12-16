@@ -126,6 +126,54 @@ crane 1,000 is folded. It could close the recap ("Fold 2027") and fits the darum
 The recap's jar of perfect days stays with you. On a hard day next year, the tracker offers one:
 "14 March: you folded all six." Last year's wins, kept for when they're needed.
 
+### Charts you can touch (17 Dec 2026, from the owner)
+The charts are pictures today: you look at them and that's all. They should answer when you reach
+for them, wherever we draw one. Two to start with.
+
+**The mountains, on the Year page and on Fold the year.** Point at a month and its mountain lifts
+off the page a little, like a card picked up from the table. A stroke draws itself around its edge,
+and a small label gives the month's name, its percentage and what you did that month ("October, 82%
+of its days, 143 folds").
+
+**The Daily score on the Month page.**
+- **Hover:** the same idea, a day at a time. The day under the pointer is marked on the hill, with
+  its date and score.
+- **Drag today's dot back:** the dot on today (white in Dark, ink on the lighter papers) becomes a
+  handle. On 17 December the hill runs from the 1st to the 17th. Pull the dot back and the hill
+  rolls up behind it, so at the 9th only the 1st to the 9th is left. Let go and it draws itself
+  forward again from the 9th to today.
+
+To keep in mind when building:
+- **Percentages say what they count (D-006).** The label follows the Days, Goal or Both choice.
+  Fold the year always shows days.
+- **No hover on phones.** A tap lifts a mountain or marks a day, and a tap elsewhere puts it back.
+  Dragging the dot sideways must not stop the page scrolling up and down, and the dot is small,
+  so it needs a much bigger invisible area to grab.
+- **Keyboard and screen readers:** arrow keys move from month to month and day to day, and each one
+  is read out. Fold the year's mountains are hidden from screen readers today, so they need names.
+- **Reduced motion:** no lift and no redraw. The stroke and the label simply appear, and the hill
+  is simply back when the dot is let go.
+- **The mountains overlap**, so choose the month by its twelfth of the width, not by the shape under
+  the pointer. Otherwise a tall month steals its neighbour's hover.
+- **The mountain drawings are stretched to fit**, which would stretch a stroke or text drawn inside
+  them. Use a stroke that doesn't scale, and make the label HTML on top.
+- **Uncover the hill, don't redraw it:** hide the part past the dot with a clip. It moves
+  smoothly between days, and the torn edge stays exactly as it was.
+- **The days under the Daily score don't line up with the hill:** 1, 5, 10 and so on are spaced
+  evenly, so 5 sits a little right of day 5. Nobody notices in a picture, but they would while
+  dragging. Fix it first.
+- The same views draw a buddy's Month and Year (D-052), so they get this too, read-only as now.
+- Months not reached yet stay dashed outlines: no lift, no 0%.
+
+**Decided (17 Dec 2026):**
+- **Only the current month has a dot to drag.** A finished month has no dot, as now; it still
+  answers to hover.
+- **The other charts get something of their own**, not necessarily the lift or the drag: the weeks,
+  the habit bars, the rings, the recap's day calendar, and the charts on the home page and Our
+  story. What each one does is still open. Some starting points: a week's bar fills again and
+  shows its dates, a ring winds round to its figure, a calendar square turns up its corner to
+  show the day.
+
 ### Wish at 1,000
 When crane 1,000 is folded, the wish written on the Habits page is revealed on a big paper scroll.
 

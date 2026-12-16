@@ -182,6 +182,12 @@ Settled while building `yearRecap` (PR #109); they are what the cards' words mea
 - Counts up to today, so a recap opened on 15 December covers 1 January to 15 December.
 - Opens from the fold slip (1 December to 31 January, D-017) and from the Year view.
 
+## Downloading the cards (D-057)
+
+- A download button beside the close button saves the card on screen as a 1080 x 1920 PNG, in
+  the person's paper, buttons left out, the wordmark at the foot. It is their own copy of what
+  they see, names and wish included; nothing is uploaded.
+
 ## The card to share
 
 - One 4:5 image (1080 x 1350), drawn in the browser. It tells the story in one line, "I fell 23

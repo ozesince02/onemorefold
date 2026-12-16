@@ -7,6 +7,16 @@
 
 export const PATCHES = [
   {
+    version: '0.23.1',
+    date: '2026-12-17',
+    title: 'Keep the cards',
+    sticker: 'パシャ',
+    notes: [
+      ['Take your year with you.', 'In Fold your year, the new button next to the cross saves the card you are on as a picture, story-sized for your phone, in your own paper. Fridge, lock screen, group chat: we don\'t judge.'],
+      ['It stays yours.', 'The picture is made on your phone or computer and saved there. Nothing gets uploaded, not even to us.'],
+    ],
+  },
+  {
     version: '0.23',
     date: '2026-12-16',
     title: 'Your year, folded',
