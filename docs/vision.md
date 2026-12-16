@@ -165,9 +165,14 @@ To keep in mind when building:
 - The same views draw a buddy's Month and Year (D-052), so they get this too, read-only as now.
 - Months not reached yet stay dashed outlines: no lift, no 0%.
 
-To decide: whether a finished month, which has no dot today, gets a handle on its last day; and
-whether the other charts (weeks, habit bars, rings, the recap's day calendar, the home page and
-Our story) follow.
+**Decided (17 Dec 2026):**
+- **Only the current month has a dot to drag.** A finished month has no dot, as now; it still
+  answers to hover.
+- **The other charts get something of their own**, not necessarily the lift or the drag: the weeks,
+  the habit bars, the rings, the recap's day calendar, and the charts on the home page and Our
+  story. What each one does is still open. Some starting points: a week's bar fills again and
+  shows its dates, a ring winds round to its figure, a calendar square turns up its corner to
+  show the day.
 
 ### Wish at 1,000
 When crane 1,000 is folded, the wish written on the Habits page is revealed on a big paper scroll.
