@@ -3,7 +3,7 @@
 What changed, for people using the app. Why it changed lives in [docs/decisions.md](docs/decisions.md).
 Dates are when the work landed.
 
-## Unreleased
+## 0.23.0 — 16 December 2026
 
 ### Changed
 - **A new home page.** It now says what One More Fold does for you: the six habits to fold a crane
