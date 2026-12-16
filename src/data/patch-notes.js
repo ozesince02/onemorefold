@@ -7,6 +7,16 @@
 
 export const PATCHES = [
   {
+    version: '0.23.2',
+    date: '2026-12-17',
+    title: 'The curtain goes back up',
+    sticker: 'ヒラリ',
+    notes: [
+      ['News at the door again.', 'We had moved the little curtain to the very bottom of the front page, where it told its news to the footer. It is back under the header, and slimmer.'],
+      ['Only when there is news.', 'Each notice now has a last day and comes down by itself. Until 7 January it is about Fold your year: if you have folded a crane this year, the tab next to Flock opens yours.'],
+    ],
+  },
+  {
     version: '0.23.1',
     date: '2026-12-17',
     title: 'Keep the cards',
