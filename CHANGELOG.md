@@ -3,6 +3,13 @@
 What changed, for people using the app. Why it changed lives in [docs/decisions.md](docs/decisions.md).
 Dates are when the work landed.
 
+## Unreleased
+
+### Added
+- **Keep your cards.** A download button beside the close button in Fold your year saves the card
+  you're on as an image the size of a phone story (1080 by 1920), in your paper, with the
+  wordmark at the foot. It's made on your device and stays there.
+
 ## 0.23.0 — 16 December 2026
 
 ### Changed
