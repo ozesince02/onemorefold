@@ -7,6 +7,18 @@
 
 export const PATCHES = [
   {
+    version: '0.23',
+    date: '2026-12-16',
+    title: 'Your year, folded',
+    sticker: 'パタパタ',
+    notes: [
+      ['Fold your year.', 'Until 7 January there is a new tab next to Flock with a small red square on it. Tap it and your year opens as eight paper cards, one crease at a time: the days you showed up, the habit that stuck, every fall and every time you got up, and the wish. Nobody needs a perfect year, and the cards say so.'],
+      ['It stays after the party.', 'After the first week of January the tab goes home to that year\'s Year page, so every year you fold keeps its recap.'],
+      ['A new front door.', 'The home page now says what One More Fold does before it tells stories, and the story moved to its own page, Our story. It still has the spreadsheet.'],
+      ['Phones, straightened.', 'With a hundred cranes or more the top bar used to push the whole page sideways. It now keeps just the crane, which never needed a name tag anyway.'],
+    ],
+  },
+  {
     version: '0.22',
     date: '2026-12-02',
     title: 'Look over a buddy’s shoulder',

@@ -19,6 +19,8 @@ export const PRIVACY_PATH = env.DEV ? '/privacy.html' : '/privacy';
 export const TERMS_PATH = env.DEV ? '/terms.html' : '/terms';
 // What's new, version by version (D-032).
 export const PATCH_NOTES_PATH = env.DEV ? '/patch-notes.html' : '/patch-notes';
+// The story behind One More Fold, on its own page so the home page can be about the tracker (D-053).
+export const OUR_STORY_PATH = env.DEV ? '/our-story.html' : '/our-story';
 
 // ---------- Product ----------
 // A thousand cranes grant a wish (senbazuru). Every tick folds one.
@@ -26,6 +28,10 @@ export const CRANE_GOAL = 1000;
 export const CRANE_GOAL_TEXT = CRANE_GOAL.toLocaleString('en-GB'); // "1,000"
 // The weekly "save a backup" nudge, while data lives in one browser only.
 export const BACKUP_EVERY_DAYS = 7;
+// Fold your year (D-056): the recap has its own tab from 15 December to 7 January, both counted.
+// Outside that window it lives on its year's Year page.
+export const RECAP_OPENS = { m: 12, d: 15 };
+export const RECAP_CLOSES = { m: 1, d: 7 };
 
 // ---------- Author (footer, credits) ----------
 export const AUTHOR = {

@@ -50,7 +50,8 @@ npm ci
 npm run dev
 ```
 
-The landing page is at http://localhost:5173 and the tracker at http://localhost:5173/app.html.
+The home page is at http://localhost:5173, Our story at /our-story.html and the tracker at
+http://localhost:5173/app.html.
 
 **Without any settings,** the dev server works fully on your device, with no accounts or sync.
 That's enough for most work.
@@ -79,14 +80,16 @@ That's enough for most work.
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `src/landing.js` | The landing page: the crane you fold by ticking six habits, the story, the feature zine |
+| `index.html`, `src/landing.js` | The home page: the crane you fold by ticking six habits, then what the tracker does, shown with made-up examples |
+| `our-story.html`, `src/our-story.js` | Our story: why One More Fold exists, oze's old sheet and real numbers, the feature zine |
+| `src/ui/site.js` | What the home page and Our story share: header, footer, account paper, section entrances |
 | `app.html`, `src/app.js` | The tracker: Month, Year and Habits views |
 | `privacy.html`, `terms.html`, `patch-notes.html`, `404.html` | The other pages |
 | `src/lib/` | The logic, all plain functions: `store.js` (data), `stats.js` (every number), `schedule.js`, `reminders-core.js`, `sanitize.js` (validation and `esc()`), `sync/` (sync engine), `auth.js`, `push.js` |
 | `src/ui/` | Paper pieces: torn edges, charts, the account menu, the crane story scroll, crane notes, reminders |
 | `src/three/` | The Three.js crane that folds from a flat square |
 | `src/data/bulletin.js` | The noren: the notice under the landing header. Edit it to change or take down the message |
-| `src/data/` | oze's own log for the landing page's story (`story.js`), an invented year for the checks (`sample.js`), the demo habits, the patch notes and the crane notes' text |
+| `src/data/` | oze's own log for Our story (`story.js`), an invented year for the checks (`sample.js`), the demo habits, the patch notes and the crane notes' text |
 | `src/styles/` | CSS, with every colour a role token in `tokens.css` |
 | `public/` | Static files: the service worker, icons, `_headers` (security headers and CSP) |
 | `supabase/migrations/` | The database, as SQL, run by hand in order |
@@ -130,8 +133,8 @@ mistakes it for this one.
 
 Also not covered by the licence:
 
-- **`src/data/story.js`:** oze's own habit log from January to October 2026, which the landing
-  page tells its story with. It's personal data, shared for that page, not something to reuse. The
+- **`src/data/story.js`:** oze's own habit log from January to October 2026, which Our story
+  tells its story with. It's personal data, shared for that page, not something to reuse. The
   checks use the invented year in `src/data/sample.js` instead.
 - **The pictures:** public-domain prints and photos. Their sources are in
   [public/img/credits.json](public/img/credits.json) and in the site's footer.

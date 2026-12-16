@@ -337,7 +337,7 @@ Accepted · 24 Oct 2026
   makes it fail.
 
 ## D-021 The landing page tells oze's story, under everyday names
-Accepted · 24 Oct 2026
+Accepted · 24 Oct 2026 · the story moved to its own page, Our story, on 3 Dec 2026 (D-053)
 
 - **Context:** the landing page showed the owner's real habits and numbers as if they were the
   visitor's, and phrased them as "now" ("October is still being folded"). With the app open to
@@ -1102,3 +1102,109 @@ Accepted · 2 Dec 2026 · replaces D-051, and the buddy page of D-050
   keeps a card's hash only until then) and figures nobody can be shown; the reminder job clears
   old cards on every run from now on. `npm run db:audit` prints a read-only query that compares the
   live database with the migrations, so leftovers are found rather than guessed.
+
+## D-053 A home page for someone deciding; the story on its own page
+Accepted · 3 Dec 2026 · moves the story of D-021 to Our story
+
+- **Context:** the home page told the owner's story more than it showed the product. Someone who
+  had never heard of One More Fold read a life story (seven falls, a Google Sheet, the owner's
+  year) before learning what the tracker would do for them.
+- **Decision:** two pages.
+  - **Home (`index.html`, `src/landing.js`)** is for a potential user, in the second person. It
+    keeps the six-habit demo in the hero (the quickest way to see a day with it, and the first door
+    to the cranes story), then: the month on one sheet, reminders with the app closed, Flock
+    (buddies and gangs), the year and the wish, "Free, private, and yours", and how to start.
+  - **Our story (`our-story.html`, `src/our-story.js`, at `/our-story`)** takes everything that was
+    the owner's: "Seven falls, then a spreadsheet", the real numbers and spreadsheet scrap, the
+    pinned zine of oze's October, oze's year as mountains, oze's count of cranes and the closing
+    quote. D-016 and D-021 apply to it unchanged.
+- **Example screens are drawn, not screenshots:** the month grid, notifications, buddy card,
+  gang board and year are built in HTML from role tokens, so they follow Light, Warm and Dark. Their
+  data is made up for the page and labelled "An example month" and "An example year"; nothing on the
+  home page is a real person's (D-016). The notification wording copies the real reminder, summary
+  and recap code, and the page says closed-app reminders need an account (and, on an iPhone, the
+  Home Screen), so it promises only what the app does.
+- **Shared code:** `src/ui/site.js` holds what both pages need: the header mark, footer links,
+  the account paper and sign-in after load, nudges while open, section entrances, and the folded
+  note that opens the cranes scroll (D-023), which now has a door on each page. `landing.css`
+  holds the shared shell and the home sections; `our-story.css` the story's.
+- **Dropped from the home page:** the "Perfect days get confetti" and "Your day, in order" cards
+  (the demo already throws confetti and shows the day in order).
+
+## D-054 A plainer home page: no rays, flat fragments, one type scale, the noren at the way out
+Accepted · 12 Dec 2026 · changes part of D-040
+
+- **Context:** a design review of the site against common "generated page" tells (private notes)
+  found that, under the paper, the home page was falling back on stock devices: every card tilted
+  with a shadow and lifting on hover, about twenty font sizes, a "New" notice sitting right above
+  the headline, and only three real pictures. Separately, rays behind a red disc read as the Rising
+  Sun flag, which is politically charged in Korea and China.
+- **Decision:**
+  - **No rays.** The hero's sun is a flat red disc on the sky, as on `og.png` (which never had
+    rays). The speed lines are gone from `index.html`, `src/landing.js` and `landing.css`.
+  - **Tilt and shadow only for what's taped or pinned on:** the sky, the six-habit sheet, the month
+    note and the woodblock prints. Drawn app pieces (notifications, the buddy card, the gang board,
+    the wish card, the promises list, the "next" slip) lie flat, with no hover lift; the
+    notifications keep their shadow because real ones float.
+  - **One type scale** on the home page: 14, 16, 18, `--step-1` (card headings and the lede),
+    `--step-2` (section headings and figures) and `--size-display` (the hero and the closing line),
+    plus the footer wordmark.
+  - **The noren hangs at the way out,** between the last section and the footer, instead of under
+    the header. Everything else in D-040 stands. On phones its strips stack, a line each, instead
+    of joining with dots.
+  - **A fourth picture:** the crane strings at Azumamaro-jinja beside "Fold alongside people you
+    know", cranes folded by many hands.
+
+## D-055 Fold your year: eight creases, three voices, ideas in our own words
+Proposed · 15 Dec 2026 · builds on D-017 · plan in [fold-your-year.md](fold-your-year.md)
+
+- **Context:** Pulkit wanted a year-end recap in the spirit of Spotify Wrapped, without a video,
+  with simple paper motion, and with the words of the books and quotes that keep him going (*The
+  Secret*, *Make Your Bed*, *Can't Hurt Me*, *Ikigai*, his own collection), so that people end the
+  year seeing that they showed up.
+- **Decision (proposed):**
+  - **Eight cards, opened crease by crease:** the crane unfolds into the first card and folds
+    back up with the wish at the end. Eight, for fall seven times, rise eight. Tapped, never
+    autoplayed; every card reads without its animation.
+  - **Falls and rises are the heart of it.** A fall is a run that broke (several misses in a row
+    are one fall, dated at the first; a habit never started has none); a rise is the next tick of
+    that habit afterwards, within the year. The full definitions are in the plan. Counting both says what the app has always said: a miss is a fall to
+    get up from.
+  - **Three voices** picked by the year's % of due days: strong (80% or more) appreciates, steady
+    (40 to 79%) tells the fall and the rise, quiet (under 40%) welcomes back. The voice changes
+    words, never figures, and never scolds.
+  - **Books give ideas in our own words,** credited "After ..."; exact quotations only after
+    checking permission. Three books: *Make Your Bed*, *Can't Hurt Me* and *The Secret*, which
+    closes the year on the wish (16 Dec 2026).
+  - **A story, honestly told.** Each card says something about the person, with the figure as its
+    evidence. Comparisons with other people come only from published research, cited on the card,
+    never from an invented figure. Quotes from others are short, credited honestly ("credited to" when the
+    attribution is doubtful), and never about battle, enemies or death.
+  - **Worked out in the browser** from the data already there; nothing new is sent or stored. The
+    share image leaves out habit names unless switched on, and never shows the wish.
+  - **Videos are linked, not embedded,** so the CSP gains no new origin.
+  - **Trademarks stay out of headings:** "Stay hard" is never used; "Thoughts become things" (a
+    registered trademark) only paraphrased; "The Secret" only as a book title in a credit.
+
+
+## D-056 Fold your year opens over the tracker: a tab for three weeks, then the Year page
+Accepted · 16 Dec 2026 · builds on D-055
+
+- **Context:** the recap needed a way in. Pulkit wanted it to feel new and worth a click while the
+  year turns, without a new page, and to stay findable afterwards for every past year.
+- **Decision:**
+  - **An overlay, not a page:** the cards open in a `<dialog>` over whatever you were looking at,
+    and closing it leaves you there. Its code and styles load the first time someone opens it.
+  - **A seasonal tab** next to Flock from 15 December to 7 January, both counted
+    (`RECAP_OPENS`, `RECAP_CLOSES` in config.js): December shows this year, the first week of
+    January last year. It shows only for a year with at least one fold. It is a button, not a
+    route: a sheet chip with a small shu square folded on the diagonal that opens out for a moment
+    every seven seconds (still with reduced motion). On a phone only the square is kept.
+  - **The Year page is its home** once the year is over, and from 15 December for the year still
+    running: a "Your 2026, folded" sheet above the wish slip, on your own Year pages only (not a
+    buddy's).
+  - **The last card leads to folding the year** (D-017) while that is still to do, otherwise it
+    says Done.
+- **Why not a route (`#/recap/2026`):** a route would make the recap a place to land on and
+  bookmark, and it would need its own empty and error states; an overlay over the page you were
+  on keeps it a moment, not a destination. Shared links can come with the share card.

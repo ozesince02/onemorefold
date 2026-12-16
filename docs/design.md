@@ -6,16 +6,17 @@ changing any screen. When a rule here changes, change it here first and note it 
 
 ## The idea in one paragraph
 
-Fall seven times, rise eight. Every habit ticked is a **fold**; a day with every habit done folds
-a **crane**; a thousand cranes grant a **wish** (senbazuru). The look is a **paper-cut collage**:
+Fall seven times, rise eight. Every habit ticked is a **fold**, and every fold is a **crane** toward
+the year's thousand; a thousand cranes grant a **wish** (senbazuru). A day with every due habit
+folded is a **perfect day**. The look is a **paper-cut collage**:
 sheets of washi paper with torn edges, tape and cast shadows, cut-out woodblock prints, with
-**anime** touches (katakana sound effects, speed lines, a flat red sun) and **origami** at the
+**anime** touches (katakana sound effects, a flat red sun with no rays: D-054) and **origami** at the
 centre. Cute but sophisticated: never girly-pop, never childish.
 
 ## Voice
 
-- Plain, warm, first person on the landing page ("I started habits and dropped them").
-  Second person in the app ("Next up: German at 07:00").
+- Plain, warm. First person on Our story ("I started habits and dropped them"); second person
+  on the home page and in the app ("Next up: German at 07:00").
 - Paper words instead of app words: fold, crane, sheet, crease. "45 folds", not "45 completions".
 - A miss is a fall, not a failure. Never scold. ("There's still time today.")
 - Every number says what it counts: "13 of 30 days", "13 of 20 goal days", never a bare "65%".
@@ -105,9 +106,16 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
 
 ## Layout
 
-- **Landing:** one frame, 16–40px outer gutters (`--gutter`), max 1440px, sections 64–128px apart
-  (`--section-gap`, a margin: never padding on a section that gets pinned).
-  Every section mixes a collage piece with its text; neighbouring sections never share a layout.
+- **Landing (home and Our story, D-053):** one frame, 16–40px outer gutters (`--gutter`), max
+  1440px, sections 64–128px apart (`--section-gap`, a margin: never padding on a section that gets
+  pinned). Every section mixes a collage piece with its text; neighbouring sections never share a
+  layout.
+- **Home sections:** hero with the six-habit demo; the month on one sheet (an example grid
+  `.mg` across the frame, with a taped yamabuki note and a legend); reminders (paper notification
+  slips `.notif` over a print); Flock (a buddy card `.tg-card` and a gang's board `.tg-board`); the
+  year (mountains, with the ai wish card hanging over the sky); "Free, private, and yours" (a sheet
+  of `.promises`); and the closing with the "Next on the folding table" slip. Example data is made
+  up and labelled as an example.
 - **Tracker:** 12-column board, 24px gaps (16px on phones). Panels are `.panel` sheets with a
   20px-ish heading and a one-line note at the right of the head (`.panel-head p`).
 - Phones get their own composition: panels stack in reading order, the grid scrolls sideways with
@@ -237,11 +245,31 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
   technical; the voice rules above still apply.
 - Ends with a sakura "Next on the folding table" slip: promises, not dates.
 
+## The year recap (Fold your year)
+
+- **Chapter titles:** each card may open with a short title above its heading ("Your longest
+  stretch", "Your jar of perfect days"): sentence case, the text face, 17px bold, in the card's
+  ink. They name the chapter of the year's story, so they are allowed here, and only here; never
+  uppercase, letter-spaced or numbered.
+- **Book credits** say it's a book worth reading: a small open-book mark, then "From the book
+  *Can't Hurt Me* by David Goggins. Worth reading." Studies are cited apart, as author and year
+  only, so a book is never mistaken for a study. The last card ends on a shelf of the books.
+- **The way in (D-056):** a seasonal tab after Flock, a sheet chip with a small shu square
+  folded on the diagonal (its corner turned back in paper white) that opens out in a few
+  stop-motion steps every seven seconds; nothing moves with reduced motion. On a Year page the
+  same square leads a sheet with a 6px shu edge: "Your 2026, folded" in the display face and one
+  plain line under it. Only one such tab at a time; it is not a pattern for other features.
+- The plan, with the cards and their words: [fold-your-year.md](fold-your-year.md).
+
 ## Charts
 
 - Charts are cut paper, not chart-library defaults: hills for the daily score, mountains for the
   year, a ring for a month total, bars for weeks and habits. Code: [src/ui/charts.js](../src/ui/charts.js).
 - One hue per chart, from the paper set. Red only for "perfect" and the current-month flag.
+- **A day calendar** (the year recap) is one hue in five steps, GitHub style: an empty square for
+  a missed day, then shu mixed with white at a quarter, a half and three quarters for some, about
+  half and most of the day's habits, and full shu for a perfect day. Rounded squares, a legend
+  under it ("Missed" to "Everything folded"). Steps, never a gradient.
 - Every chart's head says what it measures, including which percentage view.
 - Months not started are dashed outlines, not zeros.
 
@@ -287,7 +315,8 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
 
 - Gradients, glass blur, glows, emoji, icon-in-a-tinted-square cards, rows of identical cards.
 - Monospace (except the fake spreadsheet scrap, which imitates Google Sheets on purpose).
-- Small uppercase letter-spaced labels, "eyebrows" above headings, 01/02/03 numbering.
+- Small uppercase letter-spaced labels, "eyebrows" above headings, 01/02/03 numbering. One
+  exception: the year recap's chapter titles (below).
 - Bare percentages. A third typeface. Orange-vermilion with cream.
 - Class names that clash across pages: `.today` was once both a hero card and a grid cell.
   Prefix state classes with `is-`.
