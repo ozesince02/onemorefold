@@ -20,6 +20,8 @@ Dates are when the work landed.
   real numbers, and why a thousand cranes. It used to be the home page.
 
 ### Fixed
+- On phones the tracker no longer scrolls sideways once you have a hundred cranes or more: the top
+  bar keeps the crane mark without the name, as it already did on the narrowest phones.
 - The tracker's top bar fits on one line on tablets again: the crane count no longer wraps and the
   page no longer scrolls sideways.
 - Close buttons show a drawn ✕ instead of a text character, so it looks the same on every device.
