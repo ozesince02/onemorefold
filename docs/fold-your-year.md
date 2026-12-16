@@ -211,11 +211,20 @@ Settled while building `yearRecap` (PR #109); they are what the cards' words mea
 - Comebacks within two days (it already has the average days to rise), and the best week, for the
   quiet voice.
 
+## Where it lives (D-056)
+
+- **15 December to 7 January:** a tab next to Flock, "2026, folded", opens the recap over the
+  page. From 1 to 7 January it shows the year just gone.
+- **Always:** the Year page of a finished year (and of this year from 15 December) opens it from
+  a "Your 2026, folded" sheet above the wish slip. Only for a year with folds, and only your own.
+- The last card leads to folding the year while that is still to do.
+
 ## Build order
 
-1. The figures: `src/lib/recap.js` and its check (`npm run check`).
-2. The cards as plain HTML in a `<dialog>`, in all three papers, readable with no motion.
-3. The motion: the crane opening and closing, the crease between cards.
+1. The figures: `src/lib/recap.js` and its check (`npm run check`). Done.
+2. The cards as plain HTML in a `<dialog>`, in all three papers, readable with no motion. Done
+   (`src/ui/recap.js`, `src/styles/recap.css`).
+3. The motion: the crease between cards is done; the crane opening and closing is still to come.
 4. The share image.
 5. Words: the three voices and the quote bank, reviewed by Pulkit.
 

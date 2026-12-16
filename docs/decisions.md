@@ -1186,3 +1186,25 @@ Proposed · 15 Dec 2026 · builds on D-017 · plan in [fold-your-year.md](fold-y
   - **Trademarks stay out of headings:** "Stay hard" is never used; "Thoughts become things" (a
     registered trademark) only paraphrased; "The Secret" only as a book title in a credit.
 
+
+## D-056 Fold your year opens over the tracker: a tab for three weeks, then the Year page
+Accepted · 16 Dec 2026 · builds on D-055
+
+- **Context:** the recap needed a way in. Pulkit wanted it to feel new and worth a click while the
+  year turns, without a new page, and to stay findable afterwards for every past year.
+- **Decision:**
+  - **An overlay, not a page:** the cards open in a `<dialog>` over whatever you were looking at,
+    and closing it leaves you there. Its code and styles load the first time someone opens it.
+  - **A seasonal tab** next to Flock from 15 December to 7 January, both counted
+    (`RECAP_OPENS`, `RECAP_CLOSES` in config.js): December shows this year, the first week of
+    January last year. It shows only for a year with at least one fold. It is a button, not a
+    route: a sheet chip with a small shu square folded on the diagonal that opens out for a moment
+    every seven seconds (still with reduced motion). On a phone only the square is kept.
+  - **The Year page is its home** once the year is over, and from 15 December for the year still
+    running: a "Your 2026, folded" sheet above the wish slip, on your own Year pages only (not a
+    buddy's).
+  - **The last card leads to folding the year** (D-017) while that is still to do, otherwise it
+    says Done.
+- **Why not a route (`#/recap/2026`):** a route would make the recap a place to land on and
+  bookmark, and it would need its own empty and error states; an overlay over the page you were
+  on keeps it a moment, not a destination. Shared links can come with the share card.

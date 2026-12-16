@@ -254,6 +254,11 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
 - **Book credits** say it's a book worth reading: a small open-book mark, then "From the book
   *Can't Hurt Me* by David Goggins. Worth reading." Studies are cited apart, as author and year
   only, so a book is never mistaken for a study. The last card ends on a shelf of the books.
+- **The way in (D-056):** a seasonal tab after Flock, a sheet chip with a small shu square
+  folded on the diagonal (its corner turned back in paper white) that opens out in a few
+  stop-motion steps every seven seconds; nothing moves with reduced motion. On a Year page the
+  same square leads a sheet with a 6px shu edge: "Your 2026, folded" in the display face and one
+  plain line under it. Only one such tab at a time; it is not a pattern for other features.
 - The plan, with the cards and their words: [fold-your-year.md](fold-your-year.md).
 
 ## Charts

@@ -7,6 +7,7 @@ import { craneMark, sfxPop, confetti } from './ui/paper.js';
 import { hills, mountains, ring } from './ui/charts.js';
 import { daysLeftInYear, longestRun } from './ui/insights.js';
 import { clampKey, yearBounds, firstMonthKey, lastMonthKey, wishOf, foldedAt, yearToFold, closingHabits } from './lib/years.js';
+import { recapYear } from './lib/recap.js';
 import { esc } from './lib/sanitize.js';
 import { CRANE_GOAL, CRANE_GOAL_TEXT, SYNC_PULL_MS } from './config.js';
 import { createCraneStage } from './three/stage.js';
@@ -115,6 +116,16 @@ function render() {
     if (v === r.name || (v === 'year' && r.name === 'fold')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   $('[data-cranes-chip]').innerHTML = `<b>${year.cranes}</b> cranes in ${now.y}`;
+  // Fold your year (D-056): its own tab from 15 December to 7 January, for a year with folds.
+  const ry = recapYear(now);
+  const tabYear = ry !== null && (ry === now.y ? year : yearStats(store.get(), ry, now)).cranes > 0 ? ry : null;
+  const tab = $('[data-recap-tab]');
+  tab.hidden = tabYear === null;
+  if (tabYear !== null) {
+    tab.dataset.recap = String(tabYear);
+    $('.recap-tab-y', tab).textContent = String(tabYear);
+    tab.setAttribute('aria-label', `Your ${tabYear}, folded: open the year's recap`);
+  }
 
   if (r.name === 'year') view.innerHTML = yearView(r.year);
   else if (r.name === 'fold') view.innerHTML = foldView(r.year);
@@ -532,6 +543,7 @@ function yearView(y, src = mine) {
   const rangeNote = { days: 'Ticks against the days in each month (so far, for this one)', goal: 'Ticks against each month\'s goals', both: 'Mountains show days; the goal figure sits under each month' }[v];
   return `<div class="title-row"><h1>${esc(src.title(String(y)))}</h1><p class="finding">${finding}</p>
       <div class="month-nav">${viewSwitch()}${yearStep(y, -1, icon.prev, src)}${yearStep(y, 1, icon.next, src)}</div></div>
+    ${src.own && ys.cranes > 0 && (y < now.y || recapYear(now) === y) ? recapEntry(y) : ''}
     ${src.own ? yearSlip(y, ys) : ''}
     <div class="board">
       <section class="panel span-12" aria-labelledby="range-h">
@@ -554,6 +566,31 @@ function yearStep(y, delta, glyph, src = mine) {
     ? `<a class="icon-btn" href="${src.yearHref(to)}" aria-label="${to}">${glyph}</a>`
     : `<button class="icon-btn" type="button" disabled aria-label="${to}">${glyph}</button>`;
 }
+
+// Fold your year (D-056): once a year is over (and from 15 December for this one), its Year page
+// opens its recap.
+function recapEntry(y) {
+  return `<button class="recap-entry" type="button" data-recap="${y}" aria-haspopup="dialog">
+      <span class="recap-fold" aria-hidden="true"></span>
+      <span class="recap-entry-text"><b>Your ${y}, folded</b><span>The year as a story, card by card.</span></span>
+      <span class="recap-entry-go" aria-hidden="true">${icon.next}</span>
+    </button>`;
+}
+
+// Opens a year's recap over the page; loaded the first time someone asks for it. Its last card
+// leads to folding the year while that's still to do (D-017).
+function openRecapFor(y) {
+  const state = store.get();
+  const canFold = (y === now.y && now.m === 12) || y === now.y - 1;
+  const foldHref = canFold && !foldedAt(state, y) ? `#/fold/${y}` : null;
+  import('./ui/recap.js')
+    .then((m) => m.openRecap({ state, year: y, now, color: (id) => store.color(id), foldHref }))
+    .catch(() => toast("The recap couldn't load. Check your connection and try again."));
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-recap]');
+  if (t && /^\d{4}$/.test(t.dataset.recap)) openRecapFor(Number(t.dataset.recap));
+});
 
 // The year's wish, and whether the year has been folded.
 function yearSlip(y, ys) {
