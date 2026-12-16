@@ -322,7 +322,6 @@ export const PATCHES = [
 export const NEXT = [
   "Your gangs in the daily summary, and a ping when the gang's crane is done",
   "Tick styles: a target, a seal or a daruma's eye instead of a box",
-  'A year in folds: your recap, card by card',
   'Android and iOS apps',
 ];
 

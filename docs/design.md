@@ -210,17 +210,20 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
 - **Backup slip** (`.backup-bar`): a yamabuki strip with notched ends above the month board, only
   when a backup is due and data is local. One primary (sumi) button and a text link to snooze.
 
-## The noren (D-040)
+## The noren (D-040, D-058)
 
 - **What it is:** an indigo (`--ai`) cloth in up to four strips under the landing header, hanging
-  from a kraft rod. The centre strip is a little longer; text in the display face on `--on-color`.
-- **Words:** one short phrase per strip, about 24 characters. It's for notices, never for content
-  that belongs in the page.
+  from a kraft rod. The second strip is a little longer; text in the display face on `--on-color`.
+- **Only for news with a last day.** Every notice needs an `until`; without one it never hangs, and
+  with no news there is no noren. What is always true belongs in the page.
+- **Words:** one to three short phrases, one per strip, about 24 characters each. The link gets the
+  last strip, the whole strip clickable, underlined in the text face.
+- **Slim:** one row, about 68px. The close button sits beside the cloth, or on its corner below
+  940px. The hero shortens by the same height, so the first screen still fits.
 - **Motion:** one sway as the page opens, and it lifts away when closed. None with reduced motion.
-- **Phones:** below 600px the strips join into one, with phrases separated by middots.
-- Edit `src/data/bulletin.js` to change or take it down. `NOTICES` take turns every 9 seconds,
-  pausing on hover or focus; give news an end date and it drops out by itself. ✕ hides it for one
-  visit.
+- **Phones:** below 600px the strips stack into one cloth, a line each.
+- Edit `src/data/bulletin.js` to hang or take down a notice. Several at once take turns every 9
+  seconds, pausing on hover or focus. The close button hides it for one visit.
 - **The invitation slip** (D-043) uses the backup slip's shape above the current month: "Turn on"
   (sumi) and "Remind me in 3 days" (text link).
 
