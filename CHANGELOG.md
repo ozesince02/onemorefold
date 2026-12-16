@@ -3,6 +3,16 @@
 What changed, for people using the app. Why it changed lives in [docs/decisions.md](docs/decisions.md).
 Dates are when the work landed.
 
+## Unreleased
+
+### Changed
+- **The curtain on the front page is back under the header,** where you can see it, and slimmer. It
+  now hangs only when there's news, and comes down by itself: until 7 January it tells you about
+  Fold your year. The rest of the time the page opens on its headline.
+
+### Fixed
+- "Next on the folding table" no longer promises the year in folds. It's here.
+
 ## 0.23.1 — 17 December 2026
 
 ### Added
