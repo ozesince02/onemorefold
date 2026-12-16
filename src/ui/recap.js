@@ -10,7 +10,9 @@ import { yearRecap, FUTURE, BEFORE, PERFECT, HABIT_DAYS } from '../lib/recap.js'
 import { monthName, monthShort } from '../lib/dates.js';
 import { esc } from '../lib/sanitize.js';
 import { CRANE_GOAL, CRANE_GOAL_TEXT } from '../config.js';
-import { CLOSE } from './icons.js';
+import { CLOSE, DOWNLOAD } from './icons.js';
+import { craneMark } from './paper.js';
+import { nodeToPng, saveBlob } from './card-image.js';
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T = { crease: 0.6, fade: 0.2, open: 0.42, close: 0.26 };
@@ -227,6 +229,7 @@ let index = 0;
 let current = null;
 let tl = null;
 let vertical = false;
+let year = 0;
 
 function cardEl(i) {
   const c = cards[i];
@@ -236,7 +239,7 @@ function cardEl(i) {
   const segs = cards.map((_, k) => `<span class="${k <= i ? 'is-done' : ''}"></span>`).join('');
   const next = c.last || `<button class="btn rc-next" type="button" data-rc-next>${c.next || (i === cards.length - 2 ? 'Last crease' : 'Next crease')}${NEXT}</button>`;
   el.innerHTML = `<div class="rc-top"><div class="rc-progress" aria-hidden="true">${segs}</div>
-      <div class="rc-meta"><p>Crease ${i + 1} of ${cards.length}</p><button class="rc-x" type="button" data-rc-close aria-label="Close the recap">${CLOSE}</button></div></div>
+      <div class="rc-meta"><p>Crease ${i + 1} of ${cards.length}</p><div class="rc-tools"><button class="rc-x" type="button" data-rc-save aria-label="Download this card as an image">${DOWNLOAD}</button><button class="rc-x" type="button" data-rc-close aria-label="Close the recap">${CLOSE}</button></div></div></div>
     <div class="rc-body">${c.body}</div>
     <div class="rc-foot">${i ? `<button class="rc-back" type="button" data-rc-back aria-label="Previous card">${PREV}</button>` : '<span></span>'}${next}</div>
     <div class="rc-dim" aria-hidden="true"></div><div class="rc-shade" aria-hidden="true"></div>`;
@@ -302,6 +305,46 @@ function close() {
   else gsap.to(dialog, { opacity: 0, duration: T.close, ease: 'power1.in', onComplete: end });
 }
 
+// Downloads the card on screen as a PNG the size of a phone story, 1080 x 1920, drawn from the
+// card itself in this paper (D-057). A card with more to say is drawn a little smaller, on the
+// same paper. It stays on this device.
+const EXPORT = { width: 400, height: 711, scale: 2.7 };
+
+async function saveCard(btn) {
+  if (btn.getAttribute('aria-busy') === 'true') return;
+  finish();
+  const say = current.querySelector('.rc-meta p');
+  const was = say.textContent;
+  btn.setAttribute('aria-busy', 'true');
+  const stage = document.createElement('div');
+  stage.className = 'rc-stage';
+  stage.setAttribute('aria-hidden', 'true');
+  const card = current.cloneNode(true);
+  card.removeAttribute('style');
+  card.removeAttribute('aria-label');
+  card.classList.remove('is-back');
+  card.classList.add('is-export');
+  card.querySelectorAll('.rc-tools, .rc-foot, .rc-dim, .rc-shade').forEach((el) => el.remove());
+  card.querySelectorAll('[tabindex]').forEach((el) => el.removeAttribute('tabindex'));
+  card.insertAdjacentHTML('beforeend', `<p class="rc-mark">${craneMark('var(--shu)', 'currentColor')}<b>onemorefold</b><span>Fold your ${year}</span></p>`);
+  stage.appendChild(card);
+  dialog.appendChild(stage);
+  try {
+    const height = Math.max(EXPORT.height, Math.ceil(card.getBoundingClientRect().height));
+    card.style.height = `${height}px`;
+    const fill = getComputedStyle(card).backgroundColor;
+    const blob = await nodeToPng(card, { width: EXPORT.width, height, scale: EXPORT.scale, fit: { width: 1080, height: 1920, fill } });
+    saveBlob(blob, `fold-your-${year}-card-${index + 1}-of-${cards.length}.png`);
+    say.textContent = 'Card saved as an image';
+  } catch {
+    say.textContent = "Couldn't make the image. Try again.";
+  } finally {
+    stage.remove();
+    btn.removeAttribute('aria-busy');
+    setTimeout(() => { if (say.isConnected) say.textContent = was; }, 2600);
+  }
+}
+
 function build(label) {
   const el = document.createElement('dialog');
   el.className = 'recap';
@@ -311,6 +354,7 @@ function build(label) {
   el.addEventListener('click', (e) => {
     if (e.target === el) return close();
     if (e.target.closest('[data-rc-close]')) return close();
+    if (e.target.closest('[data-rc-save]')) return saveCard(e.target.closest('[data-rc-save]'));
     if (e.target.closest('[data-rc-back]')) return go(index - 1);
     if (e.target.closest('[data-rc-next]')) return go(index + 1);
     if (e.target.closest('[data-rc-leave]')) { finish(); if (el.open) el.close(); el.remove(); dialog = null; return undefined; }
@@ -327,14 +371,15 @@ function build(label) {
 
 // Opens the recap of `year`. color(id) gives each habit's paper; foldHref, when the year can still
 // be folded, is where the last card's button leads.
-export function openRecap({ state, year, now, color, foldHref = null }) {
+export function openRecap({ state, year: y, now, color, foldHref = null }) {
   if (dialog?.open) return;
-  const r = yearRecap(state, year, now);
+  const r = yearRecap(state, y, now);
+  year = y;
   cards = buildCards(r, { color, foldHref });
   index = 0;
   vertical = false;
   opener = document.activeElement;
-  dialog = build(`Your ${year}, folded`);
+  dialog = build(`Your ${y}, folded`);
   document.body.appendChild(dialog);
   current = cardEl(0);
   dialog.querySelector('.rc-slot').appendChild(current);
