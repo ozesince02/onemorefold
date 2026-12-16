@@ -107,7 +107,8 @@ export async function nodeToPng(node, { width, height, scale = 3, fit = null }) 
   const theme = ['data-theme', 'data-theme-choice']
     .filter((a) => root.hasAttribute(a))
     .map((a) => ` ${a}="${root.getAttribute(a).replace(/[^a-z-]/gi, '')}"`).join('');
-  const css = `${fonts}\n${cssText()}`.replace(/]]>/g, '');
+  // Any "]]>" in the CSS is split across two CDATA sections, so it can't end the block early.
+  const css = `${fonts}\n${cssText()}`.replace(/]]>/g, ']]]]><![CDATA[>');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"${theme}><style><![CDATA[${css}]]></style><foreignObject x="0" y="0" width="${width}" height="${height}">${html}</foreignObject></svg>`;
   const img = await load(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`);
   if (img.decode) await img.decode().catch(() => {});
