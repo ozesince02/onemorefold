@@ -3,7 +3,7 @@
 What changed, for people using the app. Why it changed lives in [docs/decisions.md](docs/decisions.md).
 Dates are when the work landed.
 
-## Unreleased
+## 0.23.2 — 17 December 2026
 
 ### Changed
 - **The curtain on the front page is back under the header,** where you can see it, and slimmer. It
