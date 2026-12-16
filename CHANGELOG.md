@@ -3,7 +3,7 @@
 What changed, for people using the app. Why it changed lives in [docs/decisions.md](docs/decisions.md).
 Dates are when the work landed.
 
-## Unreleased
+## 0.23.1 — 17 December 2026
 
 ### Added
 - **Keep your cards.** A download button beside the close button in Fold your year saves the card
