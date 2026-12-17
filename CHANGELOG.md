@@ -3,6 +3,18 @@
 What changed, for people using the app. Why it changed lives in [docs/decisions.md](docs/decisions.md).
 Dates are when the work landed.
 
+## Unreleased
+
+### Added
+- **Charts you can touch.** Point at a month on the Year page, or on Fold the year, and its mountain
+  lifts off the page with its name, its percentage and its folds. On the Daily score, point at a day
+  for its date and score. This month's hill has a dot on today: drag it back and the hill rolls up
+  behind it, let go and it draws itself forward again. Tap on a phone, or use the arrow keys.
+
+### Changed
+- The Daily score is taller on phones, and the days under it now sit exactly under their place on
+  the hill.
+
 ## 0.23.2 — 17 December 2026
 
 ### Changed

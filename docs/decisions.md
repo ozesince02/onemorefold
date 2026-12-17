@@ -1252,3 +1252,30 @@ Accepted · 17 Dec 2026 · changes part of D-040, D-043 and D-054
   - **First notice:** Fold your year, until its tab closes on 7 January (D-056). It links to the
     patch notes rather than the tracker, since someone new has no year to open yet.
 - **Not changed:** notices still take turns when there are several, and closing lasts one visit.
+
+## D-059 Charts you can touch: a lifted month, a hill that rolls back
+Accepted · 17 Dec 2026 · first two of the charts in [vision.md](vision.md)
+
+- **Context:** the charts were pictures. Pulkit wanted them to answer when you reach for them,
+  starting with the mountains (Year page and Fold the year) and the Daily score.
+- **Decision:**
+  - **A month is its twelfth of the width,** not the shape under the pointer, so a tall month
+    doesn't take its neighbour's hover. Each is a see-through button over the mountain and its
+    figures, which also gives the keyboard and screen readers the month's name and numbers.
+  - **The lifted mountain is drawn again in a layer of its own,** counted in real pixels. The range's
+    SVG is stretched to fit, which would stretch a stroke, and its months overlap, so a mountain
+    lifted in place would have its edge hidden by the next one.
+  - **The hill is uncovered, never redrawn.** Dragging today's dot clips what's past it, so the torn
+    edge stays as it was. The rolled-up part is a strip that thickens with how much it holds.
+  - **Only the month still running has a dot.** A finished month still answers to pointing.
+  - **The day's label stands at the foot of its line,** because up on the ridge it hid the days
+    beside the one it named.
+  - **A range input, see-through, sits behind the Daily score** for the keyboard and screen readers:
+    it marks days. Rolling the hill back is mouse and touch only, as it shows nothing the marks don't.
+  - **A redraw waits while the dot is in hand** (a tick, a sync from another device), the way it
+    already waits for a time field.
+- **Reduced motion:** the stroke and the label simply appear, nothing lifts, and the hill is back at
+  once when you let go.
+- **A buddy's Month and Year** (D-052) get this too, from the same views, read-only as before.
+- **Still open:** what the other charts do (weeks, habit bars, rings, the recap's calendar, the
+  home page and Our story).

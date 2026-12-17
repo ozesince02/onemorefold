@@ -275,6 +275,15 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
   under it ("Missed" to "Everything folded"). Steps, never a gradient.
 - Every chart's head says what it measures, including which percentage view.
 - Months not started are dashed outlines, not zeros.
+- **Charts answer when you reach for them** (D-059, [src/ui/chart-touch.js](../src/ui/chart-touch.js)):
+  - **Mountains:** the month lifts 9px onto its neighbours and an `--ink` stroke draws itself along
+    its edge.
+  - **Daily score:** a 2px line and a ringed dot mark the day. Today's dot is a handle (14px, 48px to
+    grab) that rolls the hill up behind it.
+  - **The label** (`.chart-tip`): a sumi slip (`--inverse`), the name in the display face, then one
+    figure a line, each saying what it counts. It never covers the thing it names.
+  - **Always three ways in:** pointing, tapping (a tap elsewhere or the same spot puts it back) and
+    arrow keys. Escape puts it back too.
 
 ## Percentages (see D-006)
 
