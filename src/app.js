@@ -4,7 +4,8 @@ import { today, monthKey, parseKey, shiftMonth, monthName, monthShort, dayLong, 
 import { monthStats, yearStats, streakOf, runWords, percent, pct, VIEWS, VIEW_LABELS, rankHabits, rateOf, summarise } from './lib/stats.js';
 import { habitWeeks, weekOf, describe, CADENCES, CADENCE_LABELS, WEEKDAY_SHORT, cadenceOf } from './lib/schedule.js';
 import { craneMark, sfxPop, confetti } from './ui/paper.js';
-import { hills, mountains, ring } from './ui/charts.js';
+import { mountains, ring } from './ui/charts.js';
+import { peakColumns, touchHill, wireCharts, chartBusy } from './ui/chart-touch.js';
 import { daysLeftInYear, longestRun } from './ui/insights.js';
 import { clampKey, yearBounds, firstMonthKey, lastMonthKey, wishOf, foldedAt, yearToFold, closingHabits } from './lib/years.js';
 import { recapYear } from './lib/recap.js';
@@ -85,7 +86,7 @@ let queued = false;
 // spinner (the hour, the minutes, AM/PM; each arrow click). Every step saves at once, so nothing is
 // lost, but the redraw a save asks for waits while you're in one of those fields: a redraw replaces
 // the field in your hand, which closes the time picker and swallows the next arrow click. It
-// happens when you leave them.
+// happens when you leave them. Dragging the Daily score's dot holds it back the same way.
 const editingInPlace = () => Boolean(document.activeElement?.matches?.('.edit-row input[type="time"], .edit-row input[type="number"]'));
 let heldRender = false;
 function scheduleRender() {
@@ -93,7 +94,7 @@ function scheduleRender() {
   queued = true;
   requestAnimationFrame(() => {
     queued = false;
-    if (editingInPlace()) { heldRender = true; return; }
+    if (editingInPlace() || chartBusy()) { heldRender = true; return; }
     render();
   });
 }
@@ -459,14 +460,13 @@ function gridPanel(key, s, color, src = mine) {
 }
 
 function dailyPanel(s) {
-  const values = s.perDay.map((d) => (d.past ? d.pct : null));
   const past = s.perDay.filter((d) => d.past);
   const avg = pct(past.reduce((a, d) => a + d.pct, 0), past.length);
   const ticks = [1, 5, 10, 15, 20, 25, s.days];
   return `<section class="panel span-8" aria-labelledby="daily-h">
     <div class="panel-head"><h2 id="daily-h">Daily score</h2><p>${past.length ? `Average ${percent(avg)} over ${past.length} day${past.length === 1 ? '' : 's'}` : 'No days yet'}</p></div>
-    <div class="hills-wrap">${hills(values, { width: 820, height: 190, color: 'var(--matcha)', today: s.isCurrent ? now.d : null })}</div>
-    <div class="axis" aria-hidden="true">${ticks.map((t) => `<span>${t}</span>`).join('')}</div>
+    ${touchHill(s, now)}
+    <div class="axis" aria-hidden="true">${ticks.map((t) => `<span style="left:${((t - 1) / (s.days - 1)) * 100}%">${t}</span>`).join('')}</div>
   </section>`;
 }
 
@@ -548,8 +548,11 @@ function yearView(y, src = mine) {
     <div class="board">
       <section class="panel span-12" aria-labelledby="range-h">
         <div class="panel-head"><h2 id="range-h">Success rate by month</h2><p>${rangeNote}</p></div>
-        <div class="year-range"><div class="year-sun" aria-hidden="true"></div><svg viewBox="0 0 1200 380" preserveAspectRatio="none" role="img" aria-label="Monthly success rates as mountains">${mountains(heights, { width: 1200, height: 380, current: y === now.y ? now.m : null })}</svg></div>
-        <ol class="range-labels">${ys.months.map(label).join('')}</ol>
+        <div class="peaks" data-peaks>
+          <div class="year-range"><div class="year-sun" aria-hidden="true"></div><svg viewBox="0 0 1200 380" preserveAspectRatio="none" role="img" aria-label="Monthly success rates as mountains">${mountains(heights, { width: 1200, height: 380, current: y === now.y ? now.m : null })}</svg></div>
+          <ol class="range-labels">${ys.months.map(label).join('')}</ol>
+          ${peakColumns(ys.months, v, y === now.y ? now.m : null)}
+        </div>
       </section>
       <section class="panel span-3"><p class="big">${ys.cranes}</p><p class="label">cranes folded</p></section>
       <section class="panel span-3"><p class="big">${percent(sum.average)}</p><p class="label">average month, ${of[lead]}</p></section>
@@ -654,7 +657,8 @@ function foldView(y) {
       <section class="panel span-8 fold-look" aria-labelledby="look-h">
         <div class="panel-head"><h2 id="look-h">${y}, looking back</h2><p>Best month counts ticks against its days</p></div>
         <p class="fold-wish">${wishLine}</p>
-        <svg class="fold-range" viewBox="0 0 640 160" preserveAspectRatio="none" aria-hidden="true">${mountains(ys.months.map((x) => ({ ...x, rate: x.daysRate })), { width: 640, height: 160, mini: true })}</svg>
+        <div class="peaks fold-range" data-peaks><svg viewBox="0 0 640 160" preserveAspectRatio="none" aria-hidden="true">${mountains(ys.months.map((x) => ({ ...x, rate: x.daysRate })), { width: 640, height: 160, mini: true })}</svg>
+          ${peakColumns(ys.months, 'days', y === now.y ? now.m : null)}</div>
         <div class="fold-facts">
           ${fact(ys.cranes, 'cranes folded')}
           ${fact(perfect, `perfect day${perfect === 1 ? '' : 's'}`)}
@@ -1193,8 +1197,10 @@ view.addEventListener('click', (e) => {
 
 // Leaving the time and number fields (to anywhere but another of them): the held redraw happens.
 view.addEventListener('focusout', () => setTimeout(() => {
-  if (heldRender && !editingInPlace()) { heldRender = false; render(); }
+  if (heldRender && !editingInPlace() && !chartBusy()) { heldRender = false; render(); }
 }, 0));
+
+wireCharts(view, { onFree: () => { if (heldRender && !editingInPlace()) { heldRender = false; render(); } } });
 
 view.addEventListener('change', (e) => {
   const input = e.target.closest('[data-edit]');

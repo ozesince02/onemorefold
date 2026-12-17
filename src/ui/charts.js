@@ -4,22 +4,27 @@ import { raggedPath } from './paper.js';
 // Paper tokens, so the mountains dim with the theme (D-033). #6E8C8A is the drawer's grey-green.
 const MOUNTAIN_PAPERS = ['var(--matcha)', 'var(--ai)', 'var(--kraft)', '#6E8C8A', 'var(--yamabuki)', 'var(--sakura)'];
 
+// How far down the drawing a score sits: 1 near the top, 0 just above the ground.
+export const hillY = (v, height) => height - 8 - v * (height - 24);
+
 // Daily score as one torn paper hill. values: 0..1 per day (null for days not reached yet).
-export function hills(values, { width = 600, height = 160, color = 'var(--matcha)', seed = 3, today = null } = {}) {
+// `stretch` lets CSS set the height; the dot is left out then, because it would stretch too.
+export function hills(values, { width = 600, height = 160, color = 'var(--matcha)', seed = 3, today = null, stretch = false } = {}) {
   const n = values.length;
   const step = width / (n - 1 || 1);
   const pts = [];
-  values.forEach((v, i) => { if (v !== null) pts.push([i * step, height - 8 - v * (height - 24)]); });
+  values.forEach((v, i) => { if (v !== null) pts.push([i * step, hillY(v, height)]); });
   if (pts.length < 2) return `<svg viewBox="0 0 ${width} ${height}" class="hills" aria-hidden="true"></svg>`;
   const lastX = pts[pts.length - 1][0];
   const d = raggedPath(pts, { amp: 1.6, step: 9, seed, close: [lastX, height] });
   const marks = today !== null && values[today - 1] !== null
-    ? `<circle cx="${(today - 1) * step}" cy="${height - 8 - values[today - 1] * (height - 24)}" r="5" fill="var(--ink)"/>` : '';
-  return `<svg viewBox="0 0 ${width} ${height}" class="hills" role="img" aria-label="Daily score">
+    ? `<circle cx="${(today - 1) * step}" cy="${hillY(values[today - 1], height)}" r="5" fill="var(--ink)"/>` : '';
+  return `<svg viewBox="0 0 ${width} ${height}" class="hills"${stretch ? ' preserveAspectRatio="none"' : ''} role="img" aria-label="Daily score">
     <path d="${d}" fill="${color}" style="filter:drop-shadow(0 -2px 2px rgba(30,27,24,.15))"/>${marks}</svg>`;
 }
 
-// One mountain per month, as tall as that month's success rate.
+// One mountain per month, as tall as that month's success rate. Each is a group with its peak's place
+// on it, so src/ui/chart-touch.js can pick it up.
 export function mountains(months, { width = 1200, height = 420, current = null, mini = false } = {}) {
   const slot = width / 12;
   const maxH = height - (mini ? 10 : 40);
@@ -37,7 +42,7 @@ export function mountains(months, { width = 1200, height = 420, current = null, 
     const color = MOUNTAIN_PAPERS[i % MOUNTAIN_PAPERS.length];
     const d = raggedPath([[cx - half, height], [peak[0] - slot * 0.06, peak[1] + 6], peak, [peak[0] + slot * 0.05, peak[1] + 8], [cx + half, height]],
       { amp: mini ? 1 : 3, step: mini ? 6 : 14, seed: 100 + i });
-    out += `<path class="mtn" data-m="${mo.m}" fill="${color}" d="${d} Z"/>`;
+    out += `<g class="peak" data-m="${mo.m}" data-x="${peak[0].toFixed(1)}" data-y="${peak[1].toFixed(1)}"><path class="mtn" fill="${color}" d="${d} Z"/>`;
     // A snow cap of white paper on the months that cleared half.
     if (!mini && mo.rate >= 0.45) {
       const capH = h * 0.2;
@@ -49,6 +54,7 @@ export function mountains(months, { width = 1200, height = 420, current = null, 
     if (current === mo.m && !mini) {
       out += `<g transform="translate(${peak[0]} ${peak[1] - 4})"><g class="peak-flag"><path d="M0 0 V-34" stroke="var(--ink)" stroke-width="3"/><path d="M0 -34 L26 -27 L0 -20 Z" fill="var(--accent)"/></g></g>`;
     }
+    out += '</g>';
   });
   return out;
 }

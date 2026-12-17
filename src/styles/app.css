@@ -195,9 +195,33 @@ td.is-today .cell:not([aria-pressed="true"]):not(.is-on) { outline: 2px solid va
 .grid-legend i { width: 14px; height: 14px; display: inline-block; border-radius: 2px; }
 
 /* Daily and weekly */
-.hills-wrap { position: relative; }
-.hills { width: 100%; height: auto; display: block; }
-.axis { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); margin-top: 6px; font-variant-numeric: tabular-nums; }
+/* The width is spelt out: with it automatic, the minimum height would widen the box to keep its shape. */
+.hills-wrap { position: relative; width: 100%; aspect-ratio: 820 / 190; min-height: 132px; }
+.hills { width: 100%; height: 100%; display: block; overflow: visible; }
+/* Each number sits under its own day on the hill. */
+.axis { position: relative; height: 21px; font-size: 13px; color: var(--ink-2); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.axis span { position: absolute; top: 0; transform: translateX(-50%); }
+
+/* The Daily score answers (D-059). --x and --y are the marked day, or the dot in hand; --cut is how
+   much of the hill is rolled up. */
+.hills-wrap.is-live { cursor: default; -webkit-tap-highlight-color: transparent; }
+.hills-wrap.is-rolling .hills { clip-path: inset(-12px var(--cut, 0%) 0 -12px); }
+.hill-mark, .hill-roll { position: absolute; left: var(--x); top: var(--y); bottom: 0; pointer-events: none; visibility: hidden; }
+.hill-mark { width: 2px; margin-left: -1px; background: var(--paper-ink); }
+.hill-mark::before { content: ''; position: absolute; left: 50%; top: 0; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--sheet); border: 3px solid var(--ink); }
+.hill-roll { width: var(--roll, 3px); background: color-mix(in srgb, var(--matcha) 70%, var(--paper-ink)); border-radius: 3px 3px 0 0; }
+.is-marked .hill-mark, .is-rolling .hill-roll { visibility: visible; }
+.hill-dot { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--ink); cursor: grab; touch-action: pan-y; transition: transform .2s var(--ease-paper); }
+.hill-dot::after { content: ''; position: absolute; inset: -17px; border-radius: 50%; } /* 48px to grab */
+.hill-dot:hover { transform: scale(1.25); }
+.is-held, .is-held .hill-dot { cursor: grabbing; }
+.is-held .hill-dot { transform: scale(1.35); }
+.hill-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.hills-wrap:has(.hill-range:focus-visible) { outline: 3px solid var(--link); outline-offset: 5px; border-radius: 2px; }
+
+/* The label a chart holds up: a small sumi slip. */
+.chart-tip { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; display: grid; gap: 1px; width: max-content; max-width: 220px; padding: 8px 12px 9px; border-radius: 4px; background: var(--inverse); color: var(--on-inverse); font-size: 14px; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.chart-tip b { font-family: var(--display); font-weight: 400; font-size: 16px; line-height: 1.3; }
 .weeks { display: grid; gap: 12px; }
 .week { display: grid; grid-template-columns: 70px 1fr 64px; gap: 12px; align-items: center; font-size: 15px; font-weight: 700; }
 .week small { display: block; font-size: 12px; font-weight: 500; color: var(--ink-2); }
@@ -228,6 +252,16 @@ td.is-today .cell:not([aria-pressed="true"]):not(.is-on) { outline: 2px solid va
 .year-range svg { position: absolute; inset: auto 0 0 0; width: 100%; height: 86%; overflow: visible; }
 .year-range path.mtn { filter: drop-shadow(0 -3px 4px rgb(var(--shadow) / .16)); }
 .year-range path.ghost { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 6 7; }
+/* A month picked up (D-059): twelve see-through columns over the range and its figures, and the
+   lifted mountain in a layer of its own. */
+.peaks { position: relative; }
+.peak-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.peak-cols button { border: 0; padding: 0; background: none; cursor: default; -webkit-tap-highlight-color: transparent; }
+.peak-cols button:focus-visible { outline-offset: -3px; }
+.peak.is-away { visibility: hidden; }
+.peaks .peak-up path.mtn:not(.cap) { filter: drop-shadow(0 -2px 8px rgb(var(--shadow) / .38)); }
+.peaks .peak-up .cap { filter: none; }
+.peak-edge { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .year-sun { position: absolute; right: 8%; top: 12%; width: 72px; height: 72px; border-radius: 50%; background: var(--accent); }
 .range-labels { list-style: none; margin: 0; padding: 12px 0 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); text-align: center; font-size: 14px; font-weight: 700; }
 .range-labels b { display: block; font-family: var(--display); font-weight: 400; font-size: 20px; font-variant-numeric: tabular-nums; }
@@ -342,7 +376,9 @@ td.is-today .cell:not([aria-pressed="true"]):not(.is-on) { outline: 2px solid va
 .year-slip p { font-weight: 700; max-width: 72ch; }
 .year-slip span { font-weight: 500; color: var(--ink-2); }
 .fold-wish { font-family: var(--display); font-size: var(--step-1); line-height: 1.25; max-width: 36ch; margin: 6px 0 18px; }
-.fold-range { display: block; width: 100%; height: 140px; overflow: visible; }
+.fold-range { height: 140px; }
+.fold-range svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fold-range .peak-up { clip-path: inset(-60px -60px 0); }
 .fold-range path.mtn { filter: drop-shadow(0 -3px 4px rgb(var(--shadow) / .16)); }
 .fold-range path.ghost { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 6 7; }
 .fold-facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
