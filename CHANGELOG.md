@@ -3,7 +3,7 @@
 What changed, for people using the app. Why it changed lives in [docs/decisions.md](docs/decisions.md).
 Dates are when the work landed.
 
-## Unreleased
+## 0.24.0 — 21 December 2026
 
 ### Added
 - **Charts you can touch.** Point at a month on the Year page, or on Fold the year, and its mountain

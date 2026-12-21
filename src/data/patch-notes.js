@@ -7,6 +7,17 @@
 
 export const PATCHES = [
   {
+    version: '0.24',
+    date: '2026-12-21',
+    title: 'Charts that answer back',
+    sticker: 'クルクル',
+    notes: [
+      ['Pick up a mountain.', 'On the Year page, point at a month (or tap it, on a phone) and its mountain lifts off the table to tell you how it went: the share of its days you folded, and how many folds that made.'],
+      ['Ask any day.', 'Point at a day on the Daily score for its date and how many of its habits you folded. Arrow keys work too, for the keyboard people.'],
+      ['Roll the month back.', 'Today wears a small dot on the hill. Drag it back and the hill rolls up behind it like a scroll; let go and it unrolls all the way to today. It changes nothing. It is just nice.'],
+    ],
+  },
+  {
     version: '0.23.2',
     date: '2026-12-17',
     title: 'The curtain goes back up',
