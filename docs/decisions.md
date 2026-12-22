@@ -1229,8 +1229,8 @@ Accepted · 17 Dec 2026 · builds on D-055, D-056
     (no habit names, no wish) because it is made to be posted.
 - **Why not a library** (html-to-image, modern-screenshot): one more dependency in the supply
   chain for about 120 lines we can read, and they do the same thing underneath.
-- **Not yet tried on Safari** (iPhone, Mac), which handles `foreignObject` images its own way.
-  Tried in Chromium-based Edge in all three papers, also under the production CSP. If drawing
+- **Tried** in Chromium-based Edge in all three papers, also under the production CSP, and by Pulkit
+  on an iPhone (23 Dec 2026), which handles `foreignObject` images its own way. If drawing
   fails, the card says "Couldn't make the image. Try again."
 
 ## D-058 The noren goes back under the header, for news only
