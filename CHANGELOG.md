@@ -3,6 +3,118 @@
 What changed, for people using the app. Why it changed lives in [docs/decisions.md](docs/decisions.md).
 Dates are when the work landed.
 
+## 0.24.0 — 21 December 2026
+
+### Added
+- **Charts you can touch.** Point at a month on the Year page, or on Fold the year, and its mountain
+  lifts off the page with its name, its percentage and its folds. On the Daily score, point at a day
+  for its date and score. This month's hill has a dot on today: drag it back and the hill rolls up
+  behind it, let go and it draws itself forward again. Tap on a phone, or use the arrow keys.
+
+### Changed
+- The Daily score is taller on phones, and the days under it now sit exactly under their place on
+  the hill.
+
+## 0.23.2 — 17 December 2026
+
+### Changed
+- **The curtain on the front page is back under the header,** where you can see it, and slimmer. It
+  now hangs only when there's news, and comes down by itself: until 7 January it tells you about
+  Fold your year. The rest of the time the page opens on its headline.
+
+### Fixed
+- "Next on the folding table" no longer promises the year in folds. It's here.
+
+## 0.23.1 — 17 December 2026
+
+### Added
+- **Keep your cards.** A download button beside the close button in Fold your year saves the card
+  you're on as an image the size of a phone story (1080 by 1920), in your paper, with the
+  wordmark at the foot. It's made on your device and stays there.
+
+## 0.23.0 — 16 December 2026
+
+### Changed
+- **A new home page.** It now says what One More Fold does for you: the six habits to fold a crane
+  with, then the month on one sheet, reminders with the app closed, buddies and gangs, the year and
+  the wish, and what happens to your data. Everything on it is an example, not anyone's real habits.
+
+### Added
+- **Fold your year.** From 15 December to 7 January a new tab next to Flock opens your year as a
+  story, eight paper cards turned over one crease at a time: the days you showed up, the habit
+  that stuck, your longest run, every fall and every time you got up, your perfect days, your
+  rhythm, and the wish. After the first week of January it lives on that year's Year page, so
+  every past year keeps its recap.
+- **Our story** (onemorefold.com/our-story): why One More Fold exists, oze's old spreadsheet and
+  real numbers, and why a thousand cranes. It used to be the home page.
+
+### Fixed
+- On phones the tracker no longer scrolls sideways once you have a hundred cranes or more: the top
+  bar keeps the crane mark without the name, as it already did on the narrowest phones.
+- The tracker's top bar fits on one line on tablets again: the crane count no longer wraps and the
+  page no longer scrolls sideways.
+- Close buttons show a drawn ✕ instead of a text character, so it looks the same on every device.
+- On the home page, the タダ sound effect no longer covers "Free, private, and yours."
+- The red sun on the home page is a plain disc, without rays behind it.
+- The home page is calmer: drawn app pieces lie flat instead of tilting, the type sizes are fewer,
+  the notice curtain hangs above the footer instead of over the headline, and a photo of crane
+  strings in Kyoto sits beside the buddies and gangs.
+- On Our story, oze's closing quote is sized as a quotation, two lines on a phone, and the picture
+  credits wrap at a readable width.
+
+## 0.22.0 — 2 December 2026
+
+### Changed
+- **A buddy's page is their Month and Year.** Open a buddy and switch between their Month and Year
+  tabs, exactly as they see their own, to look at but not tick. Times and wishes stay theirs.
+- **Two choices per buddy:** "Just buddies" or "My month and year", with a "Habit names" box that
+  decides whether they see your habit names or "Habit 1", "Habit 2". Private habits still never
+  show.
+- **Everyone sharing before moved up** to "My month and year": "My habits" with names, "How I'm
+  doing" without. If that's more than you want a buddy to see, choose "Just buddies" on their page.
+
+### Removed
+- The per-buddy habit picker and "Day by day too": a buddy now sees all but your private habits.
+
+## 0.21.1 — 17 November 2026
+
+### Fixed
+- **"Next on the folding table" is up to date.** The landing page and the patch notes no longer
+  promise buddies, gangs, closed-app reminders and the daily summary, which have all arrived. Next:
+  gangs in the daily summary, tick styles, a year in folds and phone apps.
+
+## 0.21.0 — 17 November 2026
+
+### Changed
+- **Flock is two lists.** Your gangs and your buddies, side by side, each a slip that says how it
+  stands at a glance: how many in a gang folded today, a buddy's last 7 days and their trend. The
+  shelves of scrolls are gone.
+- **A page for every gang: a sugoroku board.** The gang's whole run is a paper board game you walk
+  together, a square a day. Everyone folded and the square gets the gang's crane; some folded and
+  it shows who; the piece stands on today. Nobody is ever sent back. Today's crane, the members and
+  the gang's settings sit beside it.
+- **A page for every buddy,** with their figures and, if they share their days, their month the way
+  your own Month tab shows it, read-only, with earlier months a tap away.
+
+### Added
+- **"Day by day too".** At "My habits", you can let a buddy see which days you ticked the habits
+  you picked. It's off until you turn it on, and choosing "My habits" never turns it on by itself.
+
+## 0.20.2 — 13 November 2026
+
+### Fixed
+- **Flock's shelves keep their height.** Opening a scroll no longer stretches its roll and the
+  whole shelf. The paper lays its contents out sideways, in sections side by side, and when there's
+  more than the shelf has room for, it scrolls sideways inside, the scroll unrolling further.
+
+## 0.20.1 — 13 November 2026
+
+### Fixed
+- **Goals, start days and times save every change.** Clicking the arrows on one habit's goal and
+  then another's lost the second change: saving the first redrew the page under the second. Every
+  step now saves at once, and the page waits to redraw until you've left those fields, so the
+  time picker also stays open while you set it.
+
 ## 0.20.0 — 13 November 2026
 
 ### Added

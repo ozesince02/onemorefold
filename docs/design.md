@@ -6,16 +6,17 @@ changing any screen. When a rule here changes, change it here first and note it 
 
 ## The idea in one paragraph
 
-Fall seven times, rise eight. Every habit ticked is a **fold**; a day with every habit done folds
-a **crane**; a thousand cranes grant a **wish** (senbazuru). The look is a **paper-cut collage**:
+Fall seven times, rise eight. Every habit ticked is a **fold**, and every fold is a **crane** toward
+the year's thousand; a thousand cranes grant a **wish** (senbazuru). A day with every due habit
+folded is a **perfect day**. The look is a **paper-cut collage**:
 sheets of washi paper with torn edges, tape and cast shadows, cut-out woodblock prints, with
-**anime** touches (katakana sound effects, speed lines, a flat red sun) and **origami** at the
+**anime** touches (katakana sound effects, a flat red sun with no rays: D-054) and **origami** at the
 centre. Cute but sophisticated: never girly-pop, never childish.
 
 ## Voice
 
-- Plain, warm, first person on the landing page ("I started habits and dropped them").
-  Second person in the app ("Next up: German at 07:00").
+- Plain, warm. First person on Our story ("I started habits and dropped them"); second person
+  on the home page and in the app ("Next up: German at 07:00").
 - Paper words instead of app words: fold, crane, sheet, crease. "45 folds", not "45 completions".
 - A miss is a fall, not a failure. Never scold. ("There's still time today.")
 - Every number says what it counts: "13 of 30 days", "13 of 20 goal days", never a bare "65%".
@@ -59,7 +60,7 @@ so a yellow sheet never glares).
 - **Fixed objects** look the same in every theme: the fake Google Sheets scrap and the wooden story
   scroll. Their lines are marked `theme-fixed` (a whole file: `/* theme-fixed file`).
 - **Things drawn outside CSS** (the 3D crane, canvases) read a token with `token('sheet')` from
-  `src/lib/theme.js`, and can redraw on `onThemeChange()`.
+  `src/lib/theme.js`.
 - Each habit owns one paper colour (`store.color(id)`); it marks that habit everywhere. Text on a
   habit colour uses `inkOn(hex)` from `src/ui/paper.js`.
 - No gradients, no glows, no violet. Halftone dots are an SVG pattern, not a gradient.
@@ -105,9 +106,16 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
 
 ## Layout
 
-- **Landing:** one frame, 16–40px outer gutters (`--gutter`), max 1440px, sections 64–128px apart
-  (`--section-gap`, a margin: never padding on a section that gets pinned).
-  Every section mixes a collage piece with its text; neighbouring sections never share a layout.
+- **Landing (home and Our story, D-053):** one frame, 16–40px outer gutters (`--gutter`), max
+  1440px, sections 64–128px apart (`--section-gap`, a margin: never padding on a section that gets
+  pinned). Every section mixes a collage piece with its text; neighbouring sections never share a
+  layout.
+- **Home sections:** hero with the six-habit demo; the month on one sheet (an example grid
+  `.mg` across the frame, with a taped yamabuki note and a legend); reminders (paper notification
+  slips `.notif` over a print); Flock (a buddy card `.tg-card` and a gang's board `.tg-board`); the
+  year (mountains, with the ai wish card hanging over the sky); "Free, private, and yours" (a sheet
+  of `.promises`); and the closing with the "Next on the folding table" slip. Example data is made
+  up and labelled as an example.
 - **Tracker:** 12-column board, 24px gaps (16px on phones). Panels are `.panel` sheets with a
   20px-ish heading and a one-line note at the right of the head (`.panel-head p`).
 - Phones get their own composition: panels stack in reading order, the grid scrolls sideways with
@@ -137,19 +145,33 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
 - **Stamp book** (`.stamp-book`, D-047): on the Year view, a goshuin-cho. Kraft covers hold sheet
   pages (196px), one per finished gang, scrolling sideways when there are more than fit. Seals
   alternate a slight tilt.
-- **Flock panels:** both follow the same pattern.
+- **Flock lists** (`.flock-list`, `.flock-row`, D-050): Gangs and Buddies side by side.
   - **Head:** the heading, then the count and the crane note on the right, centred on one line.
-  - **Body:** a shelf of scrolls (D-048).
+  - **A row:** a slip on `--bg` with its paper colour as a 6px left edge: a mark (the gang's crane
+    folded as far as today, or the buddy's seal), the name in the display face with one line under
+    it, how it stands on the right (bold figure, small words), and a chevron. Hover nudges it right.
+    Under 480px the standing moves under the name and the chevron goes.
+  - **The end of a list:** a dashed slip with a dashed "+" ring ("Start a gang", "Hand over your
+    card").
+- **Flock pages** (D-050): a back link ("‹ Flock") above the title.
+- **A buddy's Month and Year** (D-052): a slim sheet bar (`.buddy-bar`) with their seal, name and
+  what they share, and Month / Year tabs (`.buddy-tabs`, like the Days/Goal switch) on the right.
+  Below it, the tracker's own Month or Year view, titled "Asha's November 2026", read-only: the
+  grid's cells are images (`.is-readonly`, ticked = `.is-on`), and a "Cranes in 2026" panel with a
+  flat crane mark stands where the 3D crane would be. What you share with them sits at the end.
+- **Sugoroku board** (`.sugoroku`, `src/ui/sugoroku.js`, D-050): squares in rows of seven on a
+  `--bg` board, snaking back and forth, joined by a dotted `--ink-3` path drawn behind them.
+  - **Everyone folded:** the square takes a tint of a paper (sora, sakura, matcha, yamabuki in turn,
+    55% over the sheet) with the crane stamped in `--accent`, tilted.
+  - **Some folded:** a sheet square with a dot per member, red when folded; "2/4" when squares are
+    small (container under 480px). **Nobody:** a plain sheet square. **To come:** dashed, the
+    board's own colour. **Rest day:** a small dot.
+  - **Today:** a 3px ink border, and the piece: a round `--accent` token with the crane in
+    `--on-color`, on the square's top right. フリダシ (ai) marks the start, アガリ (accent) the end.
+  - **Order on narrow screens:** the board, today's crane, the members, then the settings.
 - **Reorder list** (`.reorder`, `src/ui/reorder.js`, D-049): on the Habits page, only the names in
   washi rows (grip, colour square, name, up and down). The row being dragged lifts onto a sheet
   with `--lift-high`; the arrows that can't move hide.
-- **Shelf and scroll** (`.shelf`, `.scroll`, `src/ui/shelf.js`, D-048):
-  - **The shelf:** a wooden plank (`--wood` tokens). Rolls stand on it with a steady tilt per item.
-  - **A roll:** knobs, round paper ends, a cord in the item's paper colour, a vertical name label
-    and a seal at the foot. Blank rolls (`.scroll--ghost`) are dashed.
-  - **Open:** the paper unrolls to the right with the item's band along its top, and an edge stick
-    on the right. The scrolls after it go to the shelf's end.
-  - **Pulled out:** when it doesn't fit, it opens in `.scroll-pull`, a modal dialog.
 - **Gang mark** (`.gang-mark`): a light outlined pill reading "gang", in the text's own colour,
   beside a gang habit's name. "gang" has descenders and no ascenders, so its label sits 2px higher
   than the box would put it.
@@ -188,17 +210,20 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
 - **Backup slip** (`.backup-bar`): a yamabuki strip with notched ends above the month board, only
   when a backup is due and data is local. One primary (sumi) button and a text link to snooze.
 
-## The noren (D-040)
+## The noren (D-040, D-058)
 
 - **What it is:** an indigo (`--ai`) cloth in up to four strips under the landing header, hanging
-  from a kraft rod. The centre strip is a little longer; text in the display face on `--on-color`.
-- **Words:** one short phrase per strip, about 24 characters. It's for notices, never for content
-  that belongs in the page.
+  from a kraft rod. The second strip is a little longer; text in the display face on `--on-color`.
+- **Only for news with a last day.** Every notice needs an `until`; without one it never hangs, and
+  with no news there is no noren. What is always true belongs in the page.
+- **Words:** one to three short phrases, one per strip, about 24 characters each. The link gets the
+  last strip, the whole strip clickable, underlined in the text face.
+- **Slim:** one row, about 68px. The close button sits beside the cloth, or on its corner below
+  940px. The hero shortens by the same height, so the first screen still fits.
 - **Motion:** one sway as the page opens, and it lifts away when closed. None with reduced motion.
-- **Phones:** below 600px the strips join into one, with phrases separated by middots.
-- Edit `src/data/bulletin.js` to change or take it down. `NOTICES` take turns every 9 seconds,
-  pausing on hover or focus; give news an end date and it drops out by itself. ✕ hides it for one
-  visit.
+- **Phones:** below 600px the strips stack into one cloth, a line each.
+- Edit `src/data/bulletin.js` to hang or take down a notice. Several at once take turns every 9
+  seconds, pausing on hover or focus. The close button hides it for one visit.
 - **The invitation slip** (D-043) uses the backup slip's shape above the current month: "Turn on"
   (sumi) and "Remind me in 3 days" (text link).
 
@@ -223,13 +248,42 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
   technical; the voice rules above still apply.
 - Ends with a sakura "Next on the folding table" slip: promises, not dates.
 
+## The year recap (Fold your year)
+
+- **Chapter titles:** each card may open with a short title above its heading ("Your longest
+  stretch", "Your jar of perfect days"): sentence case, the text face, 17px bold, in the card's
+  ink. They name the chapter of the year's story, so they are allowed here, and only here; never
+  uppercase, letter-spaced or numbered.
+- **Book credits** say it's a book worth reading: a small open-book mark, then "From the book
+  *Can't Hurt Me* by David Goggins. Worth reading." Studies are cited apart, as author and year
+  only, so a book is never mistaken for a study. The last card ends on a shelf of the books.
+- **The way in (D-056):** a seasonal tab after Flock, a sheet chip with a small shu square
+  folded on the diagonal (its corner turned back in paper white) that opens out in a few
+  stop-motion steps every seven seconds; nothing moves with reduced motion. On a Year page the
+  same square leads a sheet with a 6px shu edge: "Your 2026, folded" in the display face and one
+  plain line under it. Only one such tab at a time; it is not a pattern for other features.
+- The plan, with the cards and their words: [fold-your-year.md](fold-your-year.md).
+
 ## Charts
 
 - Charts are cut paper, not chart-library defaults: hills for the daily score, mountains for the
   year, a ring for a month total, bars for weeks and habits. Code: [src/ui/charts.js](../src/ui/charts.js).
 - One hue per chart, from the paper set. Red only for "perfect" and the current-month flag.
+- **A day calendar** (the year recap) is one hue in five steps, GitHub style: an empty square for
+  a missed day, then shu mixed with white at a quarter, a half and three quarters for some, about
+  half and most of the day's habits, and full shu for a perfect day. Rounded squares, a legend
+  under it ("Missed" to "Everything folded"). Steps, never a gradient.
 - Every chart's head says what it measures, including which percentage view.
 - Months not started are dashed outlines, not zeros.
+- **Charts answer when you reach for them** (D-059, [src/ui/chart-touch.js](../src/ui/chart-touch.js)):
+  - **Mountains:** the month lifts 9px onto its neighbours and an `--ink` stroke draws itself along
+    its edge.
+  - **Daily score:** a 2px line and a ringed dot mark the day. Today's dot is a handle (14px, 48px to
+    grab) that rolls the hill up behind it.
+  - **The label** (`.chart-tip`): a sumi slip (`--inverse`), the name in the display face, then one
+    figure a line, each saying what it counts. It never covers the thing it names.
+  - **Always three ways in:** pointing, tapping (a tap elsewhere or the same spot puts it back) and
+    arrow keys. Escape puts it back too.
 
 ## Percentages (see D-006)
 
@@ -273,7 +327,8 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
 
 - Gradients, glass blur, glows, emoji, icon-in-a-tinted-square cards, rows of identical cards.
 - Monospace (except the fake spreadsheet scrap, which imitates Google Sheets on purpose).
-- Small uppercase letter-spaced labels, "eyebrows" above headings, 01/02/03 numbering.
+- Small uppercase letter-spaced labels, "eyebrows" above headings, 01/02/03 numbering. One
+  exception: the year recap's chapter titles (below).
 - Bare percentages. A third typeface. Orange-vermilion with cream.
 - Class names that clash across pages: `.today` was once both a hero card and a grid cell.
   Prefix state classes with `is-`.

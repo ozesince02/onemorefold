@@ -8,7 +8,7 @@
 //   protect()     ask the browser to keep the data permanently
 //   clearAll()    remove every One More Fold key from this browser (signing out on a shared computer)
 
-import { STORE_KEY, LEGACY_STORE_KEY as LEGACY_KEY } from '../../config.js';
+import { STORE_KEY, LEGACY_STORE_KEY as LEGACY_KEY, SYNC_KEY } from '../../config.js';
 
 export { STORE_KEY };
 
@@ -34,10 +34,10 @@ export const localAdapter = {
 
   // The sync queue (D-020): changes not yet sent to the account, kept across reloads and offline.
   loadSync() {
-    try { return JSON.parse(localStorage.getItem(`${STORE_KEY}:sync`) || '{}'); } catch { return {}; }
+    try { return JSON.parse(localStorage.getItem(SYNC_KEY) || '{}'); } catch { return {}; }
   },
   saveSync(obj) {
-    try { localStorage.setItem(`${STORE_KEY}:sync`, JSON.stringify(obj)); } catch { /* storage full: the next save retries */ }
+    try { localStorage.setItem(SYNC_KEY, JSON.stringify(obj)); } catch { /* storage full: the next save retries */ }
   },
 
   // Everything One More Fold keeps here: the tracker, the sync queue, copies kept aside (including

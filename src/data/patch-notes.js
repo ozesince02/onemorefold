@@ -7,6 +7,93 @@
 
 export const PATCHES = [
   {
+    version: '0.24',
+    date: '2026-12-21',
+    title: 'Charts that answer back',
+    sticker: 'クルクル',
+    notes: [
+      ['Pick up a mountain.', 'On the Year page, point at a month (or tap it, on a phone) and its mountain lifts off the table to tell you how it went: the share of its days you folded, and how many folds that made.'],
+      ['Ask any day.', 'Point at a day on the Daily score for its date and how many of its habits you folded. Arrow keys work too, for the keyboard people.'],
+      ['Roll the month back.', 'Today wears a small dot on the hill. Drag it back and the hill rolls up behind it like a scroll; let go and it unrolls all the way to today. It changes nothing. It is just nice.'],
+    ],
+  },
+  {
+    version: '0.23.2',
+    date: '2026-12-17',
+    title: 'The curtain goes back up',
+    sticker: 'ヒラリ',
+    notes: [
+      ['News at the door again.', 'We had moved the little curtain to the very bottom of the front page, where it told its news to the footer. It is back under the header, and slimmer.'],
+      ['Only when there is news.', 'Each notice now has a last day and comes down by itself. Until 7 January it is about Fold your year: if you have folded a crane this year, the tab next to Flock opens yours.'],
+    ],
+  },
+  {
+    version: '0.23.1',
+    date: '2026-12-17',
+    title: 'Keep the cards',
+    sticker: 'パシャ',
+    notes: [
+      ['Take your year with you.', 'In Fold your year, the new button next to the cross saves the card you are on as a picture, story-sized for your phone, in your own paper. Fridge, lock screen, group chat: we don\'t judge.'],
+      ['It stays yours.', 'The picture is made on your phone or computer and saved there. Nothing gets uploaded, not even to us.'],
+    ],
+  },
+  {
+    version: '0.23',
+    date: '2026-12-16',
+    title: 'Your year, folded',
+    sticker: 'パタパタ',
+    notes: [
+      ['Fold your year.', 'Until 7 January there is a new tab next to Flock with a small red square on it. Tap it and your year opens as eight paper cards, one crease at a time: the days you showed up, the habit that stuck, every fall and every time you got up, and the wish. Nobody needs a perfect year, and the cards say so.'],
+      ['It stays after the party.', 'After the first week of January the tab goes home to that year\'s Year page, so every year you fold keeps its recap.'],
+      ['A new front door.', 'The home page now says what One More Fold does before it tells stories, and the story moved to its own page, Our story. It still has the spreadsheet.'],
+      ['Phones, straightened.', 'With a hundred cranes or more the top bar used to push the whole page sideways. It now keeps just the crane, which never needed a name tag anyway.'],
+    ],
+  },
+  {
+    version: '0.22',
+    date: '2026-12-02',
+    title: 'Look over a buddy’s shoulder',
+    sticker: 'ノゾキ',
+    notes: [
+      ['A buddy is their Month and Year.', 'Open a buddy and flip between their Month and Year tabs, the same pages they see. You can look, but no ticking for them, however tempting.'],
+      ['Two choices, one box.', '"Just buddies" or "My month and year", plus a Habit names box. Leave it off and they see Habit 1, Habit 2, like a spy novel with very boring code names.'],
+      ['Heads up: sharing moved up.', 'If you shared "How I\'m doing" or "My habits" before, buddies now see your month and year (names hidden if you only shared totals). Too much? Pick "Just buddies" on their page. Private habits still never show.'],
+      ['Tidier inside.', 'Old cards that were used or ran out are swept away now, as promised, and a pile of code nobody used went in the recycling.'],
+    ],
+  },
+  {
+    version: '0.21',
+    date: '2026-11-17',
+    title: 'Roll the dice (there are no dice)',
+    sticker: 'スゴロク',
+    notes: [
+      ['Flock, tidied.', 'Your gangs and your buddies are two simple lists now, each one telling you at a glance how it stands. The shelves have gone back to the furniture shop.'],
+      ['Every gang gets a board game.', 'Open a gang and its whole run is a paper sugoroku board you walk together, a square a day. Everyone folds and the square gets a crane. Nobody is ever sent back to the start, because this is a nice board game.'],
+      ['Every buddy gets a page,', 'with how they are doing and, if they say so, their month the way their own Month tab shows it. Look, but no ticking for them.'],
+      ['Day by day, only if you say so.', 'At "My habits" you can now let a buddy see which days you ticked the habits you picked. It stays off until you turn it on.'],
+    ],
+  },
+  {
+    version: '0.20.2',
+    date: '2026-11-13',
+    title: 'Scrolls that know their place',
+    sticker: 'ヨコ',
+    notes: [
+      ['The shelves stay put.', "Opening a scroll used to make it, and the whole shelf, grow taller. Now everything keeps its height and the scroll unrolls sideways, the way scrolls have done for a thousand years."],
+      ['Room for more.', 'A busy gang or buddy lays out side by side on the paper, and scrolls sideways if there is even more.'],
+    ],
+  },
+  {
+    version: '0.20.1',
+    date: '2026-11-13',
+    title: 'Every click counts',
+    sticker: 'ナオッタ',
+    notes: [
+      ['Goals and start days stick.', "Nudging the arrows on one habit, then another, used to lose the second nudge. Now every click is saved the moment you make it."],
+      ['The time picker stays put', "while you choose the hour, the minutes and AM or PM. Really, this time."],
+    ],
+  },
+  {
     version: '0.20',
     date: '2026-11-13',
     title: 'Habits, in the order you like',
@@ -251,10 +338,12 @@ export const PATCHES = [
   },
 ];
 
-// What's being folded next (see docs/buddies-and-notifications.md). Promises, not dates.
+// What's being folded next (see docs/vision.md). Promises, not dates. Keep it in step with the
+// "Next on the folding table" card on the landing page (index.html).
 export const NEXT = [
-  'Buddies, with user tags like oze#1000',
-  'Buddy and gang challenges: one habit, up to ten people',
+  "Your gangs in the daily summary, and a ping when the gang's crane is done",
+  "Tick styles: a target, a seal or a daruma's eye instead of a box",
+  'Android and iOS apps',
 ];
 
 export const LATEST = PATCHES[0].version;

@@ -19,14 +19,19 @@ export const PRIVACY_PATH = env.DEV ? '/privacy.html' : '/privacy';
 export const TERMS_PATH = env.DEV ? '/terms.html' : '/terms';
 // What's new, version by version (D-032).
 export const PATCH_NOTES_PATH = env.DEV ? '/patch-notes.html' : '/patch-notes';
+// The story behind One More Fold, on its own page so the home page can be about the tracker (D-053).
+export const OUR_STORY_PATH = env.DEV ? '/our-story.html' : '/our-story';
 
 // ---------- Product ----------
-export const APP_NAME = 'One More Fold';
 // A thousand cranes grant a wish (senbazuru). Every tick folds one.
 export const CRANE_GOAL = 1000;
 export const CRANE_GOAL_TEXT = CRANE_GOAL.toLocaleString('en-GB'); // "1,000"
 // The weekly "save a backup" nudge, while data lives in one browser only.
 export const BACKUP_EVERY_DAYS = 7;
+// Fold your year (D-056): the recap has its own tab from 15 December to 7 January, both counted.
+// Outside that window it lives on its year's Year page.
+export const RECAP_OPENS = { m: 12, d: 15 };
+export const RECAP_CLOSES = { m: 1, d: 7 };
 
 // ---------- Author (footer, credits) ----------
 export const AUTHOR = {
@@ -42,3 +47,7 @@ export const STORE_KEY = 'eightfold:v1';
 export const LEGACY_STORE_KEY = 'orizuru:v1'; // the working name before Eightfold, which became One More Fold (D-038)
 // The reader's paper: light, warm or dark (D-033). Per device; public/theme.js reads it too.
 export const THEME_KEY = `${STORE_KEY}:theme`;
+// The sync queue and who this browser last synced for: { user, linked, ops } or { lastUser } (D-020).
+export const SYNC_KEY = `${STORE_KEY}:sync`;
+// How often an open, visible tab fetches what other devices changed, besides the live broadcast.
+export const SYNC_PULL_MS = 5 * 60 * 1000;

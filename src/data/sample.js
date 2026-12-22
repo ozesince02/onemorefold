@@ -5,7 +5,6 @@
 // Some counts are pinned because scripts/check-stats.mjs and check-reminders.mjs rely on them: see
 // the notes above September and October.
 
-export const SAMPLE_YEAR = 2026;
 // The landing page tells the example as of this date, so its numbers never drift with the calendar.
 export const STORY_DATE = { y: 2026, m: 10, d: 22 };
 export const STORY_SPAN = '1 January to 22 October 2026';

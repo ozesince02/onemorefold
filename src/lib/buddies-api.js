@@ -4,6 +4,8 @@
 import { LEVELS } from './buddies.js';
 import { groupGangs, GANG_NAME_MAX } from './gangs.js';
 import { CADENCES } from './schedule.js';
+import { safeColor, safeName, cleanSchedule } from './sanitize.js';
+import { daysIn, pad } from './dates.js';
 
 const ID = /^[0-9a-f-]{36}$/;
 const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
@@ -138,8 +140,9 @@ export async function loadBuddies(sb) {
     name: String(r.tag_name),
     code: String(r.tag_code || ''),
     myLevel: LEVELS.includes(r.my_level) ? r.my_level : 'none',
-    myHabits: (r.my_habits || []).filter((s) => SLUG.test(s)),
+    myNames: r.my_names === true,
     theirLevel: LEVELS.includes(r.their_level) ? r.their_level : 'none',
+    theirNames: r.their_names === true,
     figures: r.as_of ? {
       as_of: String(r.as_of).slice(0, 10),
       week_done: num(r.week_done), week_due: num(r.week_due),
@@ -147,14 +150,48 @@ export async function loadBuddies(sb) {
       month_done: num(r.month_done), month_due: num(r.month_due),
       run: num(r.run) || 0,
     } : null,
-    habits: Array.isArray(r.habits) ? r.habits.filter((h) => typeof h?.name === 'string' && num(h.done) !== null && num(h.due) !== null).slice(0, 50) : [],
+    since: typeof r.since === 'string' && DAY.test(r.since.slice(0, 10)) ? r.since.slice(0, 10) : '',
+    // The first month of theirs that can be opened, as '2026-03'.
+    first: DAY.test(String(r.first_month || '').slice(0, 10)) ? String(r.first_month).slice(0, 7) : '',
   }));
 }
 
-export async function saveSharing(sb, userId, buddyId, level, habits) {
+export async function saveSharing(sb, userId, buddyId, level, names = false) {
   if (!ID.test(buddyId) || !LEVELS.includes(level)) return;
-  const row = { level, habits: level === 'habits' ? [...new Set(habits)].filter((s) => SLUG.test(s)).slice(0, 50) : [] };
+  const row = { level, names: level === 'shared' && names === true };
   check(await sb.from('buddies').update(row).eq('user_id', userId).eq('buddy_id', buddyId), "That couldn't be saved. Try again.");
+}
+
+// One year of a buddy's tracker (D-052) as a tracker state the Month and Year views read:
+// { months: { '2026-11': { habits: [{ id, name, goal, start, cadence, ... }], checks: { id: [days] } } },
+//   colors: { id: '#hex' } }. With names hidden, buddy_year() sends a number instead of a habit's id
+// and no name; the habit is shown as "Habit 1". Anything that doesn't look right is dropped.
+export async function loadBuddyYear(sb, buddyId, y) {
+  const out = { months: {}, colors: {} };
+  if (!ID.test(buddyId) || !Number.isInteger(y)) return out;
+  const rows = check(await sb.rpc('buddy_year', { p_buddy: buddyId, p_year: y }), "Couldn't load their year. Check your connection.");
+  for (const r of (rows || []).slice(0, 12 * 50)) {
+    const day = String(r?.month || '').slice(0, 10);
+    if (!DAY.test(day) || Number(day.slice(0, 4)) !== y || day.slice(8) !== '01') continue;
+    const m = Number(day.slice(5, 7));
+    const key = `${y}-${pad(m)}`;
+    const hidden = /^\d{1,4}$/.test(String(r.habit));
+    const id = hidden ? `habit-${r.habit}` : String(r.habit);
+    if (!SLUG.test(id)) continue;
+    const name = hidden ? `Habit ${r.habit}` : safeName(r.name);
+    if (!name) continue;
+    const month = out.months[key] || (out.months[key] = { habits: [], checks: {} });
+    if (month.checks[id] || month.habits.length >= 50) continue;
+    const last = daysIn(y, m);
+    month.habits.push({
+      id, name, goal: Math.min(31, Math.max(0, Number.isInteger(r.goal) ? r.goal : 0)), time: '',
+      start: Number.isInteger(r.start_day) && r.start_day >= 1 && r.start_day <= last ? r.start_day : 1,
+      ...cleanSchedule({ cadence: r.cadence, weekdays: r.weekdays, timesPerWeek: r.times_per_week }),
+    });
+    month.checks[id] = [...new Set((r.days || []).filter((d) => Number.isInteger(d) && d >= 1 && d <= last))].sort((a, b) => a - b);
+    out.colors[id] ||= safeColor(r.color);
+  }
+  return out;
 }
 
 export async function removeBuddy(sb, buddyId) {

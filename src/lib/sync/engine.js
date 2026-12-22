@@ -6,13 +6,9 @@
 // Postgres-backed stand-in in scripts/check-sync.mjs), so the same code is tested end to end.
 import { stateToRows, rowsToState, diffRows, hasData, mergeStates, TABLES, UPSERT_ORDER, DELETE_ORDER } from './rows.js';
 import { cleanState } from '../sanitize.js';
-import { STORE_KEY } from '../../config.js';
-
-export const SYNC_KEY = `${STORE_KEY}:sync`; // { user, linked, ops } or { lastUser }: survives reloads and offline
 const PAGE = 1000; // the Data API returns at most 1,000 rows per request
 const CHUNK = 500;
 const FLUSH_DELAY = 500;
-const PULL_EVERY = 5 * 60 * 1000;
 const READ_TABLES = ['habits', 'months', 'habit_months', 'ticks', 'years'];
 
 const sameRows = (a, b) => JSON.stringify(Object.keys(a).sort().map((k) => [k, a[k].row])) === JSON.stringify(Object.keys(b).sort().map((k) => [k, b[k].row]));

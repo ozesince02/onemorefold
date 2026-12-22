@@ -337,7 +337,7 @@ Accepted · 24 Oct 2026
   makes it fail.
 
 ## D-021 The landing page tells oze's story, under everyday names
-Accepted · 24 Oct 2026
+Accepted · 24 Oct 2026 · the story moved to its own page, Our story, on 3 Dec 2026 (D-053)
 
 - **Context:** the landing page showed the owner's real habits and numbers as if they were the
   visitor's, and phrased them as "now" ("October is still being folded"). With the app open to
@@ -968,7 +968,7 @@ Accepted · 13 Nov 2026 · builds on D-046
 
 
 ## D-048 Flock as shelves of upright scrolls
-Accepted · 13 Nov 2026 · changes how D-044 lays out Flock
+Replaced by D-050 (17 Nov 2026) · Accepted · 13 Nov 2026 · changes how D-044 lays out Flock
 
 - **Context:** the owner wanted Flock to feel like a place rather than a page of cards: gangs and
   buddies as big rolled scrolls standing upright on wooden shelves, like the big scrolls carried in
@@ -993,6 +993,11 @@ Accepted · 13 Nov 2026 · changes how D-044 lays out Flock
   - **Wood:** the shelves and knobs use new tokens (`--wood`, `--wood-top`, `--wood-under`,
     `--wood-knob`), tuned for each paper and dimmer at night.
 - **Not changed:** what a gang or buddy shows inside its scroll, and the "Your card" panel.
+- **One height (13 Nov, from the owner):** a shelf and every scroll keep one height, open or rolled
+  (270px). An open scroll's contents sit in sections side by side (`.sheet-cols`): a gang's today,
+  stamps and settings; a buddy's figures, shared habits and sharing. The paper is as wide as its
+  sections up to the room the shelf has, and scrolls sideways past that. A tall section, such as
+  ten members' stamps, scrolls within its own column.
 - **Accessibility:** each roll is a button (`aria-expanded`, `aria-controls`), and a rolled sheet
   is `inert`. The pulled-out scroll is a real modal dialog, and with reduced motion nothing slides
   or unrolls.
@@ -1013,3 +1018,264 @@ Accepted · 13 Nov 2026
   - **The editor rows** lose their up and down buttons: reordering has its own place now.
 - **Scope:** the order is per month, like everything on the Habits page.
 
+## D-050 Flock as two lists, and a page for each gang and buddy
+Accepted · 17 Nov 2026 · replaces D-048
+
+- **Context:** the shelves of scrolls (D-048) looked good standing still but were hard to read and
+  use: everything about a gang or a buddy had to fit sideways inside one unrolled scroll. The owner
+  didn't like it and asked for two plain lists, with a page or a pop-up for each gang and buddy, a
+  buddy's page like the Month tab, and a fresh idea for a gang's.
+- **Decision:** Flock is two lists side by side, **Gangs** and **Buddies**, then "Your card".
+  - **A row** is a slip of paper with its colour down the left edge: a gang shows its crane folded
+    as far as today, its schedule and day ("day 7 of 30") and how today stands ("2 of 4 folded
+    today"); a buddy shows their seal, what they share ("Shares habits, day by day · Rising") and
+    their last 7 days. "Start a gang" and "Hand over your card" end the lists.
+  - **Pages, not pop-ups:** `#/flock/gang/<id>`, `#/flock/buddy/<id>` and `#/flock/gang/new`. The
+    back button works, a page has room, and nothing needs a modal's focus handling.
+  - **A buddy's page:** their four figures (last 7 days, last 30, longest run going, trend), then,
+    when they share their days (D-051), their month exactly as the Month tab draws it, read-only,
+    with months to step back through. Below, what you share with them, and removing them.
+  - **A gang's page: a sugoroku board.** The gang's whole run as a paper board game the gang walks
+    together, rows of seven squares joined by a dotted path (for a daily gang, a row is a week;
+    rest days are squares too). A square everyone folded has the gang's crane stamped on a coloured
+    square; some folded shows a dot per member (or "2/4" on small screens); nobody folded stays
+    plain paper. The piece stands on today and moves on a square a day whatever happened: nobody is
+    ever sent back. フリダシ marks the start, アガリ the finish. Beside it: today's gang crane with
+    who's still to fold, the members with their figures, and the gang's settings. The board counts
+    exactly what the gang cranes count (`boardOf()` and `gangCranes()` agree, checked by
+    `scripts/check-gangs.mjs`).
+  - **Considered for the gang page:** cranes flying in a V (only today reads well) and a row of
+    lanterns (lovely in Dark, quiet about the whole run). The board shows both today and the run.
+- **Removed:** the shelves, scrolls and pulled-out dialog (`src/ui/shelf.js`), the wood tokens,
+  and the stamp banner, which the board replaces.
+
+## D-051 Buddies may share their days
+Replaced by D-052 (2 Dec 2026) · Accepted · 17 Nov 2026 · changes D-029's "figures, not grids"
+
+- **Context:** D-029 kept buddies to totals and trends, never a day-by-day grid, so a buddy could
+  notice someone going quiet without seeing which days they missed. For the buddy page (D-050) the
+  owner asked for the Month tab's view of a buddy, with the buddy deciding what to share.
+- **Decision:** at "My habits", someone can also show the days they ticked the habits they picked.
+  - **A separate yes** (`buddies.days`), stored per buddy and **off until it's turned on**, for
+    everyone, including those who chose "My habits" before: nobody shows more than they agreed to.
+    "Day by day too", under the habits picked for that buddy, turns it on or off. Choosing a level
+    never turns it on, and leaving "My habits" turns it off (security review, 17 Nov 2026).
+  - **Only through `buddy_month()`:** the pair must exist both ways, the buddy must share at "My
+    habits" with the days on, and only the habits they picked come back, never a private one. It
+    returns each habit's setup that month (name, colour, goal, first day, schedule) and the days
+    ticked, for this month, the next (time zones) and the 11 before; nothing else from the tracker.
+  - **Read-only:** nobody can tick for anyone else.
+- **Not changed:** "Just buddies" and "How I'm doing" show what they did; buddies still never see
+  times, wishes or private habits.
+
+## D-052 A buddy's Month and Year
+Accepted · 2 Dec 2026 · replaces D-051, and the buddy page of D-050
+
+- **Context:** the buddy page (D-050) took a lot of work to read: figures, a grid of picked habits,
+  a separate yes for days, and four settings per buddy. The owner asked for something simpler: open
+  a buddy and see their Month and Year tabs, exactly as they see their own, with the buddy deciding
+  whether habit names show.
+- **Decision:** two levels per buddy, chosen by the person sharing:
+  - **Just buddies:** your tag, nothing about your habits.
+  - **My month and year:** your Month and Year tabs, read-only: every habit except private ones,
+    with its colour, goal, schedule and ticks. Never times or wishes. A **habit names** box decides
+    whether they see names or "Habit 1", "Habit 2". Off by default when choosing this level.
+  - **Private** stays the way to keep one habit out. The per-buddy habit picker is gone.
+- **Moving up (the owner's call):** everyone sharing before moves to "My month and year": "My
+  habits" with names, "How I'm doing" without. This shows more than some of them chose, including
+  day grids to people who shared only totals; the release notes say so plainly, and anyone can go
+  back to "Just buddies".
+- **How it's drawn:** the tracker's own Month and Year views take a source: your store, or a
+  buddy's year from `buddy_year()`. For a buddy they're read-only (cells are images), and leave out
+  what isn't theirs to show or yours to act on: the Today panel, the 3D crane (their cranes this
+  year stand in), times, the wish, the fold, backup and invite bars. Routes:
+  `#/flock/buddy/<id>/month/2026-11` and `#/flock/buddy/<id>/year/2026`.
+- **In the database:** `buddies.level` is `none` or `shared`, plus `names`; `habits` and `days` are
+  gone, and so are the habit names in `buddy_figures` (the Flock list keeps its totals).
+  `buddy_year()` returns one year at a time, only for a pair that exists both ways at `shared`,
+  never a private habit. With names hidden it returns neither names nor habit ids (ids are made
+  from names), only a number per habit for that year.
+- **Hidden numbers:** with names hidden, habits are numbered by when they were added, then where
+  they first sit in the list, then colour, so the numbers don't follow the names' alphabetical
+  order (security review, 2 Dec 2026).
+- **Tidying the database:** the same migration deletes used and expired cards (the privacy notice
+  keeps a card's hash only until then) and figures nobody can be shown; the reminder job clears
+  old cards on every run from now on. `npm run db:audit` prints a read-only query that compares the
+  live database with the migrations, so leftovers are found rather than guessed.
+
+## D-053 A home page for someone deciding; the story on its own page
+Accepted · 3 Dec 2026 · moves the story of D-021 to Our story
+
+- **Context:** the home page told the owner's story more than it showed the product. Someone who
+  had never heard of One More Fold read a life story (seven falls, a Google Sheet, the owner's
+  year) before learning what the tracker would do for them.
+- **Decision:** two pages.
+  - **Home (`index.html`, `src/landing.js`)** is for a potential user, in the second person. It
+    keeps the six-habit demo in the hero (the quickest way to see a day with it, and the first door
+    to the cranes story), then: the month on one sheet, reminders with the app closed, Flock
+    (buddies and gangs), the year and the wish, "Free, private, and yours", and how to start.
+  - **Our story (`our-story.html`, `src/our-story.js`, at `/our-story`)** takes everything that was
+    the owner's: "Seven falls, then a spreadsheet", the real numbers and spreadsheet scrap, the
+    pinned zine of oze's October, oze's year as mountains, oze's count of cranes and the closing
+    quote. D-016 and D-021 apply to it unchanged.
+- **Example screens are drawn, not screenshots:** the month grid, notifications, buddy card,
+  gang board and year are built in HTML from role tokens, so they follow Light, Warm and Dark. Their
+  data is made up for the page and labelled "An example month" and "An example year"; nothing on the
+  home page is a real person's (D-016). The notification wording copies the real reminder, summary
+  and recap code, and the page says closed-app reminders need an account (and, on an iPhone, the
+  Home Screen), so it promises only what the app does.
+- **Shared code:** `src/ui/site.js` holds what both pages need: the header mark, footer links,
+  the account paper and sign-in after load, nudges while open, section entrances, and the folded
+  note that opens the cranes scroll (D-023), which now has a door on each page. `landing.css`
+  holds the shared shell and the home sections; `our-story.css` the story's.
+- **Dropped from the home page:** the "Perfect days get confetti" and "Your day, in order" cards
+  (the demo already throws confetti and shows the day in order).
+
+## D-054 A plainer home page: no rays, flat fragments, one type scale, the noren at the way out
+Accepted · 12 Dec 2026 · changes part of D-040
+
+- **Context:** a design review of the site against common "generated page" tells (private notes)
+  found that, under the paper, the home page was falling back on stock devices: every card tilted
+  with a shadow and lifting on hover, about twenty font sizes, a "New" notice sitting right above
+  the headline, and only three real pictures. Separately, rays behind a red disc read as the Rising
+  Sun flag, which is politically charged in Korea and China.
+- **Decision:**
+  - **No rays.** The hero's sun is a flat red disc on the sky, as on `og.png` (which never had
+    rays). The speed lines are gone from `index.html`, `src/landing.js` and `landing.css`.
+  - **Tilt and shadow only for what's taped or pinned on:** the sky, the six-habit sheet, the month
+    note and the woodblock prints. Drawn app pieces (notifications, the buddy card, the gang board,
+    the wish card, the promises list, the "next" slip) lie flat, with no hover lift; the
+    notifications keep their shadow because real ones float.
+  - **One type scale** on the home page: 14, 16, 18, `--step-1` (card headings and the lede),
+    `--step-2` (section headings and figures) and `--size-display` (the hero and the closing line),
+    plus the footer wordmark.
+  - *(Changed by D-058: back under the header, for news only.)* **The noren hangs at the way out,** between the last section and the footer, instead of under
+    the header. Everything else in D-040 stands. On phones its strips stack, a line each, instead
+    of joining with dots.
+  - **A fourth picture:** the crane strings at Azumamaro-jinja beside "Fold alongside people you
+    know", cranes folded by many hands.
+
+## D-055 Fold your year: eight creases, three voices, ideas in our own words
+Proposed · 15 Dec 2026 · builds on D-017 · plan in [fold-your-year.md](fold-your-year.md)
+
+- **Context:** Pulkit wanted a year-end recap in the spirit of Spotify Wrapped, without a video,
+  with simple paper motion, and with the words of the books and quotes that keep him going (*The
+  Secret*, *Make Your Bed*, *Can't Hurt Me*, *Ikigai*, his own collection), so that people end the
+  year seeing that they showed up.
+- **Decision (proposed):**
+  - **Eight cards, opened crease by crease:** the crane unfolds into the first card and folds
+    back up with the wish at the end. Eight, for fall seven times, rise eight. Tapped, never
+    autoplayed; every card reads without its animation.
+  - **Falls and rises are the heart of it.** A fall is a run that broke (several misses in a row
+    are one fall, dated at the first; a habit never started has none); a rise is the next tick of
+    that habit afterwards, within the year. The full definitions are in the plan. Counting both says what the app has always said: a miss is a fall to
+    get up from.
+  - **Three voices** picked by the year's % of due days: strong (80% or more) appreciates, steady
+    (40 to 79%) tells the fall and the rise, quiet (under 40%) welcomes back. The voice changes
+    words, never figures, and never scolds.
+  - **Books give ideas in our own words,** credited "After ..."; exact quotations only after
+    checking permission. Three books: *Make Your Bed*, *Can't Hurt Me* and *The Secret*, which
+    closes the year on the wish (16 Dec 2026).
+  - **A story, honestly told.** Each card says something about the person, with the figure as its
+    evidence. Comparisons with other people come only from published research, cited on the card,
+    never from an invented figure. Quotes from others are short, credited honestly ("credited to" when the
+    attribution is doubtful), and never about battle, enemies or death.
+  - **Worked out in the browser** from the data already there; nothing new is sent or stored. The
+    share image leaves out habit names unless switched on, and never shows the wish.
+  - **Videos are linked, not embedded,** so the CSP gains no new origin.
+  - **Trademarks stay out of headings:** "Stay hard" is never used; "Thoughts become things" (a
+    registered trademark) only paraphrased; "The Secret" only as a book title in a credit.
+
+
+## D-056 Fold your year opens over the tracker: a tab for three weeks, then the Year page
+Accepted · 16 Dec 2026 · builds on D-055
+
+- **Context:** the recap needed a way in. Pulkit wanted it to feel new and worth a click while the
+  year turns, without a new page, and to stay findable afterwards for every past year.
+- **Decision:**
+  - **An overlay, not a page:** the cards open in a `<dialog>` over whatever you were looking at,
+    and closing it leaves you there. Its code and styles load the first time someone opens it.
+  - **A seasonal tab** next to Flock from 15 December to 7 January, both counted
+    (`RECAP_OPENS`, `RECAP_CLOSES` in config.js): December shows this year, the first week of
+    January last year. It shows only for a year with at least one fold. It is a button, not a
+    route: a sheet chip with a small shu square folded on the diagonal that opens out for a moment
+    every seven seconds (still with reduced motion). On a phone only the square is kept.
+  - **The Year page is its home** once the year is over, and from 15 December for the year still
+    running: a "Your 2026, folded" sheet above the wish slip, on your own Year pages only (not a
+    buddy's).
+  - **The last card leads to folding the year** (D-017) while that is still to do, otherwise it
+    says Done.
+- **Why not a route (`#/recap/2026`):** a route would make the recap a place to land on and
+  bookmark, and it would need its own empty and error states; an overlay over the page you were
+  on keeps it a moment, not a destination. Shared links can come with the share card.
+
+## D-057 Recap cards download as story-sized images, drawn by the browser
+Accepted · 17 Dec 2026 · builds on D-055, D-056
+
+- **Context:** Pulkit wanted people to be able to download the recap's cards, from a button next
+  to the close button, in high quality.
+- **Decision:**
+  - **The card on screen, as a 1080 x 1920 PNG** (a phone story), in the paper the person uses,
+    with no buttons and the wordmark and "Fold your 2026" at the foot. A card with more to say
+    than fits is drawn a little smaller on the same paper, so every image is exactly that size.
+    Named `fold-your-2026-card-3-of-8.png`.
+  - **Drawn by the browser from the card itself** (`src/ui/card-image.js`): the card is copied
+    into an SVG `<foreignObject>` with our own stylesheets and the font slices its text needs
+    (fetched from this site and embedded as data URLs), loaded as an image and painted onto a
+    canvas at 2.7 device pixels per CSS pixel. No library, no new origin, no CSP change
+    (`img-src data: blob:` already allowed it).
+  - **It is a copy of what you see,** habit names and wish included: it is made on the device and
+    saved there, nothing is uploaded. The separate share card still to come keeps its own rule
+    (no habit names, no wish) because it is made to be posted.
+- **Why not a library** (html-to-image, modern-screenshot): one more dependency in the supply
+  chain for about 120 lines we can read, and they do the same thing underneath.
+- **Not yet tried on Safari** (iPhone, Mac), which handles `foreignObject` images its own way.
+  Tried in Chromium-based Edge in all three papers, also under the production CSP. If drawing
+  fails, the card says "Couldn't make the image. Try again."
+
+## D-058 The noren goes back under the header, for news only
+Accepted · 17 Dec 2026 · changes part of D-040, D-043 and D-054
+
+- **Context:** D-054 moved the noren to the foot of the home page, because a "New" notice right
+  above the headline read like a template. Pulkit found it there, took it for a bug, and asked what
+  use news is at the bottom of the page. Few people scroll that far, and its sway was over before
+  they arrived. The real trouble was what it said: "New: Flock" had no end date and was over a month
+  old, and "Free, for everyone" repeated the line under the hero's buttons. It was always up, so it
+  was decoration.
+- **Decision:**
+  - **Back under the header,** where news gets seen and the sway plays as the page opens.
+  - **Every notice needs a last day** (`until`, by the reader's own clock). One without it never
+    hangs, and `check-bulletin.mjs` fails on it. With no news there is no noren and the page opens
+    on its headline.
+  - **Slimmer:** the link has a strip of its own and the close button sits beside the cloth, so
+    it's one row instead of two. The hero gives up the same height while it hangs.
+  - **First notice:** Fold your year, until its tab closes on 7 January (D-056). It links to the
+    patch notes rather than the tracker, since someone new has no year to open yet.
+- **Not changed:** notices still take turns when there are several, and closing lasts one visit.
+
+## D-059 Charts you can touch: a lifted month, a hill that rolls back
+Accepted · 17 Dec 2026 · first two of the charts in [vision.md](vision.md)
+
+- **Context:** the charts were pictures. Pulkit wanted them to answer when you reach for them,
+  starting with the mountains (Year page and Fold the year) and the Daily score.
+- **Decision:**
+  - **A month is its twelfth of the width,** not the shape under the pointer, so a tall month
+    doesn't take its neighbour's hover. Each is a see-through button over the mountain and its
+    figures, which also gives the keyboard and screen readers the month's name and numbers.
+  - **The lifted mountain is drawn again in a layer of its own,** counted in real pixels. The range's
+    SVG is stretched to fit, which would stretch a stroke, and its months overlap, so a mountain
+    lifted in place would have its edge hidden by the next one.
+  - **The hill is uncovered, never redrawn.** Dragging today's dot clips what's past it, so the torn
+    edge stays as it was. The rolled-up part is a strip that thickens with how much it holds.
+  - **Only the month still running has a dot.** A finished month still answers to pointing.
+  - **The day's label stands at the foot of its line,** because up on the ridge it hid the days
+    beside the one it named.
+  - **A range input, see-through, sits behind the Daily score** for the keyboard and screen readers:
+    it marks days. Rolling the hill back is mouse and touch only, as it shows nothing the marks don't.
+  - **A redraw waits while the dot is in hand** (a tick, a sync from another device), the way it
+    already waits for a time field.
+- **Reduced motion:** the stroke and the label simply appear, nothing lifts, and the hill is back at
+  once when you let go.
+- **A buddy's Month and Year** (D-052) get this too, from the same views, read-only as before.
+- **Still open:** what the other charts do (weeks, habit bars, rings, the recap's calendar, the
+  home page and Our story).
