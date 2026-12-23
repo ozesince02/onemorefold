@@ -189,7 +189,7 @@ Accepted · 24 Oct 2026 · refines D-008's "Cloudflare Pages"
   `html_handling: auto-trailing-slash` serves the tracker at `/app` (old `/app.html` links redirect,
   keeping their query string).
 - **Pinned tooling:** Wrangler is a dev dependency at an exact version at least two weeks old
-  (4.149.0), so Cloudflare installs that rather than whatever is newest, and `npm audit` covers it.
+  (4.172.1 since 23 Dec 2026), so Cloudflare installs that rather than whatever is newest, and `npm audit` covers it.
 - **Note:** the Worker name in `wrangler.jsonc` must match the Worker's name in the dashboard.
 
 ## D-015 The product stays Eightfold; onemorefold.com is the domain

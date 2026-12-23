@@ -397,6 +397,16 @@ Sharing with a buddy is now "Just buddies" or "My month and year", with a habit 
   job), and so are figures nobody can be shown. `npm run db:audit` compares the live database
   with the migrations, read-only.
 
+### 23 December 2026 — Wrangler 4.172.1, overrides gone (branch `chore/upgrade-wrangler`)
+
+Wrangler 4.149.0 → 4.172.1, the newest release at least two weeks old (rule 6). It brings undici
+7.30.2 and ws 8.23.1 itself, so both `overrides` (24 October and 2 December) are removed.
+- **More packages:** 48 new ones in the lockfile (144 → 191), because Wrangler now uses Cloudflare's
+  own SDK. All are development and deploy tooling that never reaches the site's visitors; none adds
+  an install script. `@types/node` is 13 days old (type definitions only, no code that runs).
+- **Test:** `npm audit` 0, `npm audit signatures` (all 191 verified), `npm run check`, build,
+  `wrangler deploy --dry-run`, and the site under `wrangler dev` with its production headers.
+
 ### Accepted risks (owner's decision, 24 Oct 2026, D-016)
 
 - The repository is public and holds the owner's January–October 2026 habit log (names, times,

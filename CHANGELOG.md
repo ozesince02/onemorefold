@@ -3,6 +3,11 @@
 What changed, for people using the app. Why it changed lives in [docs/decisions.md](docs/decisions.md).
 Dates are when the work landed.
 
+## Unreleased
+
+### Changed
+- Development tooling: a newer Wrangler, without the two pinned packages it used to need.
+
 ## 0.24.0 — 21 December 2026
 
 ### Added
