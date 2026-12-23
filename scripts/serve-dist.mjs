@@ -27,6 +27,9 @@ createServer(async (req, res) => {
   let path;
   try { path = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
   if (path.endsWith('/')) path += 'index.html';
+  // Clean addresses, as Cloudflare serves them (wrangler.jsonc html_handling): /our-story is
+  // our-story.html, /app is app.html. The links on the built site use these.
+  else if (!extname(path)) path += '.html';
   const file = normalize(join(root, path));
   // Only files inside dist/ (the trailing separator keeps a sibling like "dist-x" out).
   if (!file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
