@@ -342,7 +342,7 @@ export const PATCHES = [
 // "Next on the folding table" card on the landing page (index.html).
 export const NEXT = [
   "Your gangs in the daily summary, and a ping when the gang's crane is done",
-  "Tick styles: a target, a seal or a daruma's eye instead of a box",
+  'Tick styles: a target or a seal instead of a box',
   'Android and iOS apps',
 ];
 

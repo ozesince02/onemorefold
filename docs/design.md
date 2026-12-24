@@ -202,8 +202,15 @@ Shadows are allowed **only** on paper lying on paper. Buttons and controls are f
 - **Toasts:** sumi slip, bottom centre, 2.4s.
 - **Fold slip** (`.backup-bar.fold-bar`): the backup slip's shape in sakura, above it on the
   current month, from 1 December to 31 January until the year is folded. One sumi button.
-- **Year slip** (`.year-slip`): a white panel under the year's title with its wish, cranes out of
-  1,000 and whether it's folded; a button to fold or look back once the year can be folded.
+- **Courtyard** (`.courtyard`, `src/ui/courtyard.js`, D-060): the year's deepmala, 3:4. One drawing in
+  three sets of papers (`.cy-night`, `.cy-dim`, `.cy-lit` in courtyard.css), the lit ones cut to a
+  hand-cut circle that widens with every lamp. Flat paper: no gradients or glows. No wide ledges on
+  the tower, which turn it into a pagoda. People, animals and buildings, never gods.
+  - **Small** (108px, 96px on phones) under Today's crane, beside the count; it links to the year.
+  - **Large** in the wish panel (`.year-wish`) on the Year page: the courtyard, the wish in the display
+    face (in the text face when it's long), cranes and lamps, and a button to fold or look back once the
+    year can be folded. It stands beside the mountains and the four figures; under 1180px it goes on
+    top with its words at the side, and on phones they go underneath.
 - **Fold page** (`#/fold/2026`): a look-back panel (the wish line in the display face, mini
   mountains, five figures) beside a form (habits for January as colour-chip checkboxes, next year's
   wish, one red button). Ends of the month arrows are disabled buttons, not hidden.

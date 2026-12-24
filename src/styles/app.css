@@ -113,8 +113,6 @@
 .crane-count small { font-family: var(--text); font-size: 16px; font-weight: 700; color: var(--ink-2); margin-left: 6px; }
 .wish-line { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
 .wish-line button { margin-left: 2px; min-height: 32px; border: 0; background: none; padding: 0; color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.wish-meter { height: 12px; background: var(--bg-2); margin-top: 12px; position: relative; }
-.wish-meter span { position: absolute; inset: 0 auto 0 0; background: var(--yamabuki); }
 
 /* Month numbers */
 .figures { display: grid; gap: 18px; }
@@ -372,9 +370,6 @@ td.is-today .cell:not([aria-pressed="true"]):not(.is-on) { outline: 2px solid va
 .backup-bar .seg-link { color: var(--ink); }
 /* Years (D-017): the fold slip in December and January, the year's wish, the look back */
 .fold-bar .backup-bar-sheet { background: var(--sakura); }
-.year-slip { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin: 0 0 24px; }
-.year-slip p { font-weight: 700; max-width: 72ch; }
-.year-slip span { font-weight: 500; color: var(--ink-2); }
 .fold-wish { font-family: var(--display); font-size: var(--step-1); line-height: 1.25; max-width: 36ch; margin: 6px 0 18px; }
 .fold-range { height: 140px; }
 .fold-range svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }

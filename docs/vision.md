@@ -128,9 +128,10 @@ look back; the data is ready for this (habit ids stay the same across years).
   eight cards that open crease by crease, three voices (strong, steady, quiet) and a quote bank.
   Comparisons between years stay an idea here.
 
-### A daruma for the wish (15 Dec 2026)
-On 1 January, paint one eye on a paper daruma as you write the year's wish; paint the second when
-crane 1,000 is folded. It could close the recap ("Fold 2027") and fits the daruma tick style.
+### A lamp tower for the wish (24 Dec 2026) — built 24 Dec 2026, D-060
+A deepmala lights up as the cranes add up, and its light shows the courtyard. It took the place of a
+daruma with painted eyes: new ideas needn't come from Japan, and Indian history and mythology have
+plenty. Still open: the courtyard on the recap's last card, and next year's on "Fold the year".
 
 ### A star from the jar (15 Dec 2026)
 The recap's jar of perfect days stays with you. On a hard day next year, the tracker offers one:
@@ -169,8 +170,8 @@ in the account chit next to Paper.
   in and lands, and the target fills with the habit's colour.
 - **Hanko:** an empty day is a faint dotted circle; a tick stamps a seal in the habit's colour,
   tilted a little differently each time, like a real stamp. It pairs with the hanko of Flock (D-044).
-- **Daruma:** each empty day is a daruma's blank eye; a tick paints it in. The daruma is the doll of
-  "fall seven times, rise eight", so this one carries the whole idea of One More Fold.
+- **Kolam (an idea, 24 Dec 2026):** each empty day is a dot; a tick draws the chalk loop around it, so a
+  good week joins up into a pattern. It stands in for the daruma's eye, which was dropped.
 - **Fold:** a flat square of washi; a tick folds its corner over (or into a tiny crane), the most
   literal "every tick is a fold".
 
