@@ -8,6 +8,11 @@ Dates are when the work landed.
 ### Changed
 - Development tooling: a newer Wrangler, without the two pinned packages it used to need.
 
+### Fixed
+- **The top bar fits small tablets again.** With the Fold your year tab showing, the tracker was wider
+  than the screen and slid sideways, with the account button off the edge. On small tablets the crane
+  now stands alone, without the name, as it does on phones.
+
 ## 0.24.0 — 21 December 2026
 
 ### Added

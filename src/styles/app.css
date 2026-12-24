@@ -8,7 +8,7 @@
   max-width: var(--max); margin: 0 auto; padding: 14px var(--gutter);
 }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 22px; text-decoration: none; }
-.wordmark .crane-mark { width: 38px; height: auto; }
+.wordmark .crane-mark { width: 38px; max-width: none; flex: none; height: auto; }
 .views { display: flex; gap: 4px; justify-self: center; background: var(--bg-2); padding: 4px; border-radius: 999px; }
 .views a { padding: 8px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; transition: background-color .2s; }
 .views a:hover { background: var(--bg-3); }
@@ -431,7 +431,7 @@ td.is-today .cell:not([aria-pressed="true"]):not(.is-on) { outline: 2px solid va
 }
 /* Tablets: four things share one row, so the account keeps just its paper (its name stays in
    aria-label) and the gaps tighten, rather than the crane count wrapping or the row overflowing. */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .topbar { gap: 16px; }
   .topbar .acct-label { display: none; }
   .views a { padding: 8px 14px; }
@@ -483,8 +483,9 @@ td.is-today .cell:not([aria-pressed="true"]):not(.is-on) { outline: 2px solid va
 
 /* Phones: the crane mark alone, the name kept for screen readers, so the bar never scrolls
    sideways (D-038). With a three- or four-figure crane count the name, the count and the account
-   need about 475px, more than any phone has. */
-@media (max-width: 479px) {
+   need about 475px, more than any phone has. Small tablets do the same: with the recap tab showing
+   and a four-figure count, the one row needs about 925px with the name in it. */
+@media (max-width: 479px), (min-width: 761px) and (max-width: 960px) {
   .wordmark-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
