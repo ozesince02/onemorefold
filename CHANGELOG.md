@@ -5,7 +5,16 @@ Dates are when the work landed.
 
 ## Unreleased
 
+### Added
+- **A courtyard for your wish.** Every year now has a deepmala, the lamp tower that stands in the
+  courtyards of temples in Maharashtra and Goa. Writing the year's wish lights the lamp at its foot,
+  and every twentieth crane lights one more. The more lamps are lit, the more of the courtyard you can
+  see. There is a small one under Today's crane and a big one on the Year page, and past years keep
+  theirs.
+
 ### Changed
+- On the Year page the wish stands beside the mountains, with the year's four figures under them.
+- The yellow bar under Today's crane made room for the courtyard.
 - Development tooling: a newer Wrangler, without the two pinned packages it used to need.
 
 ## 0.24.0 — 21 December 2026

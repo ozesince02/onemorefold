@@ -1279,3 +1279,29 @@ Accepted · 17 Dec 2026 · first two of the charts in [vision.md](vision.md)
 - **A buddy's Month and Year** (D-052) get this too, from the same views, read-only as before.
 - **Still open:** what the other charts do (weeks, habit bars, rings, the recap's calendar, the
   home page and Our story).
+
+## D-060 The wish gets a deepmala: lamps that show what was there in the dark
+Accepted · 24 Dec 2026 · replaces the daruma idea in [vision.md](vision.md)
+
+- **Context:** the wish was one line of text and a yellow bar. The plan was a daruma, one eye painted
+  with the wish and the other at crane 1,000. Pulkit turned it down: not everything here has to come
+  from Japan, and Indian history and mythology have as much to draw on. A deepmala (also deepstambha,
+  or dipvriksha, "lamp tree") is the lamp tower in a temple courtyard. Of five designs, Pulkit chose
+  the circle of light.
+- **Decision:**
+  - **The wish lights the lamp at the foot; every 20 cranes light one more,** 50 in all, the last on
+    crane 1,000. At a thousand cranes a year that's about a lamp a week.
+  - **The light shows the courtyard.** It starts as a pool around the foot, so January isn't a black
+    picture, and takes the last corners only with the last lamp. A year that ends at 600 still looks
+    like something: a lit courtyard with some night around it.
+  - **Lamps come from the cranes alone.** A missed day never puts one out. Changing the wish leaves
+    the foot lamp lit; clearing it puts that one out. Nothing new is stored.
+  - **One drawing, three sets of papers** (night, the dim edge, lamplight), the last two cut to a
+    circle. Flat paper only: no gradients or glows.
+  - **The tower is the Kolhapur kind,** a stone pillar with curled arms. Drafts with wide ledges read
+    as pagodas, so there are none.
+  - **People, animals and buildings, never gods.** They aren't ours to put on a progress picture.
+- **Where:** small under Today's crane, in place of the bar, and large on the Year page beside the
+  mountains. The wish stays private: neither appears on a buddy's page (D-052).
+- **Movement:** a year's light grows from the foot the first time you open it, and a new lamp lights
+  when its crane is folded. With reduced motion it is simply there.

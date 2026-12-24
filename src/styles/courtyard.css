@@ -1,0 +1,86 @@
+/* The deepmala's courtyard (D-060, src/ui/courtyard.js). One drawing in three sets of papers: night,
+   the dim edge of the light, and lamplight. All mixed from the theme's own papers. */
+.courtyard { display: block; width: 100%; height: auto; }
+.cy-night {
+  --cy-sky: color-mix(in srgb, var(--ai) 52%, var(--paper-ink)); --cy-moon: color-mix(in srgb, var(--ai) 76%, var(--paper-ink));
+  --cy-far: color-mix(in srgb, var(--ai) 44%, var(--paper-ink)); --cy-temple: color-mix(in srgb, var(--ai) 36%, var(--paper-ink));
+  --cy-shrine: color-mix(in srgb, var(--ai) 39%, var(--paper-ink)); --cy-wall: color-mix(in srgb, var(--ai) 38%, var(--paper-ink));
+  --cy-roof: color-mix(in srgb, var(--ai) 30%, var(--paper-ink)); --cy-trim: color-mix(in srgb, var(--ai) 30%, var(--paper-ink));
+  --cy-door: color-mix(in srgb, var(--ai) 22%, var(--paper-ink)); --cy-flag: color-mix(in srgb, var(--ai) 26%, var(--paper-ink));
+  --cy-leaf: color-mix(in srgb, var(--ai) 31%, var(--paper-ink)); --cy-leaf2: color-mix(in srgb, var(--ai) 26%, var(--paper-ink)); --cy-trunk: color-mix(in srgb, var(--ai) 20%, var(--paper-ink));
+  --cy-parrot: var(--cy-trunk); --cy-floor: color-mix(in srgb, var(--ai) 28%, var(--paper-ink)); --cy-tile: color-mix(in srgb, var(--ai) 23%, var(--paper-ink)); --cy-step: color-mix(in srgb, var(--ai) 33%, var(--paper-ink));
+  --cy-chalk: color-mix(in srgb, var(--ai) 38%, var(--paper-ink)); --cy-chalk2: var(--cy-chalk); --cy-kite: color-mix(in srgb, var(--ai) 38%, var(--paper-ink)); --cy-kite2: color-mix(in srgb, var(--ai) 32%, var(--paper-ink));
+  --cy-white: color-mix(in srgb, var(--ai) 42%, var(--paper-ink)); --cy-skin: color-mix(in srgb, var(--ai) 14%, var(--paper-ink)); --cy-hair: var(--cy-skin);
+  --cy-red: color-mix(in srgb, var(--ai) 18%, var(--paper-ink)); --cy-gold: var(--cy-red); --cy-green: var(--cy-red); --cy-pink: var(--cy-red); --cy-blue: var(--cy-red);
+}
+.cy-dim {
+  --cy-sky: color-mix(in srgb, var(--ai) 88%, var(--sora)); --cy-moon: color-mix(in srgb, var(--paper-back) 60%, var(--ai));
+  --cy-far: color-mix(in srgb, var(--ai) 78%, var(--matcha)); --cy-temple: color-mix(in srgb, var(--shu) 45%, var(--ai));
+  --cy-shrine: color-mix(in srgb, var(--sora) 38%, var(--ai)); --cy-wall: color-mix(in srgb, var(--sora) 45%, var(--ai));
+  --cy-roof: color-mix(in srgb, var(--shu) 36%, var(--ai)); --cy-trim: color-mix(in srgb, var(--yamabuki) 42%, var(--ai));
+  --cy-door: color-mix(in srgb, var(--ai) 50%, var(--paper-ink)); --cy-flag: color-mix(in srgb, var(--shu) 60%, var(--ai));
+  --cy-leaf: color-mix(in srgb, var(--matcha) 46%, var(--ai)); --cy-leaf2: color-mix(in srgb, var(--matcha) 30%, var(--ai)); --cy-trunk: color-mix(in srgb, var(--ai) 45%, var(--paper-ink));
+  --cy-parrot: color-mix(in srgb, var(--matcha) 60%, var(--ai)); --cy-floor: color-mix(in srgb, var(--kraft) 36%, var(--ai)); --cy-tile: color-mix(in srgb, var(--kraft) 24%, var(--ai)); --cy-step: color-mix(in srgb, var(--kraft) 50%, var(--ai));
+  --cy-chalk: color-mix(in srgb, var(--paper-back) 50%, var(--ai)); --cy-chalk2: color-mix(in srgb, var(--sakura) 45%, var(--ai)); --cy-kite: color-mix(in srgb, var(--shu) 45%, var(--ai)); --cy-kite2: color-mix(in srgb, var(--paper-back) 45%, var(--ai));
+  --cy-white: color-mix(in srgb, var(--paper-back) 52%, var(--ai)); --cy-skin: color-mix(in srgb, var(--ai) 45%, var(--paper-ink)); --cy-hair: color-mix(in srgb, var(--ai) 25%, var(--paper-ink));
+  --cy-red: color-mix(in srgb, var(--shu) 48%, var(--ai)); --cy-gold: color-mix(in srgb, var(--yamabuki) 48%, var(--ai)); --cy-green: color-mix(in srgb, var(--matcha) 48%, var(--ai)); --cy-pink: color-mix(in srgb, var(--sakura) 48%, var(--ai)); --cy-blue: color-mix(in srgb, var(--ai) 70%, var(--paper-ink));
+}
+.cy-lit {
+  --cy-sky: color-mix(in srgb, var(--yamabuki) 48%, var(--paper-back)); --cy-moon: var(--paper-back);
+  --cy-far: color-mix(in srgb, var(--matcha) 52%, var(--yamabuki)); --cy-temple: var(--shu);
+  --cy-shrine: var(--sora); --cy-wall: var(--sora);
+  --cy-roof: color-mix(in srgb, var(--shu) 78%, var(--paper-ink)); --cy-trim: var(--yamabuki);
+  --cy-door: var(--ai); --cy-flag: var(--shu);
+  --cy-leaf: var(--matcha); --cy-leaf2: color-mix(in srgb, var(--matcha) 76%, var(--paper-ink)); --cy-trunk: color-mix(in srgb, var(--kraft) 50%, var(--paper-ink));
+  --cy-parrot: color-mix(in srgb, var(--matcha) 55%, var(--paper-back)); --cy-floor: color-mix(in srgb, var(--kraft) 86%, var(--yamabuki)); --cy-tile: color-mix(in srgb, var(--kraft) 82%, var(--paper-ink)); --cy-step: color-mix(in srgb, var(--kraft) 50%, var(--paper-back));
+  --cy-chalk: var(--paper-back); --cy-chalk2: var(--shu); --cy-kite: var(--shu); --cy-kite2: var(--paper-back);
+  --cy-white: var(--paper-back); --cy-skin: color-mix(in srgb, var(--kraft) 52%, var(--paper-ink)); --cy-hair: var(--paper-ink);
+  --cy-red: var(--shu); --cy-gold: var(--yamabuki); --cy-green: var(--matcha); --cy-pink: var(--sakura); --cy-blue: var(--ai);
+}
+.cy-tower {
+  --cy-stone: color-mix(in srgb, var(--paper-ink) 86%, var(--ai)); --cy-stone2: color-mix(in srgb, var(--paper-ink) 72%, var(--kraft)); --cy-stone3: color-mix(in srgb, var(--paper-ink) 58%, var(--kraft));
+  --cy-lip: color-mix(in srgb, var(--paper-ink) 44%, var(--kraft)); --cy-joint: color-mix(in srgb, var(--paper-ink) 86%, var(--kraft));
+  --cy-halo: color-mix(in srgb, var(--yamabuki) 60%, var(--paper-back)); --cy-flame: var(--shu); --cy-heart: var(--yamabuki);
+  --cy-fold1: var(--paper-back); --cy-fold2: color-mix(in srgb, var(--paper-back) 82%, var(--paper-ink)); --cy-fold3: color-mix(in srgb, var(--paper-back) 66%, var(--paper-ink));
+}
+.cy-top { --cy-halo: var(--yamabuki); --cy-heart: var(--paper-back); }
+.cy-lamp { transform: scale(0); transition: transform .45s var(--ease-paper); }
+.cy-lamp.is-lit { transform: none; }
+.cy-crane { opacity: 0; transform: translate(-26px, 22px); transition: transform 1.1s var(--ease-out), opacity .3s; }
+.cy-crane.is-lit { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .cy-lamp, .cy-crane { transition: none; } }
+
+/* Under Today's crane: a small one in place of a progress bar, opening the year. */
+.crane-year { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 16px; align-items: end; }
+.crane-year-pic { display: block; }
+.crane-year-pic:hover { transform: translateY(-2px); }
+.crane-year .wish-line { margin-top: 10px; }
+
+/* On the Year page: the wish and its courtyard, beside the mountains. */
+.year-wish { display: flex; flex-direction: column; gap: 16px; }
+.year-wish .panel-head { margin-bottom: 0; }
+.year-wish-words { display: grid; gap: 6px; align-content: start; }
+.year-wish-words .wish { font-family: var(--display); font-size: 21px; line-height: 1.25; overflow-wrap: anywhere; }
+.year-wish-words .wish.is-long { font-family: var(--text); font-weight: 700; font-size: 17px; line-height: 1.45; }
+.year-wish-words p { color: var(--ink-2); font-size: 15px; }
+.year-wish-words .wish { color: var(--ink); }
+.year-wish-words .btn, .year-wish-words .seg-link { justify-self: start; margin-top: 8px; }
+/* The mountains and the year's four figures stand beside it. */
+.year-wish.span-4 { grid-row: span 2; }
+.year-wish + .panel, .year-wish + .panel .peaks { display: flex; flex-direction: column; }
+.year-wish + .panel .peaks, .year-wish + .panel .year-range { flex: 1 0 auto; }
+.span-2 { grid-column: span 2; }
+.panel.span-2 { padding-inline: 20px; }
+@media (max-width: 1180px) {
+  .span-2 { grid-column: span 6; }
+  .year-wish.span-4 { grid-column: 1 / -1; grid-row: auto; display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); gap: 14px 28px; align-items: end; }
+  .year-wish .panel-head { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .span-2 { grid-column: 1 / -1; }
+  .year-wish.span-4 { display: flex; align-items: stretch; }
+}
+@media (max-width: 440px) {
+  .crane-year { grid-template-columns: 96px minmax(0, 1fr); }
+  .crane-year .crane-count small { display: block; margin: 6px 0 0; }
+}

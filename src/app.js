@@ -7,6 +7,8 @@ import { craneMark, sfxPop, confetti } from './ui/paper.js';
 import { mountains, ring } from './ui/charts.js';
 import { peakColumns, touchHill, wireCharts, chartBusy } from './ui/chart-touch.js';
 import { daysLeftInYear, longestRun } from './ui/insights.js';
+import { courtyard, lightUp } from './ui/courtyard.js';
+import { lampWords, nextLampAt } from './lib/lamps.js';
 import { clampKey, yearBounds, firstMonthKey, lastMonthKey, wishOf, foldedAt, yearToFold, closingHabits } from './lib/years.js';
 import { recapYear } from './lib/recap.js';
 import { esc } from './lib/sanitize.js';
@@ -135,6 +137,8 @@ function render() {
   else view.innerHTML = monthView(r.key);
 
   placeCrane();
+  // The deepmala (D-060): whatever the last tick lit, lights now. A year opened for the first time grows.
+  lightUp(view, { year: r.name === 'year' ? r.year : now.y, intro: r.name === 'year', reduced });
   const grid = $('.grid-scroll', view);
   if (grid) grid.scrollLeft = gridScroll;
   if (focusKey) $(`[data-focus="${CSS.escape(focusKey)}"]`)?.focus({ preventScroll: true });
@@ -347,16 +351,21 @@ function cranePanel(s, year) {
   const progress = day && day.goal ? day.done / day.goal : 0;
   const remaining = Math.max(0, CRANE_GOAL - year.cranes);
   const perDay = Math.ceil(remaining / daysLeftInYear(now));
+  const nextLamp = nextLampAt(year.cranes);
   const wish = wishOf(state, now.y)
     ? `Wish: “${esc(wishOf(state, now.y))}”`
     : `<a href="#/habits/${monthKey(now.y, now.m)}#wish">Write the wish for crane ${CRANE_GOAL_TEXT}</a>`;
   return `<section class="panel crane-panel span-4" aria-labelledby="crane-h">
     <div class="panel-head"><h2 id="crane-h">Today's crane</h2><p>${day ? `${day.done} of ${day.goal} folds` : ''}</p></div>
     <div class="crane-slot" data-progress="${progress.toFixed(4)}"></div>
-    <p class="crane-count">${year.cranes}<small>of ${CRANE_GOAL_TEXT} cranes</small></p>
-    <div class="wish-meter" aria-hidden="true"><span style="width:${Math.min(100, (year.cranes / CRANE_GOAL) * 100)}%"></span></div>
-    <p class="wish-line">${remaining ? `${remaining} to go: about ${perDay} a day until 31 December. ` : `${CRANE_GOAL_TEXT} cranes. `}${wish}
-      <span aria-hidden="true">·</span> <button type="button" aria-haspopup="dialog" data-crane-story>Why ${CRANE_GOAL_TEXT}?</button></p>
+    <div class="crane-year">
+      <a class="crane-year-pic" href="#/year/${now.y}" data-focus="courtyard" title="See the courtyard of ${now.y}">${courtyard({ cranes: year.cranes, wished: Boolean(wishOf(state, now.y)), id: 'cy-month' })}</a>
+      <div>
+        <p class="crane-count">${year.cranes}<small>of ${CRANE_GOAL_TEXT} cranes</small></p>
+        <p class="wish-line">${remaining ? `${remaining} to go: about ${perDay} a day until 31 December. ` : `${CRANE_GOAL_TEXT} cranes, and every lamp is lit. `}${nextLamp ? `The next lamp lights at ${nextLamp.toLocaleString('en-GB')}. ` : ''}${wish}
+          <span aria-hidden="true">·</span> <button type="button" aria-haspopup="dialog" data-crane-story>Why ${CRANE_GOAL_TEXT}?</button></p>
+      </div>
+    </div>
   </section>`;
 }
 
@@ -544,9 +553,9 @@ function yearView(y, src = mine) {
   return `<div class="title-row"><h1>${esc(src.title(String(y)))}</h1><p class="finding">${finding}</p>
       <div class="month-nav">${viewSwitch()}${yearStep(y, -1, icon.prev, src)}${yearStep(y, 1, icon.next, src)}</div></div>
     ${src.own && ys.cranes > 0 && (y < now.y || recapYear(now) === y) ? recapEntry(y) : ''}
-    ${src.own ? yearSlip(y, ys) : ''}
     <div class="board">
-      <section class="panel span-12" aria-labelledby="range-h">
+      ${src.own ? wishPanel(y, ys) : ''}
+      <section class="panel ${src.own ? 'span-8' : 'span-12'}" aria-labelledby="range-h">
         <div class="panel-head"><h2 id="range-h">Success rate by month</h2><p>${rangeNote}</p></div>
         <div class="peaks" data-peaks>
           <div class="year-range"><div class="year-sun" aria-hidden="true"></div><svg viewBox="0 0 1200 380" preserveAspectRatio="none" role="img" aria-label="Monthly success rates as mountains">${mountains(heights, { width: 1200, height: 380, current: y === now.y ? now.m : null })}</svg></div>
@@ -554,10 +563,10 @@ function yearView(y, src = mine) {
           ${peakColumns(ys.months, v, y === now.y ? now.m : null)}
         </div>
       </section>
-      <section class="panel span-3"><p class="big">${ys.cranes}</p><p class="label">cranes folded</p></section>
-      <section class="panel span-3"><p class="big">${percent(sum.average)}</p><p class="label">average month, ${of[lead]}</p></section>
-      <section class="panel span-3"><p class="big">${sum.best ? monthShort(sum.best.m) : '—'}</p><p class="label">best month${sum.best ? `, ${percent(sum.bestRate)} ${of[lead]}` : ''}</p></section>
-      <section class="panel span-3"><p class="big">${perfect}</p><p class="label">perfect days</p></section>
+      <section class="panel ${src.own ? 'span-2' : 'span-3'}"><p class="big">${ys.cranes}</p><p class="label">cranes folded</p></section>
+      <section class="panel ${src.own ? 'span-2' : 'span-3'}"><p class="big">${percent(sum.average)}</p><p class="label">average month, ${of[lead]}</p></section>
+      <section class="panel ${src.own ? 'span-2' : 'span-3'}"><p class="big">${sum.best ? monthShort(sum.best.m) : '—'}</p><p class="label">best month${sum.best ? `, ${percent(sum.bestRate)} ${of[lead]}` : ''}</p></section>
+      <section class="panel ${src.own ? 'span-2' : 'span-3'}"><p class="big">${perfect}</p><p class="label">perfect days</p></section>
       ${src.own ? flock.stampBook(y) : ''}
       <div class="span-12"><h2 class="visually-hidden">Months</h2><div class="months">${cards}</div></div>
     </div>`;
@@ -595,21 +604,27 @@ document.addEventListener('click', (e) => {
   if (t && /^\d{4}$/.test(t.dataset.recap)) openRecapFor(Number(t.dataset.recap));
 });
 
-// The year's wish, and whether the year has been folded.
-function yearSlip(y, ys) {
+// The year's wish beside its courtyard (D-060), and whether the year has been folded.
+function wishPanel(y, ys) {
   const state = store.get();
   const wish = wishOf(state, y);
   const folded = foldedAt(state, y);
   const canFold = y < now.y || now.m === 12;
-  const wishText = wish ? `The wish for ${y}: “${esc(wish)}”` : `No wish written for ${y} yet.`;
+  const over = y < now.y;
   const date = folded && new Date(folded);
-  const foldText = folded ? `Folded on ${date.getDate()} ${monthName(date.getMonth() + 1)}.` : canFold ? 'Not folded yet.' : '';
+  const foldText = folded ? ` Folded on ${date.getDate()} ${monthName(date.getMonth() + 1)}.` : canFold ? ' Not folded yet.' : '';
+  const words = wish
+    ? `<p class="wish${wish.length > 70 ? ' is-long' : ''}">“${esc(wish)}”</p>`
+    : `<p>No wish written for ${y}${over ? '' : ' yet. Writing it lights the lamp at the foot of the tower'}.</p>`;
   const action = canFold
     ? `<a class="btn ${folded ? 'btn--quiet' : 'btn--ink'}" href="#/fold/${y}">${folded ? `Look back at ${y}` : `Fold ${y}`}</a>`
     : `<a class="seg-link" href="#/habits/${monthKey(now.y, now.m)}#wish">${wish ? 'Change the wish' : 'Write the wish'}</a>`;
-  return `<section class="year-slip panel" aria-label="The wish for ${y}">
-      <p>${wishText} <span>${ys.cranes} of ${CRANE_GOAL_TEXT} cranes. ${foldText}</span></p>
-      ${action}
+  return `<section class="panel span-4 year-wish" aria-labelledby="year-wish-h">
+      <div class="panel-head"><h2 id="year-wish-h">The wish for ${y}</h2></div>
+      ${courtyard({ cranes: ys.cranes, wished: Boolean(wish), id: 'cy-year' })}
+      <div class="year-wish-words">${words}
+        <p>${ys.cranes.toLocaleString('en-GB')} of ${CRANE_GOAL_TEXT} cranes. ${lampWords(ys.cranes, over)}${foldText}</p>
+        ${action}</div>
     </section>`;
 }
 
@@ -1250,8 +1265,9 @@ view.addEventListener('submit', (e) => {
     requestAnimationFrame(() => $('[data-add] input[name="name"]')?.focus());
   }
   if (form.matches('[data-wish]')) {
-    store.setWish(Number(form.dataset.wish), new FormData(form).get('wish'));
-    toast(`Wish kept. ${CRANE_GOAL_TEXT} cranes to make it count.`);
+    const wish = new FormData(form).get('wish');
+    store.setWish(Number(form.dataset.wish), wish);
+    toast(wish.trim() ? `Wish kept. The first lamp is lit; ${CRANE_GOAL_TEXT} cranes light the rest.` : 'Wish cleared.');
   }
   if (form.matches('[data-fold]')) {
     const y = Number(form.dataset.fold);
